@@ -1,0 +1,62 @@
+name: データを集める
+
+on:
+  push:
+    branches: [claude/project-thread-63azsi]
+    paths:
+      - scripts/collect_*.py
+      - scripts/probe_*.py
+      - scripts/net.py
+      - .github/workflows/collect.yml
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "michi / osm / rv / all"
+        default: all
+
+permissions:
+  contents: write
+
+jobs:
+  michi:
+    if: github.event_name == 'push' || inputs.what == 'all' || inputs.what == 'michi'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    concurrency: { group: collect-michi, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v4
+      - name: 道の駅公式から集める
+        continue-on-error: true
+        run: python3 scripts/collect_michi.py --budget 320
+      - name: 保存
+        if: always()
+        run: bash scripts/save.sh "道の駅データを更新" data/michi_list.json data/michi_detail.json
+
+  osm:
+    if: github.event_name == 'push' || inputs.what == 'all' || inputs.what == 'osm'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    concurrency: { group: collect-osm, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v4
+      - name: OpenStreetMap から集める
+        continue-on-error: true
+        run: python3 scripts/collect_osm.py
+      - name: 保存
+        if: always()
+        run: bash scripts/save.sh "OSMデータを更新" data/raw/osm
+
+  rv:
+    if: github.event_name == 'push' || inputs.what == 'all' || inputs.what == 'rv'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    concurrency: { group: collect-rv, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v4
+      - name: RVパーク
+        continue-on-error: true
+        run: |
+          if [ -f scripts/collect_rv.py ]; then python3 scripts/collect_rv.py; else python3 scripts/probe_rv.py; fi
+      - name: 保存
+        if: always()
+        run: bash scripts/save.sh "RVパークデータを更新" data/rv.json work/probe
