@@ -463,7 +463,7 @@ function match(d){
 function card(d){const c=KIND[d.k][1];
  return `<a class="card" style="--c:${c}" href="/s/${d.i}/"><div class="ph" style="${d.ph?`background-image:url('${esc(d.ph)}')`:''}"></div><div><div class="nm"><span class="kb" style="background:${c}">${esc(d.kj)}</span>${esc(d.n)}</div><div class="sub">${esc(PREFS[d.p-1]||'')} ${esc(d.c)}　目安${'★'.repeat(Math.round(d.sc))}</div><div class="ic">${d.ic.map(x=>`<span class="${/温泉|ドッグ|ペット|大型/.test(x)?'g':/泊|RV/.test(x)?'o':''}">${esc(x)}</span>`).join('')}</div></div></a>`}
 function render(){const r=DATA.filter(match);
- r.sort((a,b)=>(st.q||st.pref||st.area)?(a.k==='michi'?0:1)-(b.k==='michi'?0:1)||b.sc-a.sc:b.sc-a.sc);
+ const F=new Set([...AREAS['関東'],...AREAS['甲信越'],...AREAS['静岡・名古屋周辺']]);r.sort((a,b)=>(st.q||st.pref||st.area)?(a.k==='michi'?0:1)-(b.k==='michi'?0:1)||b.sc-a.sc:(F.has(b.p)-F.has(a.p))||b.sc-a.sc);
  $('#count').innerHTML=`<b>${r.length.toLocaleString()}</b> 件`;
  $('#list').innerHTML=r.slice(0,shown).map(card).join('');
  $('#more').style.display=r.length>shown?'block':'none';
