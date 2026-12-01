@@ -1,0 +1,627 @@
+"""data/spots.json から静的サイトを public/ に作る。
+
+  python3 scripts/build.py            # 試作（検索エンジンに載せない）
+  python3 scripts/build.py --public   # 一般公開
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import shutil
+import sys
+import urllib.parse
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "public"
+DATA = ROOT / "data"
+SITE_URL = "https://michi-camp.pages.dev"
+SITE_NAME = "くるま旅みちしるべ"
+TAGLINE = "キャンピングカーで行く 道の駅と車中泊スポット"
+PUBLIC = "--public" in sys.argv
+
+PREFS = ["北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県", "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県",
+         "東京都", "神奈川県", "新潟県", "富山県", "石川県", "福井県", "山梨県", "長野県", "岐阜県", "静岡県", "愛知県", "三重県",
+         "滋賀県", "京都府", "大阪府", "兵庫県", "奈良県", "和歌山県", "鳥取県", "島根県", "岡山県", "広島県", "山口県", "徳島県",
+         "香川県", "愛媛県", "高知県", "福岡県", "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"]
+AREAS = [("関東", ["茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県"]),
+         ("甲信越", ["山梨県", "長野県", "新潟県"]),
+         ("静岡・名古屋周辺", ["静岡県", "愛知県", "岐阜県", "三重県"]),
+         ("北海道", ["北海道"]),
+         ("東北", ["青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県"]),
+         ("北陸", ["富山県", "石川県", "福井県"]),
+         ("近畿", ["滋賀県", "京都府", "大阪府", "兵庫県", "奈良県", "和歌山県"]),
+         ("中国", ["鳥取県", "島根県", "岡山県", "広島県", "山口県"]),
+         ("四国", ["徳島県", "香川県", "愛媛県", "高知県"]),
+         ("九州・沖縄", ["福岡県", "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"])]
+FOCUS_AREAS = {"関東", "甲信越", "静岡・名古屋周辺"}
+AREA_OF = {p: a for a, ps in AREAS for p in ps}
+KIND = {  # 表示名, 色, 短い説明
+    "michi": ("道の駅", "#2f6b4f"),
+    "rv": ("泊まれる施設", "#c2621d"),
+    "camp": ("RV・オートキャンプ場", "#a0522d"),
+    "sapa": ("SA・PA", "#3a5f8f"),
+    "parking": ("大きめの駐車場", "#6b6b6b"),
+}
+e = html.escape
+
+
+def pref_no(p):
+    return PREFS.index(p) + 1 if p in PREFS else 0
+
+
+def gq(name, lat, lng):
+    return f"https://www.google.com/maps/search/{urllib.parse.quote(name)}/@{lat},{lng},16z"
+
+
+def gdir(lat, lng):
+    return f"https://www.google.com/maps/dir/?api=1&destination={lat},{lng}"
+
+
+DAYS = {"Mo": "月", "Tu": "火", "We": "水", "Th": "木", "Fr": "金", "Sa": "土", "Su": "日", "PH": "祝"}
+
+
+def oh_ja(s):
+    if not s:
+        return ""
+    if s.strip() == "24/7":
+        return "24時間"
+    t = s
+    for k, v in DAYS.items():
+        t = re.sub(rf"\b{k}\b", v, t)
+    t = t.replace(" off", " 休み").replace("off", "休み").replace("; ", " ／ ").replace(";", " ／ ").replace(",", "・")
+    t = re.sub(r"(\D)-(\D)", r"\1〜\2", t)
+    t = t.replace("closed", "休み")
+    return t
+
+
+def km_txt(k):
+    return f"{int(k * 1000)}m" if k < 1 else f"{k:.1f}km"
+
+
+CSS = """
+:root{--bg:#f4f1ea;--bg2:#e9e4d8;--ink:#1f2421;--ink2:#58605a;--line:#d6d0c2;--card:#fffdf9;--green:#2f6b4f;--orange:#c2621d;
+--blue:#3a5f8f;--warn:#9a3a2a;--ok:#2f6b3a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171a18;--bg2:#222724;--ink:#e9ece7;--ink2:#a9b1aa;--line:#353b37;--card:#1e2220;
+--green:#6fbf93;--orange:#f0a060;--blue:#8fb0dd;--warn:#f08e7a;--ok:#8fd09a}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,-apple-system,sans-serif;line-height:1.75;font-size:16px}
+a{color:var(--blue)}
+header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.site .in{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;color:var(--ink);text-decoration:none;letter-spacing:.04em;line-height:1.2}
+.logo small{display:block;font-size:10px;font-weight:400;color:var(--ink2);letter-spacing:.06em}
+nav.main{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+nav.main a{color:var(--ink);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:999px}
+nav.main a:hover{background:var(--bg2)}
+main{max-width:1100px;margin:0 auto;padding:0 16px 64px}
+.hero{padding:34px 0 10px}
+.hero h1{font-size:clamp(26px,6vw,40px);line-height:1.35;margin:0 0 10px}
+.hero p{color:var(--ink2);margin:0 0 6px;max-width:720px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--ink2)}
+.stats b{display:block;font-size:22px;color:var(--ink)}
+.search{position:relative;margin:16px 0 8px}
+.search input{width:100%;font-size:17px;padding:14px 16px;border-radius:14px;border:2px solid var(--green);background:var(--card);color:var(--ink);font-family:inherit}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0 16px}
+.lab{font-size:12px;color:var(--ink2);font-weight:700;margin:6px 0 2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit;text-decoration:none;line-height:1.3}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.focus{border-color:var(--orange);color:var(--orange);font-weight:700}
+.chip.focus.on{background:var(--orange);color:#fff}
+.count{font-size:14px;color:var(--ink2);margin:6px 0 10px}.count b{font-size:20px;color:var(--ink)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:10px 12px;text-decoration:none;color:var(--ink)}
+.card .ph{flex:0 0 84px;height:84px;border-radius:10px;background:var(--bg2) center/cover no-repeat}
+.card .nm{font-weight:700;line-height:1.4}
+.card .sub{font-size:12px;color:var(--ink2)}
+.card .ic{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.ic span{font-size:11px;border-radius:5px;padding:1px 6px;background:var(--bg2);color:var(--ink2)}
+.ic span.g{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
+.ic span.o{background:color-mix(in srgb,var(--orange) 16%,transparent);color:var(--orange)}
+.kb{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--c);border-radius:4px;padding:0 6px;margin-right:4px}
+.more{display:block;margin:16px auto;padding:12px 24px;border-radius:999px;border:1px solid var(--ink);background:var(--card);color:var(--ink);font-size:15px;cursor:pointer;font-family:inherit}
+.area-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:12px 0 24px}
+.area{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.area h3{margin:0 0 6px;font-size:16px}.area.f{border-color:var(--orange);border-width:2px}
+.area a{display:inline-block;margin:2px 8px 2px 0;font-size:14px}
+h2.sec{font-size:21px;margin:30px 0 8px}
+/* スポット */
+.sp-head{padding:20px 0 6px}
+.sp-head h1{font-size:clamp(24px,5.5vw,36px);margin:4px 0;line-height:1.35}
+.sp-head .where{color:var(--ink2);font-size:14px}
+.gallery{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px -16px;padding:0 16px}
+.gallery figure{margin:0;flex:0 0 min(86%,520px);scroll-snap-align:start}
+.gallery img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;background:var(--bg2)}
+.gallery figcaption{font-size:10px;color:var(--ink2);line-height:1.4;margin-top:2px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:14px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.tile .k{font-size:11px;color:var(--ink2)}.tile .v{font-weight:700;line-height:1.4}
+.tile .v small{font-weight:400;font-size:12px;color:var(--ink2)}
+.btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0}
+.btn{display:flex;justify-content:center;align-items:center;padding:12px;border-radius:12px;border:1px solid var(--ink);color:var(--ink);background:var(--card);text-decoration:none;font-weight:700;font-size:15px}
+.btn.pri{background:var(--green);border-color:var(--green);color:#fff}
+.note{font-size:13px;border-radius:12px;padding:10px 12px;margin:10px 0;background:color-mix(in srgb,var(--orange) 10%,var(--card));border:1px solid color-mix(in srgb,var(--orange) 40%,transparent)}
+.note.ok{background:color-mix(in srgb,var(--ok) 10%,var(--card));border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+section.blk{margin:26px 0}
+section.blk h2{font-size:19px;margin:0 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+section.blk h2 small{font-size:12px;font-weight:400;color:var(--ink2);margin-left:6px}
+table.info{width:100%;border-collapse:collapse;font-size:14px}
+table.info th{text-align:left;white-space:nowrap;color:var(--ink2);font-weight:400;padding:6px 10px 6px 0;vertical-align:top;width:7em}
+table.info td{padding:6px 0;border-bottom:1px solid var(--line)}
+ul.pois{list-style:none;margin:0;padding:0}
+ul.pois li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+ul.pois .n{font-weight:700}
+ul.pois .d{color:var(--ink2);font-size:12px;margin-left:6px}
+ul.pois .h{display:block;color:var(--ink2);font-size:12px}
+ul.pois a.m{font-size:12px;margin-left:6px;white-space:nowrap}
+.fac{display:flex;gap:4px;flex-wrap:wrap}.fac span{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+iframe.gmap{width:100%;height:320px;border:0;border-radius:12px}
+.src{font-size:12px;color:var(--ink2)}
+footer{border-top:1px solid var(--line);padding:24px 16px;color:var(--ink2);font-size:12px;text-align:center}
+#map{height:calc(100vh - 140px);min-height:420px;border-radius:12px;border:1px solid var(--line)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin:6px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.crumb{font-size:12px;color:var(--ink2);margin-top:12px}.crumb a{color:var(--ink2)}
+"""
+
+
+def page(title, body, desc="", path="/", extra_head=""):
+    robots = "" if PUBLIC else '<meta name="robots" content="noindex,nofollow">'
+    full = f"{title}｜{SITE_NAME}" if title != SITE_NAME else f"{SITE_NAME}｜{TAGLINE}"
+    return f"""<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(full)}</title><meta name="description" content="{e(desc or TAGLINE)}">{robots}
+<link rel="canonical" href="{SITE_URL}{path}">
+<meta property="og:title" content="{e(full)}"><meta property="og:description" content="{e(desc or TAGLINE)}"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚐</text></svg>">
+<link rel="stylesheet" href="/style.css">{extra_head}</head><body>
+<header class="site"><div class="in"><a class="logo" href="/">{SITE_NAME}<small>{TAGLINE}</small></a>
+<nav class="main"><a href="/">さがす</a><a href="/map/">地図</a><a href="/area/">地域別</a><a href="/about/">このサイトについて</a></nav></div></header>
+<main>{body}</main>
+<footer>{SITE_NAME}　道の駅の基本情報：道の駅公式ホームページ（全国「道の駅」連絡会）／車中泊施設：くるま旅クラブ（日本RV協会）の掲載情報／周辺施設：© OpenStreetMap contributors（ODbL）／写真：Wikimedia Commons（写真ごとに撮影者とライセンスを表示）<br>営業時間や料金は変わります。出かける前に各施設の公式情報で確かめてください。</footer>
+</body></html>"""
+
+
+def photos_for(s, photos):
+    return photos.get(s["sid"], [])
+
+
+def icons(s):
+    nb = s.get("nearby", {})
+    out = []
+    if s["kind"] in ("rv", "camp"):
+        out.append(("o", "泊まれる"))
+    if s.get("rv_attached"):
+        out.append(("o", "RVパーク併設"))
+    if s.get("park_large"):
+        out.append(("g", f"大型{s['park_large']}台"))
+    o = nb.get("onsen")
+    if o and o[0]["km"] <= 5:
+        out.append(("g", f"温泉{km_txt(o[0]['km'])}"))
+    if "温泉施設" in s.get("facilities", []):
+        out.append(("g", "温泉併設"))
+    if nb.get("dogrun") and nb["dogrun"][0]["km"] <= 10:
+        out.append(("g", "ドッグラン近い"))
+    if (s.get("rv") or {}).get("pet", "").startswith("可"):
+        out.append(("g", "ペット可"))
+    c = nb.get("conv")
+    if c and c[0]["km"] <= 1.5:
+        out.append(("", f"コンビニ{km_txt(c[0]['km'])}"))
+    return out
+
+
+def index_row(s, photos):
+    nb = s.get("nearby", {})
+    ph = photos_for(s, photos)
+    o = nb.get("onsen", [])
+    return {
+        "i": s["sid"], "n": s["name"], "k": s["kind"], "kj": s["kind_ja"], "p": pref_no(s.get("pref")), "c": s.get("city", ""),
+        "la": round(s["lat"], 5), "lo": round(s["lng"], 5), "sc": s.get("score", 0),
+        "on": o[0]["km"] if o else None, "lg": s.get("park_large") or 0,
+        "dg": 1 if (nb.get("dogrun") and nb["dogrun"][0]["km"] <= 10) or nb.get("dogok") or (s.get("rv") or {}).get("pet", "").startswith("可") else 0,
+        "st": 1 if s["kind"] in ("rv", "camp") or s.get("rv_attached") else 0,
+        "cv": nb["conv"][0]["km"] if nb.get("conv") else None,
+        "ph": ph[0]["thumb"] if ph else "", "ic": [x[1] for x in icons(s)][:4],
+    }
+
+
+def stance(s):
+    k = s["kind"]
+    if k == "michi":
+        t = ("道の駅は、誰でも24時間使える休憩施設です。運転の疲れをとるための仮眠はできますが、国土交通省は「宿泊を目的とした利用はご遠慮ください」としています。"
+             "駅によっては車中泊禁止の掲示があります。現地の案内に従い、キャンプ行為（椅子やテーブルを出す、調理する、発電機を回す）はしないでください。")
+        if s.get("rv_attached"):
+            names = "、".join(f'<a href="/s/{x["sid"]}/">{e(x["name"])}</a>' for x in s["rv_attached"])
+            return f'<div class="note ok">敷地内または隣に、泊まれる有料施設があります：{names}。泊まるならこちらを使ってください。</div><div class="note">{t}</div>'
+        return f'<div class="note">{t}</div>'
+    if k == "rv":
+        return ('<div class="note ok">車中泊を受け入れていると施設が明示している場所です（有料・予約制のことが多い）。'
+                '料金・受付時間・ルールは変わることがあるので、予約や問い合わせのときに確かめてください。</div>')
+    if k == "camp":
+        return ('<div class="note ok">オートキャンプ場・RVサイトとして地図データに登録されている場所です。車中泊できるかどうか、料金や予約は、施設の公式情報で確かめてください（このサイトでは未確認）。</div>')
+    if k == "sapa":
+        return ('<div class="note">高速道路のSA・PAは休憩のための場所です。仮眠はできますが、宿泊目的の長時間駐車やキャンプ行為はできません。大型車は大型車用のマスに停めます。</div>')
+    return ('<div class="note">駐車できる場所として地図データに登録されている駐車場です。車中泊できるかどうかは確かめていません。'
+            '夜間閉鎖や高さ制限があることもあるので、泊まる場所としては使わず、立ち寄りや日中の駐車に使ってください。</div>')
+
+
+def poi_list(items, show_hours=True, extra=None):
+    if not items:
+        return ""
+    lis = []
+    for p in items:
+        h = ""
+        if show_hours and p.get("opening_hours"):
+            h = f'<span class="h">営業時間（地図データ・未確認）：{e(oh_ja(p["opening_hours"]))}</span>'
+        kind = f'<span class="d">{e(p["kind"])}</span>' if p.get("kind") else ""
+        x = extra(p) if extra else ""
+        lis.append(f'<li><span class="n">{e(p["name"])}</span>{kind}<span class="d">{km_txt(p["km"])}</span>'
+                   f'<a class="m" href="{gq(p["name"], p["lat"], p["lng"])}" target="_blank" rel="noopener">地図</a>{x}{h}</li>')
+    return '<ul class="pois">' + "".join(lis) + "</ul>"
+
+
+def spot_page(s, photos, by_id):
+    nb = s.get("nearby", {})
+    c = KIND[s["kind"]][1]
+    ph = photos_for(s, photos)
+    gal = ""
+    if ph:
+        figs = "".join(
+            f'<figure><a href="{e(p["page"])}" target="_blank" rel="noopener"><img loading="lazy" src="{e(p["thumb"])}" alt="{e(s["name"])}の写真"></a>'
+            f'<figcaption>写真：{e(p.get("author") or "不明")}／{e(p.get("license") or "")}／Wikimedia Commons</figcaption></figure>' for p in ph[:6])
+        gal = f'<div class="gallery">{figs}</div>'
+    where = " ".join(x for x in (s.get("pref", ""), s.get("city", "")) if x)
+    tiles = []
+
+    def tile(k, v, sub=""):
+        tiles.append(f'<div class="tile"><div class="k">{k}</div><div class="v">{v}{f" <small>{sub}</small>" if sub else ""}</div></div>')
+
+    tile("過ごしやすさの目安", f'{"★" * int(round(s.get("score", 0)))}{"☆" * (5 - int(round(s.get("score", 0))))}', f'{s.get("score", 0)}')
+    if s["kind"] == "michi":
+        tile("車中泊", "仮眠のみ" if not s.get("rv_attached") else "併設施設で泊まれる", "宿泊目的は不可")
+        if s.get("park_large") is not None:
+            tile("大型車の駐車", f'{s["park_large"]}台' if s["park_large"] else "なし", "公式の台数")
+        if s.get("park_normal") is not None:
+            tile("普通車の駐車", f'{s["park_normal"]}台')
+    elif s["kind"] == "rv":
+        rv = s.get("rv", {})
+        tile("車中泊", "泊まれる", e(rv.get("cond", ""))[:30])
+        if rv.get("lot"):
+            L = rv["lot"]
+            tile("区画の大きさ", f'長さ{L["len"]}m×幅{L["wid"]}m', f'高さ{L["hgt"]}m' if L.get("hgt") else "")
+        if rv.get("pet"):
+            tile("ペット", e(rv["pet"]))
+        if rv.get("power"):
+            tile("電源", e(rv["power"]))
+    else:
+        tg = s.get("osmtags", {})
+        if tg.get("capacity"):
+            tile("駐車台数", f'{e(tg["capacity"])}台', "地図データ")
+        if tg.get("maxheight"):
+            tile("高さ制限", e(tg["maxheight"]) + "m")
+        if tg.get("fee"):
+            tile("料金", "有料" if tg["fee"] == "yes" else "無料" if tg["fee"] == "no" else e(tg["fee"]), "地図データ")
+    o = nb.get("onsen", [])
+    if o:
+        tile("いちばん近い温泉", km_txt(o[0]["km"]), e(o[0]["name"])[:18])
+    if nb.get("dogrun"):
+        tile("ドッグラン", km_txt(nb["dogrun"][0]["km"]), e(nb["dogrun"][0]["name"])[:18])
+    if nb.get("conv"):
+        tile("コンビニ", km_txt(nb["conv"][0]["km"]))
+    if nb.get("super"):
+        tile("スーパー", km_txt(nb["super"][0]["km"]))
+    if nb.get("dump"):
+        tile("ダンプステーション", km_txt(nb["dump"][0]["km"]))
+
+    lat, lng = s["lat"], s["lng"]
+    btns = (f'<div class="btns"><a class="btn pri" href="{gdir(lat, lng)}" target="_blank" rel="noopener">ここへのルート</a>'
+            f'<a class="btn" href="{gq(s["name"], lat, lng)}" target="_blank" rel="noopener">Googleマップで開く</a>'
+            + (f'<a class="btn" href="tel:{re.sub(r"[^0-9]", "", s["tel"])}">電話する</a>' if s.get("tel") else "") + "</div>")
+
+    # 基本情報
+    rows = []
+
+    def row(k, v):
+        if v:
+            rows.append(f"<tr><th>{k}</th><td>{v}</td></tr>")
+
+    row("住所", e(s.get("address", "")))
+    row("電話", e(s.get("tel", "")))
+    if s["kind"] == "michi":
+        row("営業時間", e(s.get("hours", "")) + ('<br><span class="src">駐車場とトイレは24時間使えます（道の駅の登録条件）</span>' if s.get("hours") else ""))
+        row("駐車場", e(s.get("parking_text", "")))
+        row("マップコード", e(s.get("mapcode", "")))
+        if s.get("facilities"):
+            row("設備", '<div class="fac">' + "".join(f"<span>{e(f)}</span>" for f in s["facilities"]) + "</div>")
+        row("公式サイト", " ".join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(u)}</a>' for u in s.get("web", [])))
+        row("登録", e(s.get("registered", "")))
+    if s["kind"] == "rv":
+        rv = s.get("rv", {})
+        row("種類", e(s["kind_ja"]))
+        row("料金", e(rv.get("price", "")).replace("\n", "<br>"))
+        row("受付", e(rv.get("checkin", "")))
+        row("営業期間", e(rv.get("season", "")))
+        row("利用条件", e(rv.get("cond", "")))
+        row("予約", e(rv.get("reserve", "")))
+        if rv.get("sizes"):
+            row("停められる車", "、".join(rv["sizes"]))
+        if rv.get("slots"):
+            row("区画数", f'{rv["slots"]}台')
+        row("車外での椅子・テーブル", "可" if rv.get("outside") else "")
+        for k, lab in (("toilet", "トイレ"), ("power", "電源"), ("dump", "ダンプ"), ("trash", "ゴミ"), ("water", "水道"),
+                       ("dogrun", "ドッグラン"), ("laundry", "コインランドリー"), ("wifi", "Wi-Fi"), ("generator", "発電機")):
+            row(lab, e(rv.get(k, "")))
+    if s["kind"] in ("camp", "sapa", "parking"):
+        tg = s.get("osmtags", {})
+        row("営業時間", e(oh_ja(tg.get("opening_hours", ""))))
+        row("運営", e(tg.get("operator", "")))
+        row("大型車", "可" if tg.get("hgv") in ("yes", "designated") else "")
+        if tg.get("capacity:hgv"):
+            row("大型車の台数", e(tg["capacity:hgv"]) + "台")
+        if tg.get("capacity:bus"):
+            row("バスの台数", e(tg["capacity:bus"]) + "台")
+        if tg.get("website"):
+            row("公式サイト", f'<a href="{e(tg["website"])}" target="_blank" rel="noopener">{e(tg["website"])}</a>')
+    src = {"michi": f'道の駅公式ホームページ（全国「道の駅」連絡会）の掲載情報（{e(s.get("fetched", ""))}に取得）',
+           "rv": f'くるま旅クラブ（日本RV協会）の掲載情報（{e(s.get("fetched", ""))}に取得）',
+           }.get(s["kind"], "© OpenStreetMap contributors（地図データ。施設に確認していない情報です）")
+    info = (f'<section class="blk"><h2>基本情報</h2><table class="info">{"".join(rows)}</table>'
+            f'<p class="src">出典：<a href="{e(s["src"])}" target="_blank" rel="noopener">{src}</a>。変わることがあるので、行く前に確かめてください。</p></section>')
+
+    secs = []
+    # 温泉
+    on = ""
+    if s["kind"] == "rv" and s.get("rv", {}).get("baths"):
+        lis = "".join(f'<li><span class="n">{e(b["name"])}</span><span class="h">{e(b.get("access", ""))}</span>'
+                      f'<span class="h">料金：{e(b.get("fee", ""))}</span><span class="h">営業：{e(b.get("hours", ""))}</span></li>'
+                      for b in s["rv"]["baths"])
+        on += f'<p class="src">施設が案内している入浴先</p><ul class="pois">{lis}</ul>'
+    if o:
+        on += poi_list(o)
+    if nb.get("bath"):
+        on += '<p class="src">温泉ではない銭湯・入浴施設</p>' + poi_list(nb["bath"])
+    if on:
+        secs.append(f'<section class="blk"><h2>近くの温泉・お風呂<small>20km以内・近い順</small></h2>{on}</section>')
+    # 犬
+    dog = ""
+    if s.get("rv", {}).get("pet"):
+        dog += f'<p>この施設のペット同伴：<b>{e(s["rv"]["pet"])}</b></p>'
+    if nb.get("dogrun"):
+        dog += "<p class=src>ドッグラン</p>" + poi_list(nb["dogrun"])
+    if nb.get("park"):
+        dog += "<p class=src>散歩できそうな公園（3km以内）</p>" + poi_list(nb["park"], False)
+    if nb.get("beach"):
+        dog += "<p class=src>海岸・浜（ペットのルールは現地で確認）</p>" + poi_list(nb["beach"], False)
+    if nb.get("dogok"):
+        dog += "<p class=src>犬連れOKと地図データにある場所</p>" + poi_list(nb["dogok"])
+    if dog:
+        secs.append(f'<section class="blk"><h2>犬と楽しむ</h2>{dog}<p class="src">公園や浜のペットのルールは場所ごとに違います。リードとマナー袋は必ず。</p></section>')
+    # 食べる
+    if nb.get("food"):
+        local = [p for p in nb["food"] if not p.get("chain")]
+        chain = [p for p in nb["food"] if p.get("chain")]
+        f = poi_list(local) + (("<p class=src>チェーン店</p>" + poi_list(chain)) if chain else "")
+        secs.append(f'<section class="blk"><h2>食べる<small>近い順、地元の店を先に</small></h2>{f}'
+                    '<p class="src">営業時間は地図データ（OpenStreetMap）の登録内容で、店に確かめた情報ではありません。「地図」からGoogleマップで最新の営業時間を見てください。</p></section>')
+    # 買う
+    buy = ""
+    if nb.get("market"):
+        buy += "<p class=src>直売所・市場・鮮魚店</p>" + poi_list(nb["market"])
+    if nb.get("super"):
+        buy += "<p class=src>スーパー</p>" + poi_list(nb["super"])
+    if nb.get("conv"):
+        buy += "<p class=src>コンビニ</p>" + poi_list(nb["conv"])
+    if s.get("rv", {}).get("stores"):
+        buy += "<p class=src>施設が案内している周辺の店</p><ul class=pois>" + "".join(f"<li>{e(x)}</li>" for x in s["rv"]["stores"]) + "</ul>"
+    if nb.get("laundry"):
+        buy += "<p class=src>コインランドリー</p>" + poi_list(nb["laundry"])
+    if nb.get("dump"):
+        buy += "<p class=src>ダンプステーション（汚水の処理）</p>" + poi_list(nb["dump"])
+    if buy:
+        secs.append(f'<section class="blk"><h2>買う・旅の用事</h2>{buy}</section>')
+    # 寄り道
+    if nb.get("sight"):
+        secs.append(f'<section class="blk"><h2>近くで寄りたい場所<small>15km以内</small></h2>{poi_list(nb["sight"])}</section>')
+    # 泊まれる場所
+    if nb.get("stay"):
+        lis = "".join(f'<li><a class="n" href="/s/{x["sid"]}/">{e(x["name"])}</a><span class="d">{e(x["kind"])}</span><span class="d">{km_txt(x["km"])}</span></li>'
+                      for x in nb["stay"])
+        secs.append(f'<section class="blk"><h2>近くの泊まれる場所<small>25km以内</small></h2><ul class="pois">{lis}</ul></section>')
+    # 地図
+    secs.append(f'<section class="blk"><h2>地図</h2><iframe class="gmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" '
+                f'src="https://maps.google.com/maps?q={lat},{lng}&z=14&output=embed" title="{e(s["name"])}の地図"></iframe></section>')
+
+    pn = pref_no(s.get("pref"))
+    crumb = f'<div class="crumb"><a href="/">トップ</a> › <a href="/area/{pn:02d}/">{e(s.get("pref", ""))}</a> › {e(s["name"])}</div>' if pn else ""
+    body = (f'{crumb}<div class="sp-head"><span class="kb" style="--c:{c};background:{c}">{e(s["kind_ja"])}</span>'
+            f'<h1>{e(s["name"])}</h1><div class="where">{e(where)}</div></div>{gal}'
+            f'{stance(s)}<div class="tiles">{"".join(tiles)}</div>{btns}{info}{"".join(secs)}'
+            '<p class="src">「過ごしやすさの目安」は、駐車台数、併設の泊まれる施設、近くの温泉・コンビニ・飲食店などから計算した点数で、車中泊の許可を表すものではありません。</p>')
+    desc = f'{s["name"]}（{where}）。' + "、".join(x[1] for x in icons(s)) + "。近くの温泉、犬の散歩場所、食事処、寄り道スポットまで。"
+    return page(s["name"], body, desc, f'/s/{s["sid"]}/')
+
+
+JS_INDEX = r"""
+const AREAS=__AREAS__,PREFS=__PREFS__,KIND=__KIND__;
+let DATA=[],shown=60;const st={q:'',area:'',pref:0,kind:'',f:new Set()};
+const $=s=>document.querySelector(s);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function match(d){
+ if(st.pref&&d.p!==st.pref)return false;
+ if(st.area&&!AREAS[st.area].includes(d.p))return false;
+ if(st.kind&&d.k!==st.kind&&!(st.kind==='stay'&&d.st))return false;
+ if(st.f.has('on')&&!(d.on!==null&&d.on<=5))return false;
+ if(st.f.has('dg')&&!d.dg)return false;
+ if(st.f.has('lg')&&!(d.lg>0||d.k==='rv'||d.k==='sapa'))return false;
+ if(st.f.has('cv')&&!(d.cv!==null&&d.cv<=1.5))return false;
+ if(st.q){const q=st.q.toLowerCase();if(!(d.n+' '+PREFS[d.p-1]+' '+d.c+' '+d.kj).toLowerCase().includes(q))return false}
+ return true}
+function card(d){const c=KIND[d.k][1];
+ return `<a class="card" style="--c:${c}" href="/s/${d.i}/"><div class="ph" style="${d.ph?`background-image:url('${esc(d.ph)}')`:''}"></div><div><div class="nm"><span class="kb" style="background:${c}">${esc(d.kj)}</span>${esc(d.n)}</div><div class="sub">${esc(PREFS[d.p-1]||'')} ${esc(d.c)}　目安${'★'.repeat(Math.round(d.sc))}</div><div class="ic">${d.ic.map(x=>`<span class="${/温泉|ドッグ|ペット|大型/.test(x)?'g':/泊|RV/.test(x)?'o':''}">${esc(x)}</span>`).join('')}</div></div></a>`}
+function render(){const r=DATA.filter(match);
+ r.sort((a,b)=>(st.q||st.pref||st.area)?(a.k==='michi'?0:1)-(b.k==='michi'?0:1)||b.sc-a.sc:b.sc-a.sc);
+ $('#count').innerHTML=`<b>${r.length.toLocaleString()}</b> 件`;
+ $('#list').innerHTML=r.slice(0,shown).map(card).join('');
+ $('#more').style.display=r.length>shown?'block':'none';
+ const pf=$('#prefs');pf.innerHTML=st.area?AREAS[st.area].map(p=>`<button class="chip ${st.pref===p?'on':''}" data-p="${p}">${PREFS[p-1]}</button>`).join(''):'';
+ document.querySelectorAll('[data-a]').forEach(b=>b.classList.toggle('on',b.dataset.a===st.area));
+ document.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===st.kind));
+ document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',st.f.has(b.dataset.f)));
+}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.a!==undefined){st.area=st.area===b.dataset.a?'':b.dataset.a;st.pref=0}
+ else if(b.dataset.p){const p=+b.dataset.p;st.pref=st.pref===p?0:p}
+ else if(b.dataset.k!==undefined){st.kind=st.kind===b.dataset.k?'':b.dataset.k}
+ else if(b.dataset.f){st.f.has(b.dataset.f)?st.f.delete(b.dataset.f):st.f.add(b.dataset.f)}
+ else if(b.id==='more'){shown+=60}else return;
+ if(b.id!=='more')shown=60;render()});
+$('#q').addEventListener('input',ev=>{st.q=ev.target.value.trim();shown=60;render()});
+fetch('/index.json').then(r=>r.json()).then(d=>{DATA=d;render()});
+"""
+
+JS_MAP = r"""
+const KIND=__KIND__,PREFS=__PREFS__;
+const map=L.map('map',{preferCanvas:true}).setView([35.6,138.6],7);
+L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院</a>'}).addTo(map);
+const layers={};const on=new Set(Object.keys(KIND));
+fetch('/index.json').then(r=>r.json()).then(D=>{
+ for(const k in KIND)layers[k]=L.layerGroup().addTo(map);
+ D.forEach(d=>{const c=KIND[d.k][1];
+  L.circleMarker([d.la,d.lo],{radius:d.k==='michi'||d.k==='rv'?6:4,color:'#fff',weight:1,fillColor:c,fillOpacity:.9})
+   .bindPopup(`<b>${d.n}</b><br>${d.kj}　${PREFS[d.p-1]||''}<br>${d.ic.join('・')}<br><a href="/s/${d.i}/">詳しく見る</a>`).addTo(layers[d.k])});
+});
+document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;
+ if(on.has(k)){on.delete(k);map.removeLayer(layers[k]);b.classList.remove('on')}else{on.add(k);map.addLayer(layers[k]);b.classList.add('on')}}));
+document.getElementById('loc').addEventListener('click',()=>map.locate({setView:true,maxZoom:11}));
+"""
+
+
+def kml(spots, name):
+    pm = []
+    for s in spots:
+        d = f'{s["kind_ja"]}　{SITE_URL}/s/{s["sid"]}/'
+        pm.append(f'<Placemark><name>{e(s["name"])}</name><description>{e(d)}</description><styleUrl>#{s["kind"]}</styleUrl>'
+                  f'<Point><coordinates>{s["lng"]},{s["lat"]},0</coordinates></Point></Placemark>')
+    colors = {"michi": "ff4f6b2f", "rv": "ff1d62c2", "camp": "ff2d52a0", "sapa": "ff8f5f3a", "parking": "ff6b6b6b"}
+    styles = "".join(f'<Style id="{k}"><IconStyle><color>{v}</color></IconStyle></Style>' for k, v in colors.items())
+    return f'<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>{e(name)}</name>{styles}{"".join(pm)}</Document></kml>'
+
+
+def main():
+    spots = json.load(open(DATA / "spots.json", encoding="utf-8"))
+    try:
+        photos = json.load(open(DATA / "photos.json", encoding="utf-8"))
+    except FileNotFoundError:
+        photos = {}
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    (OUT / "style.css").write_text(CSS, encoding="utf-8")
+    shutil.copytree(ROOT / "site" / "static", OUT, dirs_exist_ok=True)
+    by_id = {s["sid"]: s for s in spots}
+    idx = [index_row(s, photos) for s in spots]
+    (OUT / "index.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    for s in spots:
+        d = OUT / "s" / s["sid"]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(spot_page(s, photos, by_id), encoding="utf-8")
+
+    cnt = Counter(s["kind"] for s in spots)
+    focus_n = sum(1 for s in spots if AREA_OF.get(s.get("pref")) in FOCUS_AREAS)
+    areas_js = {a: [pref_no(p) for p in ps] for a, ps in AREAS}
+    kind_js = {k: list(v) for k, v in KIND.items()}
+    js = (JS_INDEX.replace("__AREAS__", json.dumps(areas_js, ensure_ascii=False)).replace("__PREFS__", json.dumps(PREFS, ensure_ascii=False))
+          .replace("__KIND__", json.dumps(kind_js, ensure_ascii=False)))
+    area_chips = "".join(f'<button class="chip {"focus" if a in FOCUS_AREAS else ""}" data-a="{a}">{a}</button>' for a, _ in AREAS)
+    kind_chips = ('<button class="chip" data-k="michi">道の駅</button><button class="chip" data-k="stay">泊まれる場所</button>'
+                  '<button class="chip" data-k="sapa">SA・PA</button><button class="chip" data-k="parking">大きめの駐車場</button>')
+    f_chips = ('<button class="chip" data-f="on">温泉5km以内</button><button class="chip" data-f="dg">犬連れ情報あり</button>'
+               '<button class="chip" data-f="lg">大型車OK</button><button class="chip" data-f="cv">コンビニ近い</button>')
+    body = f"""<div class="hero"><h1>今夜どこに停める？<br>近くに温泉、犬と歩ける道、うまい店。</h1>
+<p>全国の道の駅と、RVパーク・湯YOUパークなど泊まれる施設、SA・PA、大きめの駐車場を1か所に。関東・甲信越・静岡・名古屋周辺は特に細かく載せています。</p>
+<div class="stats"><div><b>{cnt['michi']:,}</b>道の駅</div><div><b>{cnt['rv'] + cnt['camp']:,}</b>泊まれる施設</div><div><b>{cnt['sapa']:,}</b>SA・PA</div><div><b>{cnt['parking']:,}</b>大きめの駐車場</div><div><b>{focus_n:,}</b>関東・甲信越・東海</div></div></div>
+<div class="search"><input id="q" type="search" placeholder="道の駅の名前、市町村、温泉地で探す（例：富士、箱根、諏訪）" autocomplete="off"></div>
+<div class="panel"><div class="lab">地域</div><div class="chips">{area_chips}</div><div class="chips" id="prefs"></div>
+<div class="lab">種類</div><div class="chips">{kind_chips}</div><div class="lab">条件</div><div class="chips">{f_chips}</div></div>
+<div class="count" id="count"></div><div class="list" id="list"></div><button class="more" id="more">もっと見る</button>
+<script>{js}</script>"""
+    (OUT / "index.html").write_text(page(SITE_NAME, body, TAGLINE + "。全国の道の駅と車中泊できる施設に、温泉・犬の散歩・食事処・寄り道情報を添えて。", "/"),
+                                    encoding="utf-8")
+
+    # 地図
+    mjs = JS_MAP.replace("__KIND__", json.dumps(kind_js, ensure_ascii=False)).replace("__PREFS__", json.dumps(PREFS, ensure_ascii=False))
+    legend = "".join(f'<button class="chip on" data-k="{k}"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:{v[1]};margin-right:4px"></i>{v[0]}</button>'
+                     for k, v in KIND.items())
+    mbody = (f'<h1 style="font-size:22px;margin:14px 0 4px">地図でさがす</h1><div class="chips">{legend}<button class="chip" id="loc">現在地</button></div>'
+             f'<div id="map"></div><p class="src">Googleマップに取り込む：<a href="/kml/">マイマップ用ファイル（KML）</a></p>'
+             f'<script src="/leaflet/leaflet.js"></script><script>{mjs}</script>')
+    (OUT / "map").mkdir()
+    (OUT / "map" / "index.html").write_text(page("地図", mbody, "全国の道の駅・車中泊スポットの地図", "/map/", '<link rel="stylesheet" href="/leaflet/leaflet.css">'), encoding="utf-8")
+
+    # 地域別
+    by_pref = defaultdict(list)
+    for s in spots:
+        by_pref[s.get("pref")].append(s)
+    blocks = []
+    for a, ps in AREAS:
+        links = "".join(f'<a href="/area/{pref_no(p):02d}/">{p}（{len(by_pref[p])}）</a>' for p in ps)
+        blocks.append(f'<div class="area {"f" if a in FOCUS_AREAS else ""}"><h3>{a}</h3>{links}</div>')
+    (OUT / "area").mkdir()
+    (OUT / "area" / "index.html").write_text(page("地域別", f'<h1 style="font-size:24px;margin:16px 0 0">地域別</h1><div class="area-grid">{"".join(blocks)}</div>', "都道府県別の道の駅・車中泊スポット一覧", "/area/"), encoding="utf-8")
+    for p in PREFS:
+        ss = by_pref.get(p, [])
+        secs = []
+        for k, (lab, col) in KIND.items():
+            xs = [s for s in ss if s["kind"] == k]
+            if not xs:
+                continue
+            xs.sort(key=lambda s: -s.get("score", 0))
+            cards = "".join(
+                f'<a class="card" style="--c:{col}" href="/s/{s["sid"]}/"><div class="ph" style="{("background-image:url(" + e(photos_for(s, photos)[0]["thumb"]) + ")") if photos_for(s, photos) else ""}"></div>'
+                f'<div><div class="nm">{e(s["name"])}</div><div class="sub">{e(s.get("city", ""))}</div><div class="ic">{"".join(f"<span class={c}>{e(t)}</span>" for c, t in icons(s)[:4])}</div></div></a>'
+                for s in xs)
+            secs.append(f'<h2 class="sec">{lab}（{len(xs)}）</h2><div class="list">{cards}</div>')
+        d = OUT / "area" / f"{pref_no(p):02d}"
+        d.mkdir()
+        d.joinpath("index.html").write_text(page(f"{p}の道の駅・車中泊スポット", f'<div class="crumb"><a href="/">トップ</a> › <a href="/area/">地域別</a> › {p}</div><h1 style="font-size:24px;margin:8px 0">{p}の道の駅・車中泊スポット</h1>{"".join(secs)}',
+                                                 f"{p}の道の駅、RVパーク、SA・PA。温泉・犬連れ・食事処の情報つき", f"/area/{pref_no(p):02d}/"), encoding="utf-8")
+
+    # KML
+    (OUT / "kml").mkdir()
+    links = []
+    for a, ps in AREAS:
+        xs = [s for s in spots if s.get("pref") in ps]
+        fn = f"{AREAS.index((a, ps)) + 1:02d}.kml"
+        (OUT / "kml" / fn).write_text(kml(xs, f"{SITE_NAME} {a}"), encoding="utf-8")
+        links.append(f'<li><a href="/kml/{fn}" download>{a}（{len(xs)}か所）</a></li>')
+    kbody = (f'<h1 style="font-size:24px;margin:16px 0 4px">Googleマイマップ用ファイル</h1><p>地域ごとのKMLファイルです。Googleマイマップ（<a href="https://www.google.com/mymaps" target="_blank">https://www.google.com/mymaps</a>）で「新しい地図を作成」→「インポート」から読み込むと、自分のGoogleマップにスポットが並びます。マイマップは1レイヤー2,000か所までなので、地域ごとに分けています。</p><ul>{"".join(links)}</ul>')
+    (OUT / "kml" / "index.html").write_text(page("マイマップ用ファイル", kbody, "", "/kml/"), encoding="utf-8")
+
+    # このサイトについて
+    about = f"""<h1 style="font-size:24px;margin:16px 0 4px">このサイトについて</h1>
+<section class="blk"><h2>車中泊の考え方</h2><p>道の駅とSA・PAは休憩のための施設です。仮眠はできますが、宿泊を目的にした利用はできません。このサイトで「泊まれる」と書くのは、RVパーク、湯YOUパーク、車中泊を受け入れているキャンプ場など、施設自身が車中泊を受け入れると明示している場所だけです。地図データだけで載せているオートキャンプ場や駐車場は「未確認」と書いています。</p>
+<p>「過ごしやすさの目安」の星は、駐車台数、併設の泊まれる施設、近くの温泉・コンビニ・飲食店などから自動で計算した点数です。車中泊の許可や施設の評価ではありません。</p></section>
+<section class="blk"><h2>情報の出どころ</h2><ul>
+<li>道の駅の名前・位置・住所・電話・駐車台数・営業時間・設備：<a href="https://www.michi-no-eki.jp/" target="_blank">道の駅公式ホームページ</a>（全国「道の駅」連絡会）の掲載内容から事実情報だけを取り出しています。</li>
+<li>RVパーク・湯YOUパークなど：<a href="https://www.kurumatabi.com/" target="_blank">くるま旅クラブ</a>（日本RV協会）の掲載内容から、料金・受付時間・ペット可否などの事実情報を取り出しています。予約はそれぞれの施設へ。</li>
+<li>温泉、飲食店、店、公園、ドッグラン、観光地、SA・PA、駐車場：<a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors</a>（ODbL）。営業時間はボランティアが登録した内容で、店には確かめていません。</li>
+<li>写真：Wikimedia Commons。撮影者とライセンスを写真ごとに表示し、非営利限定のものは使っていません。</li>
+<li>地図：国土地理院の地理院タイル、Googleマップ。</li></ul>
+<p>営業時間・料金・ルールは変わります。出かける前に、各施設の公式情報で確かめてください。間違いを見つけたら教えてください。</p></section>"""
+    (OUT / "about").mkdir()
+    (OUT / "about" / "index.html").write_text(page("このサイトについて", about, "", "/about/"), encoding="utf-8")
+
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n" if PUBLIC else "User-agent: *\nDisallow: /\n", encoding="utf-8")
+    urls = ["/", "/map/", "/area/", "/about/"] + [f"/area/{i:02d}/" for i in range(1, 48)] + [f'/s/{s["sid"]}/' for s in spots]
+    (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                                     + "".join(f"<url><loc>{SITE_URL}{u}</loc></url>" for u in urls) + "</urlset>", encoding="utf-8")
+    print("built", len(spots), "spots")
+
+
+if __name__ == "__main__":
+    main()
