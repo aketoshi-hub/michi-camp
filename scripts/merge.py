@@ -68,7 +68,7 @@ class Grid:
 
 
 def nm(t):
-    return t.get("name:ja") or t.get("name") or ""
+    return (t.get("name:ja") or t.get("name") or "").replace(";", "・")
 
 
 def is_chain(t):
@@ -352,7 +352,6 @@ def main():
         s["score"] = score(s)
     spots.sort(key=lambda s: (PREFS.index(s["pref"]) if s.get("pref") in PREFS else 99, s["kind"] != "michi", s["name"]))
     dump(D / "spots.json", spots)
-    from collections import Counter
     print(Counter(s["kind"] for s in spots), "focus", sum(s["focus"] for s in spots))
 
 
@@ -391,9 +390,22 @@ def rv_facts(info, r):
         f["outside"] = "車外での\n椅子・テーブル展開\n可" in info["駐車場"]
     for k, key in (("トイレ", "toilet"), ("ダンプステーション", "dump"), ("ゴミ処理対応", "trash"), ("電源の有無", "power"),
                    ("水道", "water"), ("ドッグランの利用", "dogrun"), ("コインランドリー", "laundry"), ("Wi-Fiの利用", "wifi"),
-                   ("予約", "reserve"), ("発電機の使用", "generator")):
+                   ("発電機の使用", "generator")):
         if info.get(k):
             f[key] = first_line(info[k])[:80]
+    rs = info.get("予約", "")
+    if rs:
+        bits = []
+        for lab in ("予約期限", "電話予約", "WEB予約"):
+            m = re.search(lab + r"\n([^\n]+)", rs)
+            if m:
+                bits.append(f"{lab}：{m.group(1).strip()}")
+        if "予約不要" in rs:
+            bits.insert(0, "予約不要")
+        if "当日空き予約可" in rs:
+            bits.append("当日空きがあれば可")
+        if bits:
+            f["reserve"] = " ／ ".join(bits)[:160]
     if r.get("baths"):
         f["baths"] = [{"name": b.get("入浴施設名", "")[:60], "access": first_line(b.get("距離・アクセス"))[:80],
                        "fee": b.get("入浴料金", "")[:160], "hours": b.get("営業日時", "")[:160], "spring": b.get("温泉名", "")[:60]}
