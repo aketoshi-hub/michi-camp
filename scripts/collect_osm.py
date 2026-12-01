@@ -52,22 +52,42 @@ KEEP = ["name", "name:ja", "amenity", "shop", "leisure", "tourism", "historic", 
         "description", "description:ja", "parking", "surface"]
 
 
-def fetch(pref: str) -> list:
-    q = f'[out:json][timeout:600][maxsize:1073741824];area["name"="{pref}"]["admin_level"="4"]->.a;({SEL});out tags center qt;'
+GROUPS = None
+
+
+def groups():
+    lines = [l for l in SEL.strip().split("\n") if l.strip()]
+    food = [l for l in lines if "restaurant" in l]
+    shop = [l for l in lines if '"shop"' in l or "marketplace" in l]
+    rest = [l for l in lines if l not in food and l not in shop]
+    half = len(rest) // 2
+    return [food, shop, rest[:half], rest[half:]]
+
+
+def fetch_one(pref: str, sel: str) -> list:
+    q = f'[out:json][timeout:400];area["name"="{pref}"]["admin_level"="4"]->.a;({sel});out tags center qt;'
     data = urllib.parse.urlencode({"data": q}).encode()
     last = None
-    for ep in EPS * 2:
+    for n, ep in enumerate(EPS * 3):
         try:
-            b = get(ep, delay=5, timeout=700, tries=2, data=data)
+            b = get(ep, delay=5, timeout=500, tries=1, data=data)
             j = json.loads(b)
-            if j.get("remark") and "error" in j["remark"].lower():
+            if j.get("remark") and ("error" in j["remark"].lower() or "timed out" in j["remark"].lower()):
                 raise RuntimeError(j["remark"])
             return j["elements"]
         except Exception as ex:
             last = ex
             print("  retry", ep, ex, flush=True)
-            time.sleep(30)
+            time.sleep(30 + 30 * n)
     raise RuntimeError(last)
+
+
+def fetch(pref: str) -> list:
+    out = []
+    for g in groups():
+        out += fetch_one(pref, "\n".join(g))
+        time.sleep(5)
+    return out
 
 
 def slim(e: dict) -> dict | None:
@@ -90,7 +110,11 @@ def main():
         if p.exists():
             continue
         t0 = time.time()
-        els = fetch(pref)
+        try:
+            els = fetch(pref)
+        except Exception as ex:
+            print("SKIP", pref, ex, flush=True)
+            continue
         rows = [r for r in (slim(e) for e in els) if r]
         with gzip.open(p, "wt", encoding="utf-8") as f:
             json.dump(rows, f, ensure_ascii=False)

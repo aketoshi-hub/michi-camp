@@ -12,7 +12,7 @@ import json
 import math
 import re
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -271,6 +271,14 @@ def main():
     G = defaultdict(lambda: Grid([]), {k: Grid(v) for k, v in G.items()})
 
     spots = []
+    # 一覧の2ページ目以降は県名が取れないので、同じ一覧（mne_pref）の県名で補う
+    code_pref = defaultdict(Counter)
+    for m in mlist.values():
+        if m.get("pref"):
+            code_pref[m["mne_pref"]][m["pref"]] += 1
+    for m in mlist.values():
+        if not m.get("pref") and code_pref.get(m["mne_pref"]):
+            m["pref"] = code_pref[m["mne_pref"]].most_common(1)[0][0]
     # 道の駅
     for vid, m in mlist.items():
         if m.get("lat") is None:
