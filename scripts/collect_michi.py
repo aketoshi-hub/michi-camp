@@ -6,7 +6,7 @@ robots.txt の Crawl-delay 10 を守る。途中で止まっても、次の実�
   python3 scripts/collect_michi.py --budget 300   # 分
 """
 from __future__ import annotations
-import argparse, html, re, time, sys
+import argparse, html, os, re, subprocess, time, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from net import get, load, dump
@@ -113,6 +113,8 @@ def main():
             print("ERR", vid, ex)
         if i % 25 == 0:
             dump(DETAIL, detail); print(i, vid, flush=True)
+        if i and i % 150 == 0 and os.environ.get("GITHUB_ACTIONS"):
+            subprocess.run(["bash", "scripts/save.sh", "道の駅データ（途中）", str(LIST), str(DETAIL)])
     dump(DETAIL, detail)
     print("detail", len(detail))
 
