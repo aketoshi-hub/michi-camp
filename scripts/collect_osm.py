@@ -103,7 +103,9 @@ def slim(e: dict) -> dict | None:
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     only = sys.argv[1:]
-    for i, pref in enumerate(PREFS, 1):
+    focus = ["東京都", "神奈川県", "埼玉県", "千葉県", "茨城県", "栃木県", "群馬県", "山梨県", "長野県", "新潟県", "静岡県", "愛知県", "岐阜県", "三重県"]
+    order = sorted(enumerate(PREFS, 1), key=lambda x: (x[1] not in focus, x[0]))
+    for i, pref in order:
         if only and pref not in only:
             continue
         p = OUT / f"{i:02d}.json.gz"
