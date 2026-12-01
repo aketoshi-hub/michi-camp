@@ -3,7 +3,7 @@
 出力は data/osm/<JIS番号>.json（必要な項目だけに絞る）。データは © OpenStreetMap contributors（ODbL）。
 """
 from __future__ import annotations
-import gzip, json, sys, time, urllib.parse
+import gzip, json, os, subprocess, sys, time, urllib.parse
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from net import get, dump
@@ -95,6 +95,8 @@ def main():
         with gzip.open(p, "wt", encoding="utf-8") as f:
             json.dump(rows, f, ensure_ascii=False)
         print(pref, len(rows), f"{time.time()-t0:.0f}s", flush=True)
+        if i % 8 == 0 and os.environ.get("GITHUB_ACTIONS"):
+            subprocess.run(["bash", "scripts/save.sh", "OSMデータ（途中）", str(OUT)])
         time.sleep(10)
 
 
