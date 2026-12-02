@@ -1,0 +1,24 @@
+User-agent: *
+Disallow: /orders/start
+Disallow: /users/login
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: RiverBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: SERanking
+Disallow: /
