@@ -44,7 +44,13 @@ def parse(t):
                     d["lat"], d["lng"] = float(m.group(1)), float(m2.group(1))
             if "lat" in d:
                 break
+    # 設備・車種はアイコン画像で出ているので alt / ファイル名も残す
+    d["icons"] = sorted(set(re.findall(r"<img[^>]+(?:alt|title)=['\"]([^'\"]{2,30})['\"]", t)) |
+                        set(re.findall(r"/img/[^'\"]*?/([a-z0-9_\-]+)\.(?:png|svg|jpg)", t)))
     s = text(t)
+    m = re.search(r"検索結果一覧\s*>\s*([^\n]+)", s)
+    if m:
+        d["name"] = m.group(1).strip()
     m = re.search(r"((?:北海道|東京都|京都府|大阪府|[^\s]{2,3}県)[^\s\n]{2,60})", s)
     if m:
         d["address"] = m.group(1)
@@ -69,7 +75,7 @@ def main():
         if time.time() - t0 > 280 * 60 or (i > 900 and miss > 200):
             break
         k = str(i)
-        if k in data:
+        if k in data and "icons" in data[k]:
             miss = 0
             continue
         try:
