@@ -1,11 +1,10 @@
-name: OSMを並列で集める
+name: OSMを地域ごとに集める（Geofabrik）
 
 on:
+  push:
+    branches: [claude/project-thread-63azsi]
+    paths: [scripts/osm_pbf.py, .github/workflows/osm.yml]
   workflow_dispatch:
-    inputs:
-      groups:
-        description: "JSON配列。各要素はスペース区切りの県名"
-        required: true
 
 permissions:
   contents: write
@@ -13,19 +12,16 @@ permissions:
 jobs:
   osm:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 8
       matrix:
-        prefs: ${{ fromJSON(inputs.groups) }}
+        region: [kanto, chubu, hokkaido, tohoku, kansai, chugoku, shikoku, kyushu]
     steps:
       - uses: actions/checkout@v4
-      - name: OpenStreetMap から集める
-        continue-on-error: true
-        env:
-          NOSAVE: "1"
-        run: python3 scripts/collect_osm.py ${{ matrix.prefs }}
+      - run: sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
+      - name: 抜き出す
+        run: python3 scripts/osm_pbf.py ${{ matrix.region }}
       - name: 保存
         if: always()
-        run: bash scripts/save.sh "OSMデータ（${{ matrix.prefs }}）" data/raw/osm
+        run: bash scripts/save.sh "OSMデータ（${{ matrix.region }}）" data/raw/osm
