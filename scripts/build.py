@@ -39,11 +39,11 @@ AREAS = [("関東", ["茨城県", "栃木県", "群馬県", "埼玉県", "千葉
 FOCUS_AREAS = {"関東", "甲信越", "静岡・名古屋周辺"}
 AREA_OF = {p: a for a, ps in AREAS for p in ps}
 KIND = {  # 表示名, 色, 短い説明
-    "michi": ("道の駅", "#2f6b4f"),
-    "rv": ("泊まれる施設", "#c2621d"),
-    "camp": ("RV・オートキャンプ場", "#a0522d"),
-    "sapa": ("SA・PA", "#3a5f8f"),
-    "parking": ("大きめの駐車場", "#6b6b6b"),
+    "michi": ("道の駅", "#0ca678"),
+    "rv": ("泊まれる施設", "#ff6b3d"),
+    "camp": ("RV・オートキャンプ場", "#f08c00"),
+    "sapa": ("SA・PA", "#2f80ed"),
+    "parking": ("大きめの駐車場", "#8e6cd8"),
 }
 e = html.escape
 
@@ -82,39 +82,40 @@ def km_txt(k):
 
 
 CSS = """
-:root{--bg:#f4f1ea;--bg2:#e9e4d8;--ink:#1f2421;--ink2:#58605a;--line:#d6d0c2;--card:#fffdf9;--green:#2f6b4f;--orange:#c2621d;
---blue:#3a5f8f;--warn:#9a3a2a;--ok:#2f6b3a}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171a18;--bg2:#222724;--ink:#e9ece7;--ink2:#a9b1aa;--line:#353b37;--card:#1e2220;
---green:#6fbf93;--orange:#f0a060;--blue:#8fb0dd;--warn:#f08e7a;--ok:#8fd09a}}
+:root{color-scheme:light;--bg:#ffffff;--bg2:#f1f6ff;--ink:#1d2440;--ink2:#5b6480;--line:#e2e8f3;--card:#ffffff;--green:#0ca678;--orange:#ff6b3d;
+--blue:#2f80ed;--yellow:#ffc933;--pink:#ff5c8a;--warn:#e03131;--ok:#0ca678;
+--pop:linear-gradient(90deg,#ff6b3d,#ffc933 35%,#0ca678 65%,#2f80ed)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,-apple-system,sans-serif;line-height:1.75;font-size:16px}
 a{color:var(--blue)}
-header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(29,36,64,.06)}
+header.site:after{content:"";display:block;height:4px;background:var(--pop)}
 header.site .in{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:19px;color:var(--ink);text-decoration:none;letter-spacing:.04em;line-height:1.2}
+.logo{font-weight:900;font-size:19px;color:var(--orange);text-decoration:none;letter-spacing:.04em;line-height:1.2}
 .logo small{display:block;font-size:10px;font-weight:400;color:var(--ink2);letter-spacing:.06em}
 nav.main{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
 nav.main a{color:var(--ink);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:999px}
-nav.main a:hover{background:var(--bg2)}
+nav.main a{font-weight:700}nav.main a:hover{background:#fff3c4}
 main{max-width:1100px;margin:0 auto;padding:0 16px 64px}
-.hero{padding:34px 0 10px}
+.hero{margin:18px -4px 6px;padding:26px 20px 18px;border-radius:24px;background:radial-gradient(circle at 92% 12%,#ffe066 0 60px,transparent 61px),linear-gradient(135deg,#fff4cc 0%,#ffe3ec 45%,#dff0ff 100%)}
 .hero h1{font-size:clamp(26px,6vw,40px);line-height:1.35;margin:0 0 10px}
-.hero p{color:var(--ink2);margin:0 0 6px;max-width:720px}
+.hero p{color:#3d4566;margin:0 0 6px;max-width:720px}
 .stats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--ink2)}
-.stats b{display:block;font-size:22px;color:var(--ink)}
+.stats div{background:#fff;border:0;box-shadow:0 2px 8px rgba(29,36,64,.08);border-radius:14px;padding:8px 12px;font-size:13px;color:var(--ink2)}
+.stats b{display:block;font-size:22px;color:var(--orange)}.stats div:nth-child(2) b{color:var(--green)}.stats div:nth-child(3) b{color:var(--blue)}.stats div:nth-child(4) b{color:#8e6cd8}
 .search{position:relative;margin:16px 0 8px}
-.search input{width:100%;font-size:17px;padding:14px 16px;border-radius:14px;border:2px solid var(--green);background:var(--card);color:var(--ink);font-family:inherit}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0 16px}
+.search input{width:100%;font-size:17px;padding:14px 16px;border-radius:14px;border:3px solid var(--blue);box-shadow:0 4px 14px rgba(47,128,237,.15);background:var(--card);color:var(--ink);font-family:inherit}
+.panel{background:var(--bg2);border:0;border-radius:16px;padding:12px 14px;margin:10px 0 16px}
 .lab{font-size:12px;color:var(--ink2);font-weight:700;margin:6px 0 2px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}
 .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit;text-decoration:none;line-height:1.3}
-.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
 .chip.focus{border-color:var(--orange);color:var(--orange);font-weight:700}
 .chip.focus.on{background:var(--orange);color:#fff}
 .count{font-size:14px;color:var(--ink2);margin:6px 0 10px}.count b{font-size:20px;color:var(--ink)}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.card{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:10px 12px;text-decoration:none;color:var(--ink)}
+.card{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 8px rgba(29,36,64,.05);transition:transform .15s,box-shadow .15s;border-left:5px solid var(--c);border-radius:14px;padding:10px 12px;text-decoration:none;color:var(--ink)}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(29,36,64,.12)}
 .card .ph{flex:0 0 84px;height:84px;border-radius:10px;background:var(--bg2) center/cover no-repeat}
 .card .nm{font-weight:700;line-height:1.4}
 .card .sub{font-size:12px;color:var(--ink2)}
@@ -123,12 +124,12 @@ main{max-width:1100px;margin:0 auto;padding:0 16px 64px}
 .ic span.g{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
 .ic span.o{background:color-mix(in srgb,var(--orange) 16%,transparent);color:var(--orange)}
 .kb{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--c);border-radius:4px;padding:0 6px;margin-right:4px}
-.more{display:block;margin:16px auto;padding:12px 24px;border-radius:999px;border:1px solid var(--ink);background:var(--card);color:var(--ink);font-size:15px;cursor:pointer;font-family:inherit}
+.more{display:block;margin:16px auto;padding:12px 28px;border-radius:999px;border:0;background:var(--orange);color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(255,107,61,.3);font-size:15px;cursor:pointer;font-family:inherit}
 .area-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:12px 0 24px}
 .area{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.area h3{margin:0 0 6px;font-size:16px}.area.f{border-color:var(--orange);border-width:2px}
+.area h3{margin:0 0 6px;font-size:16px}.area.f{border-color:var(--orange);border-width:2px;background:#fff8f3}
 .area a{display:inline-block;margin:2px 8px 2px 0;font-size:14px}
-h2.sec{font-size:21px;margin:30px 0 8px}
+h2.sec{font-size:21px;margin:30px 0 8px}h2.sec:after{content:"";display:block;width:56px;height:5px;border-radius:3px;background:var(--pop);margin-top:4px}
 /* スポット */
 .sp-head{padding:20px 0 6px}
 .sp-head h1{font-size:clamp(24px,5.5vw,36px);margin:4px 0;line-height:1.35}
@@ -138,16 +139,16 @@ h2.sec{font-size:21px;margin:30px 0 8px}
 .gallery img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;background:var(--bg2)}
 .gallery figcaption{font-size:10px;color:var(--ink2);line-height:1.4;margin-top:2px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:14px 0}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.tile{background:var(--bg2);border:0;border-radius:12px;padding:8px 10px}
 .tile .k{font-size:11px;color:var(--ink2)}.tile .v{font-weight:700;line-height:1.4}
 .tile .v small{font-weight:400;font-size:12px;color:var(--ink2)}
 .btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0}
 .btn{display:flex;justify-content:center;align-items:center;padding:12px;border-radius:12px;border:1px solid var(--ink);color:var(--ink);background:var(--card);text-decoration:none;font-weight:700;font-size:15px}
-.btn.pri{background:var(--green);border-color:var(--green);color:#fff}
+.btn.pri{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 4px 12px rgba(255,107,61,.3)}
 .note{font-size:13px;border-radius:12px;padding:10px 12px;margin:10px 0;background:color-mix(in srgb,var(--orange) 10%,var(--card));border:1px solid color-mix(in srgb,var(--orange) 40%,transparent)}
 .note.ok{background:color-mix(in srgb,var(--ok) 10%,var(--card));border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
 section.blk{margin:26px 0}
-section.blk h2{font-size:19px;margin:0 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+section.blk h2{font-size:19px;margin:0 0 8px;padding:2px 0 4px 12px;border-left:6px solid var(--yellow);border-bottom:2px dashed var(--line)}
 section.blk h2 small{font-size:12px;font-weight:400;color:var(--ink2);margin-left:6px}
 table.info{width:100%;border-collapse:collapse;font-size:14px}
 table.info th{text-align:left;white-space:nowrap;color:var(--ink2);font-weight:400;padding:6px 10px 6px 0;vertical-align:top;width:7em}
@@ -162,7 +163,7 @@ ul.pois a.m{font-size:12px;margin-left:6px;white-space:nowrap}
 .fac{display:flex;gap:4px;flex-wrap:wrap}.fac span{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 7px}
 iframe.gmap{width:100%;height:320px;border:0;border-radius:12px}
 .src{font-size:12px;color:var(--ink2)}
-footer{border-top:1px solid var(--line);padding:24px 16px;color:var(--ink2);font-size:12px;text-align:center}
+footer{border-top:4px solid transparent;border-image:var(--pop) 1;background:var(--bg2);padding:24px 16px;color:var(--ink2);font-size:12px;text-align:center}
 #map{height:calc(100vh - 140px);min-height:420px;border-radius:12px;border:1px solid var(--line)}
 .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin:6px 0}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
@@ -514,7 +515,7 @@ def kml(spots, name):
         d = f'{s["kind_ja"]}　{SITE_URL}/s/{s["sid"]}/'
         pm.append(f'<Placemark><name>{e(s["name"])}</name><description>{e(d)}</description><styleUrl>#{s["kind"]}</styleUrl>'
                   f'<Point><coordinates>{s["lng"]},{s["lat"]},0</coordinates></Point></Placemark>')
-    colors = {"michi": "ff4f6b2f", "rv": "ff1d62c2", "camp": "ff2d52a0", "sapa": "ff8f5f3a", "parking": "ff6b6b6b"}
+    colors = {"michi": "ff78a60c", "rv": "ff3d6bff", "camp": "ff008cf0", "sapa": "ffed802f", "parking": "ffd86c8e"}
     styles = "".join(f'<Style id="{k}"><IconStyle><color>{v}</color></IconStyle></Style>' for k, v in colors.items())
     return f'<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>{e(name)}</name>{styles}{"".join(pm)}</Document></kml>'
 
