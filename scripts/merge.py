@@ -325,6 +325,32 @@ def main():
         s["rv"] = rv_facts(info, r)
         spots.append(s)
 
+    # RV-Park.jp（日本RV協会の公式予約サイト）：くるま旅クラブと重なるものは予約ページを足し、ないものは新しく載せる
+    rvp = load(D / "rvp.json", {})
+    rvg = Grid([{"lat": s["lat"], "lng": s["lng"], "s": s} for s in spots if s["kind"] == "rv"])
+    for k, r in rvp.items():
+        if not r.get("lat") or not r.get("name") or r["name"] in ("施設", "エラー"):
+            continue
+        f = rvp_facts(r)
+        hit = None
+        for d, o in rvg.near(r["lat"], r["lng"], 5):
+            if d <= 0.4 or (norm_rv(o["s"]["name"]) and (norm_rv(o["s"]["name"]) in norm_rv(r["name"]) or norm_rv(r["name"]) in norm_rv(o["s"]["name"]))):
+                hit = o["s"]
+                break
+        if hit:
+            hit["rv"]["book"] = r["src"]
+            for kk, vv in f.items():
+                hit["rv"].setdefault(kk, vv)
+            continue
+        addr = re.sub(r"^〒\s*\d{3}-?\d{4}\s*", "", r.get("address", "")).strip()
+        s = {"sid": "p" + k, "kind": "rv", "rvtype": "rvpark", "kind_ja": "RVパーク", "name": r["name"], "lat": r["lat"],
+             "lng": r["lng"], "address": addr, "pref": pref_from_addr(addr), "src": r["src"], "fetched": r.get("fetched"), "rv": f,
+             "srcname": "rvpark"}
+        if f.get("tel"):
+            s["tel"] = f.pop("tel")
+        spots.append(s)
+        rvg = Grid([{"lat": x["lat"], "lng": x["lng"], "s": x} for x in spots if x["kind"] == "rv"])
+
     # OSM：SA・PA、大きめの駐車場、RV・オートキャンプ場（上と重ならないもの）
     exist = Grid([{"lat": s["lat"], "lng": s["lng"], "name": s["name"], "sid": s["sid"], "kind": s["kind"]} for s in spots])
     for r in osm:
@@ -435,6 +461,50 @@ def rv_facts(info, r):
     if r.get("stores"):
         f["stores"] = [x.replace("\n", " ") for x in r["stores"][:8]]
     return f
+
+
+def norm_rv(n):
+    n = re.sub(r"【.*?】|\(.*?\)|（.*?）", "", n)
+    n = re.sub(r"RVパーク|ＲＶパーク|RVPARK|ライト|湯YOUパーク|くるま旅パーク|[\s　・]", "", n, flags=re.I)
+    return n.lower()
+
+
+def rvp_facts(r):
+    t = r.get("text", "")
+    ic = set(r.get("icons", []))
+    f = {"book": r["src"]}
+    m = re.search(r"1泊\n([\d,]+)\s*円", t)
+    if m:
+        f["price"] = f"1泊 {m.group(1)}円〜／1台（区画・人数で変わる）"
+    m = re.search(r"利用可能台数\n(\d+)", t)
+    if m:
+        f["slots"] = int(m.group(1))
+    m = re.search(r"チェックイン ([^\n]+)\nチェックアウト ([^\n]+)", t)
+    if m:
+        f["checkin"] = f"チェックイン {m.group(1)} / チェックアウト {m.group(2)}"
+    bits = [x for x in re.findall(r"(WEB予約: [◯×]|電話予約: [◯×]|メール予約: [◯×])", t)]
+    if bits:
+        f["reserve"] = " ／ ".join(b.replace("◯", "可").replace("×", "不可") for b in bits)
+    m = re.search(r"電話：\s*([\d\-]+)", t)
+    if m:
+        f["tel"] = m.group(1)
+    m = re.search(r"休業期間\n([^\n]+)", t)
+    if m and "予約方法" not in m.group(1):
+        f["season"] = m.group(1)[:80]
+    f["sizes"] = [c.replace("トラベルトレーラー", "トレーラー").replace("軽キャンピングカー", "軽キャン") for c in r.get("cars", [])]
+    f["pet"] = "可" if "ペットOK" in ic else ""
+    f["power"] = "あり" if "電源あり" in ic else ""
+    f["toilet"] = "24時間" if "24時間トイレあり" in ic else ""
+    f["trash"] = "可" if "ごみ処理可能" in ic else ""
+    f["water"] = "あり" if "水道あり" in ic else ""
+    f["dump"] = "あり" if "ダンプステーションあり" in ic else ""
+    f["dogrun"] = "あり" if "ドッグランあり" in ic else ""
+    f["outside"] = "車外のテーブル利用ＯＫ" in ic
+    f["generator"] = "可" if "発電機OK" in ic else ""
+    f["fire"] = "可" if "焚火OK" in ic else ""
+    f["bath_in"] = "施設内入浴施設あり" in ic
+    f["bath_near"] = "近隣入浴施設あり" in ic
+    return {k: v for k, v in f.items() if v not in ("", [], None, False)}
 
 
 def score(s):

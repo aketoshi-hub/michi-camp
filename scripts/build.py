@@ -183,7 +183,7 @@ def page(title, body, desc="", path="/", extra_head=""):
 <header class="site"><div class="in"><a class="logo" href="/">{SITE_NAME}<small>{TAGLINE}</small></a>
 <nav class="main"><a href="/">さがす</a><a href="/map/">地図</a><a href="/area/">地域別</a><a href="/about/">このサイトについて</a></nav></div></header>
 <main>{body}</main>
-<footer>{SITE_NAME}　道の駅の基本情報：道の駅公式ホームページ（全国「道の駅」連絡会）／車中泊施設：くるま旅クラブ（日本RV協会）の掲載情報／周辺施設：© OpenStreetMap contributors（ODbL）／写真：Wikimedia Commons（写真ごとに撮影者とライセンスを表示）<br>営業時間や料金は変わります。出かける前に各施設の公式情報で確かめてください。</footer>
+<footer>{SITE_NAME}　道の駅の基本情報：道の駅公式ホームページ（全国「道の駅」連絡会）／車中泊施設：くるま旅クラブ・RV-Park.jp（日本RV協会）の掲載情報／周辺施設：© OpenStreetMap contributors（ODbL）／写真：Wikimedia Commons（写真ごとに撮影者とライセンスを表示）<br>営業時間や料金は変わります。出かける前に各施設の公式情報で確かめてください。</footer>
 </body></html>"""
 
 
@@ -355,6 +355,10 @@ def spot_page(s, photos, by_id):
         if rv.get("slots"):
             row("区画数", f'{rv["slots"]}台')
         row("車外での椅子・テーブル", "可" if rv.get("outside") else "")
+        row("焚火", e(rv.get("fire", "")))
+        row("お風呂", "施設内にあり" if rv.get("bath_in") else ("近くにあり" if rv.get("bath_near") else ""))
+        if rv.get("book"):
+            row("空き・予約", f'<a href="{e(rv["book"])}" target="_blank" rel="noopener">RV-Park.jp（日本RV協会の予約サイト）で見る</a>')
         for k, lab in (("toilet", "トイレ"), ("power", "電源"), ("dump", "ダンプ"), ("trash", "ゴミ"), ("water", "水道"),
                        ("dogrun", "ドッグラン"), ("laundry", "コインランドリー"), ("wifi", "Wi-Fi"), ("generator", "発電機")):
             row(lab, e(rv.get(k, "")))
@@ -370,7 +374,8 @@ def spot_page(s, photos, by_id):
         if tg.get("website"):
             row("公式サイト", f'<a href="{e(tg["website"])}" target="_blank" rel="noopener">{e(tg["website"])}</a>')
     src = {"michi": f'道の駅公式ホームページ（全国「道の駅」連絡会）の掲載情報（{e(s.get("fetched", ""))}に取得）',
-           "rv": f'くるま旅クラブ（日本RV協会）の掲載情報（{e(s.get("fetched", ""))}に取得）',
+           "rv": (f'RV-Park.jp（日本RV協会）の掲載情報（{e(s.get("fetched", ""))}に取得）' if s.get("srcname") == "rvpark"
+                  else f'くるま旅クラブ（日本RV協会）の掲載情報（{e(s.get("fetched", ""))}に取得）'),
            }.get(s["kind"], "© OpenStreetMap contributors（地図データ。施設に確認していない情報です）")
     info = (f'<section class="blk"><h2>基本情報</h2><table class="info">{"".join(rows)}</table>'
             f'<p class="src">出典：<a href="{e(s["src"])}" target="_blank" rel="noopener">{src}</a>。変わることがあるので、行く前に確かめてください。</p></section>')
@@ -611,7 +616,7 @@ def main():
 <p>「過ごしやすさの目安」の星は、駐車台数、併設の泊まれる施設、近くの温泉・コンビニ・飲食店などから自動で計算した点数です。車中泊の許可や施設の評価ではありません。</p></section>
 <section class="blk"><h2>情報の出どころ</h2><ul>
 <li>道の駅の名前・位置・住所・電話・駐車台数・営業時間・設備：<a href="https://www.michi-no-eki.jp/" target="_blank">道の駅公式ホームページ</a>（全国「道の駅」連絡会）の掲載内容から事実情報だけを取り出しています。</li>
-<li>RVパーク・湯YOUパークなど：<a href="https://www.kurumatabi.com/" target="_blank">くるま旅クラブ</a>（日本RV協会）の掲載内容から、料金・受付時間・ペット可否などの事実情報を取り出しています。予約はそれぞれの施設へ。</li>
+<li>RVパーク・湯YOUパークなど：<a href="https://www.kurumatabi.com/" target="_blank">くるま旅クラブ</a>と<a href="https://rv-park.jp/" target="_blank">RV-Park.jp</a>（どちらも日本RV協会）の掲載内容から、料金・受付時間・ペット可否などの事実情報を取り出しています。予約はそれぞれの施設へ。</li>
 <li>温泉、飲食店、店、公園、ドッグラン、観光地、SA・PA、駐車場：<a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors</a>（ODbL）。営業時間はボランティアが登録した内容で、店には確かめていません。</li>
 <li>写真：Wikimedia Commons。撮影者とライセンスを写真ごとに表示し、非営利限定のものは使っていません。</li>
 <li>地図：国土地理院の地理院タイル、Googleマップ。</li></ul>
