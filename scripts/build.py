@@ -19,7 +19,7 @@ OUT = ROOT / "public"
 DATA = ROOT / "data"
 SITE_URL = "https://michi-camp.pages.dev"
 SITE_NAME = "くるま旅みちしるべ"
-TAGLINE = "キャンピングカーで行く 道の駅と車中泊スポット"
+TAGLINE = "キャンピングカーで行く 道の駅とRVパーク"
 PUBLIC = "--public" in sys.argv
 
 PREFS = ["北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県", "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県",
@@ -284,16 +284,16 @@ def spot_page(s, photos, by_id):
     def tile(k, v, sub=""):
         tiles.append(f'<div class="tile"><div class="k">{k}</div><div class="v">{v}{f" <small>{sub}</small>" if sub else ""}</div></div>')
 
-    tile("過ごしやすさの目安", f'{"★" * int(round(s.get("score", 0)))}{"☆" * (5 - int(round(s.get("score", 0))))}', f'{s.get("score", 0)}')
+    tile("立ち寄りやすさの目安", f'{"★" * int(round(s.get("score", 0)))}{"☆" * (5 - int(round(s.get("score", 0))))}', f'{s.get("score", 0)}')
     if s["kind"] == "michi":
-        tile("車中泊", "仮眠のみ" if not s.get("rv_attached") else "併設施設で泊まれる", "宿泊目的は不可")
+        tile("泊まり", "できない" if not s.get("rv_attached") else "併設のRVパーク等で", "休憩・仮眠の施設" if not s.get("rv_attached") else "道の駅の駐車場は宿泊不可")
         if s.get("park_large") is not None:
             tile("大型車の駐車", f'{s["park_large"]}台' if s["park_large"] else "なし", "公式の台数")
         if s.get("park_normal") is not None:
             tile("普通車の駐車", f'{s["park_normal"]}台')
     elif s["kind"] == "rv":
         rv = s.get("rv", {})
-        tile("車中泊", "泊まれる", e(rv.get("cond", ""))[:30])
+        tile("泊まり", "泊まれる", e(rv.get("cond", ""))[:30])
         if rv.get("lot"):
             L = rv["lot"]
             tile("区画の大きさ", f'長さ{L["len"]}m×幅{L["wid"]}m', f'高さ{L["hgt"]}m' if L.get("hgt") else "")
@@ -449,7 +449,7 @@ def spot_page(s, photos, by_id):
     body = (f'{crumb}<div class="sp-head"><span class="kb" style="--c:{c};background:{c}">{e(s["kind_ja"])}</span>'
             f'<h1>{e(s["name"])}</h1><div class="where">{e(where)}</div></div>{gal}'
             f'{stance(s)}<div class="tiles">{"".join(tiles)}</div>{btns}{info}{"".join(secs)}'
-            '<p class="src">「過ごしやすさの目安」は、駐車台数、併設の泊まれる施設、近くの温泉・コンビニ・飲食店などから計算した点数で、車中泊の許可を表すものではありません。</p>')
+            '<p class="src">「立ち寄りやすさの目安」は、駐車台数、併設の泊まれる施設、近くの温泉・コンビニ・飲食店などから計算した点数で、車中泊の許可を表すものではありません。</p>')
     desc = f'{s["name"]}（{where}）。' + "、".join(x[1] for x in icons(s)) + "。近くの温泉、犬の散歩場所、食事処、寄り道スポットまで。"
     return page(s["name"], body, desc, f'/s/{s["sid"]}/')
 
@@ -551,15 +551,15 @@ def main():
                   '<button class="chip" data-k="sapa">SA・PA</button><button class="chip" data-k="parking">大きめの駐車場</button>')
     f_chips = ('<button class="chip" data-f="on">温泉5km以内</button><button class="chip" data-f="dg">犬連れ情報あり</button>'
                '<button class="chip" data-f="lg">大型車OK</button><button class="chip" data-f="cv">コンビニ近い</button>')
-    body = f"""<div class="hero"><h1>今夜どこに停める？<br>近くに温泉、犬と歩ける道、うまい店。</h1>
+    body = f"""<div class="hero"><h1>次はどこへ走る？<br>近くに温泉、犬と歩ける道、うまい店。</h1>
 <p>全国の道の駅と、RVパーク・湯YOUパークなど泊まれる施設、SA・PA、大きめの駐車場を1か所に。関東・甲信越・静岡・名古屋周辺は特に細かく載せています。</p>
-<div class="stats"><div><b>{cnt['michi']:,}</b>道の駅</div><div><b>{cnt['rv'] + cnt['camp']:,}</b>泊まれる施設</div><div><b>{cnt['sapa']:,}</b>SA・PA</div><div><b>{cnt['parking']:,}</b>大きめの駐車場</div><div><b>{focus_n:,}</b>関東・甲信越・東海</div></div></div>
+<div class="stats"><div><b>{cnt['michi']:,}</b>道の駅</div><div><b>{cnt['rv']:,}</b>泊まれる施設</div><div><b>{cnt['sapa']:,}</b>SA・PA</div><div><b>{cnt['parking']:,}</b>大きめの駐車場</div><div><b>{focus_n:,}</b>関東・甲信越・東海</div></div></div>
 <div class="search"><input id="q" type="search" placeholder="道の駅の名前、市町村、温泉地で探す（例：富士、箱根、諏訪）" autocomplete="off"></div>
 <div class="panel"><div class="lab">地域</div><div class="chips">{area_chips}</div><div class="chips" id="prefs"></div>
 <div class="lab">種類</div><div class="chips">{kind_chips}</div><div class="lab">条件</div><div class="chips">{f_chips}</div></div>
 <div class="count" id="count"></div><div class="list" id="list"></div><button class="more" id="more">もっと見る</button>
 <script>{js}</script>"""
-    (OUT / "index.html").write_text(page(SITE_NAME, body, TAGLINE + "。全国の道の駅と車中泊できる施設に、温泉・犬の散歩・食事処・寄り道情報を添えて。", "/"),
+    (OUT / "index.html").write_text(page(SITE_NAME, body, TAGLINE + "。全国の道の駅とRVパークなど泊まれる施設に、温泉・犬の散歩・食事処・寄り道情報を添えて。", "/"),
                                     encoding="utf-8")
 
     # 地図
@@ -570,7 +570,7 @@ def main():
              f'<div id="map"></div><p class="src">Googleマップに取り込む：<a href="/kml/">マイマップ用ファイル（KML）</a></p>'
              f'<script src="/leaflet/leaflet.js"></script><script>{mjs}</script>')
     (OUT / "map").mkdir()
-    (OUT / "map" / "index.html").write_text(page("地図", mbody, "全国の道の駅・車中泊スポットの地図", "/map/", '<link rel="stylesheet" href="/leaflet/leaflet.css">'), encoding="utf-8")
+    (OUT / "map" / "index.html").write_text(page("地図", mbody, "全国の道の駅・RVパークの地図", "/map/", '<link rel="stylesheet" href="/leaflet/leaflet.css">'), encoding="utf-8")
 
     # 地域別
     by_pref = defaultdict(list)
@@ -581,7 +581,7 @@ def main():
         links = "".join(f'<a href="/area/{pref_no(p):02d}/">{p}（{len(by_pref[p])}）</a>' for p in ps)
         blocks.append(f'<div class="area {"f" if a in FOCUS_AREAS else ""}"><h3>{a}</h3>{links}</div>')
     (OUT / "area").mkdir()
-    (OUT / "area" / "index.html").write_text(page("地域別", f'<h1 style="font-size:24px;margin:16px 0 0">地域別</h1><div class="area-grid">{"".join(blocks)}</div>', "都道府県別の道の駅・車中泊スポット一覧", "/area/"), encoding="utf-8")
+    (OUT / "area" / "index.html").write_text(page("地域別", f'<h1 style="font-size:24px;margin:16px 0 0">地域別</h1><div class="area-grid">{"".join(blocks)}</div>', "都道府県別の道の駅・RVパークなど泊まれるスポット一覧", "/area/"), encoding="utf-8")
     for p in PREFS:
         ss = by_pref.get(p, [])
         secs = []
@@ -597,7 +597,7 @@ def main():
             secs.append(f'<h2 class="sec">{lab}（{len(xs)}）</h2><div class="list">{cards}</div>')
         d = OUT / "area" / f"{pref_no(p):02d}"
         d.mkdir()
-        d.joinpath("index.html").write_text(page(f"{p}の道の駅・車中泊スポット", f'<div class="crumb"><a href="/">トップ</a> › <a href="/area/">地域別</a> › {p}</div><h1 style="font-size:24px;margin:8px 0">{p}の道の駅・車中泊スポット</h1>{"".join(secs)}',
+        d.joinpath("index.html").write_text(page(f"{p}の道の駅・RVパーク", f'<div class="crumb"><a href="/">トップ</a> › <a href="/area/">地域別</a> › {p}</div><h1 style="font-size:24px;margin:8px 0">{p}の道の駅・車中泊スポット</h1>{"".join(secs)}',
                                                  f"{p}の道の駅、RVパーク、SA・PA。温泉・犬連れ・食事処の情報つき", f"/area/{pref_no(p):02d}/"), encoding="utf-8")
 
     # KML
@@ -614,7 +614,7 @@ def main():
     # このサイトについて
     about = f"""<h1 style="font-size:24px;margin:16px 0 4px">このサイトについて</h1>
 <section class="blk"><h2>車中泊の考え方</h2><p>道の駅とSA・PAは休憩のための施設です。仮眠はできますが、宿泊を目的にした利用はできません。このサイトで「泊まれる」と書くのは、RVパーク、湯YOUパーク、車中泊を受け入れているキャンプ場など、施設自身が車中泊を受け入れると明示している場所だけです。地図データだけで載せているオートキャンプ場や駐車場は「未確認」と書いています。</p>
-<p>「過ごしやすさの目安」の星は、駐車台数、併設の泊まれる施設、近くの温泉・コンビニ・飲食店などから自動で計算した点数です。車中泊の許可や施設の評価ではありません。</p></section>
+<p>「立ち寄りやすさの目安」の星は、駐車台数、併設の泊まれる施設、近くの温泉・コンビニ・飲食店などから自動で計算した点数です。車中泊の許可や施設の評価ではありません。</p></section>
 <section class="blk"><h2>情報の出どころ</h2><ul>
 <li>道の駅の名前・位置・住所・電話・駐車台数・営業時間・設備：<a href="https://www.michi-no-eki.jp/" target="_blank">道の駅公式ホームページ</a>（全国「道の駅」連絡会）の掲載内容から事実情報だけを取り出しています。</li>
 <li>RVパーク・湯YOUパークなど：<a href="https://www.kurumatabi.com/" target="_blank">くるま旅クラブ</a>と<a href="https://rv-park.jp/" target="_blank">RV-Park.jp</a>（どちらも日本RV協会）の掲載内容から、料金・受付時間・ペット可否などの事実情報を取り出しています。予約はそれぞれの施設へ。</li>
