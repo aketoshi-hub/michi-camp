@@ -163,6 +163,15 @@ ul.pois a.m{font-size:12px;margin-left:6px;white-space:nowrap}
 .fac{display:flex;gap:4px;flex-wrap:wrap}.fac span{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 7px}
 iframe.gmap{width:100%;height:320px;border:0;border-radius:12px}
 .src{font-size:12px;color:var(--ink2)}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 10px}
+.pk a{text-decoration:none;color:var(--ink)}
+.pk-img{aspect-ratio:4/3;border-radius:12px;background:var(--bg2) center/cover no-repeat;box-shadow:0 2px 8px rgba(29,36,64,.08)}
+.pk-img.none{display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff}
+.pk-img.onsen{background:linear-gradient(135deg,#ff9a76,#ff5c8a)}.pk-img.food{background:linear-gradient(135deg,#ffd43b,#ff922b)}.pk-img.sight{background:linear-gradient(135deg,#63e6be,#4dabf7)}
+.pk-n{font-weight:700;font-size:13px;line-height:1.35;margin-top:4px}
+.pk-d{font-size:11px;color:var(--ink2)}
+.pk-cr{display:block;font-size:9px;color:var(--ink2);line-height:1.3}
+footer .op{font-weight:700;color:var(--ink);margin-bottom:6px}
 .disc{font-size:11px;line-height:1.6;color:var(--ink2);margin:-4px 0 8px}
 footer{border-top:4px solid transparent;border-image:var(--pop) 1;background:var(--bg2);padding:24px 16px;color:var(--ink2);font-size:12px;text-align:center}
 #map{height:calc(100vh - 140px);min-height:420px;border-radius:12px;border:1px solid var(--line)}
@@ -185,7 +194,7 @@ def page(title, body, desc="", path="/", extra_head=""):
 <header class="site"><div class="in"><a class="logo" href="/">{SITE_NAME}<small>{TAGLINE}</small></a>
 <nav class="main"><a href="/">さがす</a><a href="/map/">地図</a><a href="/area/">地域別</a><a href="/about/">このサイトについて</a></nav></div></header>
 <main>{body}</main>
-<footer>{SITE_NAME}　道の駅の基本情報：道の駅公式ホームページ（全国「道の駅」連絡会）／車中泊施設：くるま旅クラブ・RV-Park.jp（日本RV協会）の掲載情報／周辺施設：© OpenStreetMap contributors（ODbL）／写真：Wikimedia Commons（写真ごとに撮影者とライセンスを表示）<br>営業時間や料金は変わります。出かける前に各施設の公式情報で確かめてください。<br>車中泊・宿泊ができるかどうかは、利用する前に必ずご自身で施設へ連絡して確かめてください。掲載情報は取得した時点のもので、古い場合があります。道の駅・SA・PAは休憩のための施設で、宿泊を目的とした利用はできません。</footer>
+<footer><div class="op">運営：未来エージェンシー株式会社</div>{SITE_NAME}　道の駅の基本情報：道の駅公式ホームページ（全国「道の駅」連絡会）／車中泊施設：くるま旅クラブ・RV-Park.jp（日本RV協会）の掲載情報／周辺施設：© OpenStreetMap contributors（ODbL）／写真：Wikimedia Commons（写真ごとに撮影者とライセンスを表示）<br>営業時間や料金は変わります。出かける前に各施設の公式情報で確かめてください。<br>車中泊・宿泊ができるかどうかは、利用する前に必ずご自身で施設へ連絡して確かめてください。掲載情報は取得した時点のもので、古い場合があります。道の駅・SA・PAは休憩のための施設で、宿泊を目的とした利用はできません。</footer>
 <script>document.addEventListener('click',function(ev){{var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(/^[/]s[/]/.test(h)||(/^https?:/.test(h)&&a.host!==location.host)){{a.target='_blank';a.rel='noopener'}}}},true)</script>
 </body></html>"""
 
@@ -255,6 +264,39 @@ def stance(s):
             '夜間閉鎖や高さ制限があることもあるので、泊まる場所としては使わず、立ち寄りや日中の駐車に使ってください。</div>')
 
 
+POIPH = {}
+CUR = [""]
+EMO = {"onsen": "♨", "food": "🍴", "sight": "★"}
+
+
+def web_link(p):
+    w = (p.get("website") or "").split(";")[0].strip()
+    if w.startswith("http"):
+        return f'<a class="m" href="{e(w)}" target="_blank" rel="noopener">公式サイト</a>'
+    q = urllib.parse.quote(p["name"] + " " + CUR[0])
+    return f'<a class="m" href="https://www.google.com/search?q={q}" target="_blank" rel="noopener">検索</a>'
+
+
+def picks(items, kind, pref=""):
+    """おすすめ3件を写真つきカードで。"""
+    if not items:
+        return ""
+    cards = []
+    for p in items[:3]:
+        ph = POIPH.get(p.get("osm"))
+        w = (p.get("website") or "").split(";")[0].strip()
+        href = w if w.startswith("http") else gq(p["name"], p["lat"], p["lng"])
+        if ph:
+            img = f'<div class="pk-img" style="background-image:url(\'{e(ph["thumb"])}\')"></div>'
+            cr = f'<a class="pk-cr" href="{e(ph["page"])}" target="_blank" rel="noopener">写真：{e(ph["author"][:30])}／{e(ph["license"])}</a>'
+        else:
+            img = f'<div class="pk-img none {kind}"><span>{EMO[kind]}</span></div>'
+            cr = ""
+        cards.append(f'<div class="pk"><a href="{e(href)}" target="_blank" rel="noopener">{img}<div class="pk-n">{e(p["name"])}</div></a>'
+                     f'<div class="pk-d">{km_txt(p["km"])}{"・公式サイトあり" if w.startswith("http") else ""}</div>{cr}</div>')
+    return f'<div class="lab">おすすめ</div><div class="picks">{"".join(cards)}</div><div class="lab">一覧</div>'
+
+
 def poi_list(items, show_hours=True, extra=None):
     if not items:
         return ""
@@ -266,11 +308,12 @@ def poi_list(items, show_hours=True, extra=None):
         kind = f'<span class="d">{e(p["kind"])}</span>' if p.get("kind") else ""
         x = extra(p) if extra else ""
         lis.append(f'<li><span class="n">{e(p["name"])}</span>{kind}<span class="d">{km_txt(p["km"])}</span>'
-                   f'<a class="m" href="{gq(p["name"], p["lat"], p["lng"])}" target="_blank" rel="noopener">地図</a>{x}{h}</li>')
+                   f'<a class="m" href="{gq(p["name"], p["lat"], p["lng"])}" target="_blank" rel="noopener">地図</a>{web_link(p)}{x}{h}</li>')
     return '<ul class="pois">' + "".join(lis) + "</ul>"
 
 
 def spot_page(s, photos, by_id):
+    CUR[0] = s.get("pref", "")
     nb = s.get("nearby", {})
     c = KIND[s["kind"]][1]
     ph = photos_for(s, photos)
@@ -392,7 +435,7 @@ def spot_page(s, photos, by_id):
                       for b in s["rv"]["baths"])
         on += f'<p class="src">施設が案内している入浴先</p><ul class="pois">{lis}</ul>'
     if o:
-        on += poi_list(o)
+        on += picks(o, "onsen") + poi_list(o)
     if nb.get("bath"):
         on += '<p class="src">温泉ではない銭湯・入浴施設</p>' + poi_list(nb["bath"])
     if on:
@@ -415,7 +458,7 @@ def spot_page(s, photos, by_id):
     if nb.get("food"):
         local = [p for p in nb["food"] if not p.get("chain")]
         chain = [p for p in nb["food"] if p.get("chain")]
-        f = poi_list(local) + (("<p class=src>チェーン店</p>" + poi_list(chain)) if chain else "")
+        f = picks(local or chain, "food") + poi_list(local) + (("<p class=src>チェーン店</p>" + poi_list(chain)) if chain else "")
         secs.append(f'<section class="blk"><h2>食べる<small>近い順、地元の店を先に</small></h2>{f}'
                     '<p class="src">営業時間は地図データ（OpenStreetMap）の登録内容で、店に確かめた情報ではありません。「地図」からGoogleマップで最新の営業時間を見てください。</p></section>')
     # 買う
@@ -436,7 +479,7 @@ def spot_page(s, photos, by_id):
         secs.append(f'<section class="blk"><h2>買う・旅の用事</h2>{buy}</section>')
     # 寄り道
     if nb.get("sight"):
-        secs.append(f'<section class="blk"><h2>近くで寄りたい場所<small>15km以内</small></h2>{poi_list(nb["sight"])}</section>')
+        secs.append(f'<section class="blk"><h2>近くで寄りたい場所<small>15km以内</small></h2>{picks(nb["sight"], "sight")}{poi_list(nb["sight"])}</section>')
     # 泊まれる場所
     if nb.get("stay"):
         lis = "".join(f'<li><a class="n" href="/s/{x["sid"]}/">{e(x["name"])}</a><span class="d">{e(x["kind"])}</span><span class="d">{km_txt(x["km"])}</span></li>'
@@ -528,6 +571,10 @@ def main():
         photos = json.load(open(DATA / "photos.json", encoding="utf-8"))
     except FileNotFoundError:
         photos = {}
+    try:
+        POIPH.update(json.load(open(DATA / "poi_photos.json", encoding="utf-8")))
+    except FileNotFoundError:
+        pass
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
@@ -623,6 +670,7 @@ def main():
 <li>温泉、飲食店、店、公園、ドッグラン、観光地、SA・PA、駐車場：<a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors</a>（ODbL）。営業時間はボランティアが登録した内容で、店には確かめていません。</li>
 <li>写真：Wikimedia Commons。撮影者とライセンスを写真ごとに表示し、非営利限定のものは使っていません。</li>
 <li>地図：国土地理院の地理院タイル、Googleマップ。</li></ul>
+<p>運営：未来エージェンシー株式会社</p>
 <p>営業時間・料金・ルールは変わります。出かける前に、各施設の公式情報で確かめてください。間違いを見つけたら教えてください。</p></section>"""
     (OUT / "about").mkdir()
     (OUT / "about" / "index.html").write_text(page("このサイトについて", about, "", "/about/"), encoding="utf-8")
