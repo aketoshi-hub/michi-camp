@@ -163,6 +163,7 @@ ul.pois a.m{font-size:12px;margin-left:6px;white-space:nowrap}
 .fac{display:flex;gap:4px;flex-wrap:wrap}.fac span{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 7px}
 iframe.gmap{width:100%;height:320px;border:0;border-radius:12px}
 .src{font-size:12px;color:var(--ink2)}
+.disc{font-size:11px;line-height:1.6;color:var(--ink2);margin:-4px 0 8px}
 footer{border-top:4px solid transparent;border-image:var(--pop) 1;background:var(--bg2);padding:24px 16px;color:var(--ink2);font-size:12px;text-align:center}
 #map{height:calc(100vh - 140px);min-height:420px;border-radius:12px;border:1px solid var(--line)}
 .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin:6px 0}
@@ -184,7 +185,7 @@ def page(title, body, desc="", path="/", extra_head=""):
 <header class="site"><div class="in"><a class="logo" href="/">{SITE_NAME}<small>{TAGLINE}</small></a>
 <nav class="main"><a href="/">さがす</a><a href="/map/">地図</a><a href="/area/">地域別</a><a href="/about/">このサイトについて</a></nav></div></header>
 <main>{body}</main>
-<footer>{SITE_NAME}　道の駅の基本情報：道の駅公式ホームページ（全国「道の駅」連絡会）／車中泊施設：くるま旅クラブ・RV-Park.jp（日本RV協会）の掲載情報／周辺施設：© OpenStreetMap contributors（ODbL）／写真：Wikimedia Commons（写真ごとに撮影者とライセンスを表示）<br>営業時間や料金は変わります。出かける前に各施設の公式情報で確かめてください。</footer>
+<footer>{SITE_NAME}　道の駅の基本情報：道の駅公式ホームページ（全国「道の駅」連絡会）／車中泊施設：くるま旅クラブ・RV-Park.jp（日本RV協会）の掲載情報／周辺施設：© OpenStreetMap contributors（ODbL）／写真：Wikimedia Commons（写真ごとに撮影者とライセンスを表示）<br>営業時間や料金は変わります。出かける前に各施設の公式情報で確かめてください。<br>車中泊・宿泊ができるかどうかは、利用する前に必ずご自身で施設へ連絡して確かめてください。掲載情報は取得した時点のもので、古い場合があります。道の駅・SA・PAは休憩のための施設で、宿泊を目的とした利用はできません。</footer>
 </body></html>"""
 
 
@@ -448,7 +449,7 @@ def spot_page(s, photos, by_id):
     crumb = f'<div class="crumb"><a href="/">トップ</a> › <a href="/area/{pn:02d}/">{e(s.get("pref", ""))}</a> › {e(s["name"])}</div>' if pn else ""
     body = (f'{crumb}<div class="sp-head"><span class="kb" style="--c:{c};background:{c}">{e(s["kind_ja"])}</span>'
             f'<h1>{e(s["name"])}</h1><div class="where">{e(where)}</div></div>{gal}'
-            f'{stance(s)}<div class="tiles">{"".join(tiles)}</div>{btns}{info}{"".join(secs)}'
+            f'{stance(s)}<p class="disc">車中泊・宿泊ができるかどうかは、利用する前に必ずご自身で施設へ連絡して確かめてください。掲載情報は取得した時点のもので、古い場合があります。道の駅・SA・PAは休憩のための施設で、宿泊を目的とした利用はできません。</p><div class="tiles">{"".join(tiles)}</div>{btns}{info}{"".join(secs)}'
             '<p class="src">「立ち寄りやすさの目安」は、駐車台数、併設の泊まれる施設、近くの温泉・コンビニ・飲食店などから計算した点数で、車中泊の許可を表すものではありません。</p>')
     desc = f'{s["name"]}（{where}）。' + "、".join(x[1] for x in icons(s)) + "。近くの温泉、犬の散歩場所、食事処、寄り道スポットまで。"
     return page(s["name"], body, desc, f'/s/{s["sid"]}/')
