@@ -21847,6 +21847,2939 @@
   ],
   "zip": "796-0087"
  },
+ "19670": {
+  "address": "愛媛県宇和島市津島町高田830-1",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "温泉施設",
+   "無線LAN",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "【特産品販売所】8:00～18:00（17:00 冬時間） 【温泉施設】10:00～22：00 【レストラン】11：00～21：00",
+  "mapcode": "245 782 322",
+  "park_large": 7,
+  "park_normal": 100,
+  "parking_text": "大型：7台 普通車：100台",
+  "tel": "0895-49-6920",
+  "web": [
+   "https://tsushima-atsuta-onsen.com/",
+   "https://tsushima-atsuta-onsen.com/"
+  ],
+  "zip": "798-3302"
+ },
+ "19671": {
+  "address": "愛媛県西予市宇和町稲生118",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:00～18:00",
+  "mapcode": "176 663 166",
+  "park_large": 4,
+  "park_normal": 41,
+  "parking_text": "大型：4台 普通車：41（身障者用4）台",
+  "registered": "2014-04",
+  "tel": "0894-62-5778",
+  "web": [
+   "https://www.skr.mlit.go.jp/road/rstation/eki/eh27_donburikan.html",
+   "https://www.donburikan.com/"
+  ],
+  "zip": "797-0013"
+ },
+ "19672": {
+  "address": "愛媛県上浮穴郡久万高原町入野1855-6",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～17:00",
+  "mapcode": "294 243 843",
+  "park_large": 5,
+  "park_normal": 51,
+  "parking_text": "大型：5台 普通車：51（身障者用2）台",
+  "registered": "2014-04",
+  "tel": "0892-21-3445",
+  "web": [
+   "https://www.skr.mlit.go.jp/road/rstation/eki/eh28_sansan.html",
+   "http://www.kumakogen-sansan.com/"
+  ],
+  "zip": "791-1202"
+ },
+ "19673": {
+  "address": "高知県長岡郡大豊町杉743-1",
+  "facilities": [
+   "レストラン",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:00～17:00",
+  "mapcode": "73 889 657",
+  "park_large": 1,
+  "park_normal": 20,
+  "parking_text": "大型：1台 普通車：20（身障者用3）台",
+  "registered": "1993-04",
+  "tel": "0887-72-1417",
+  "web": [
+   "https://www.skr.mlit.go.jp/road/rstation/eki/ko01_oosugi.html"
+  ],
+  "zip": "789-0311"
+ },
+ "19674": {
+  "address": "高知県宿毛市小筑紫町田ノ浦1244-10",
+  "facilities": [
+   "キャンプ場等",
+   "公園",
+   "EV充電施設",
+   "シャワー",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "08:30～17:30",
+  "mapcode": "602 895 474",
+  "park_large": 2,
+  "park_normal": 48,
+  "parking_text": "大型：2台 普通車：48（身障者用2）台",
+  "registered": "1993-04",
+  "tel": "0880-79-3321",
+  "web": [
+   "https://sunnysidepark.net/"
+  ],
+  "zip": "788-0261"
+ },
+ "19675": {
+  "address": "高知県幡多郡大月町弘見2610",
+  "facilities": [
+   "ベビーベッド",
+   "公園",
+   "展望台",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "産直市 8:30～18:00 お土産売場 9：30～17：30",
+  "mapcode": "602 595 042",
+  "park_large": 4,
+  "park_normal": 93,
+  "parking_text": "大型：4台 普通車：93（身障者用3）台",
+  "registered": "1993-04",
+  "tel": "0880-73-1610",
+  "web": [
+   "https://www.facebook.com/furepa.otsuki/",
+   "https://www.furepa.jp/"
+  ],
+  "zip": "788-0302"
+ },
+ "19676": {
+  "address": "高知県高岡郡四万十町大正16-2",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "公園",
+   "美術館・博物館",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:30～17:00",
+  "mapcode": "392 056 475",
+  "park_large": 2,
+  "park_normal": 50,
+  "parking_text": "大型：2台 普通車：50台",
+  "registered": "1993-04",
+  "tel": "0880-27-0088",
+  "web": [
+   "https://www.google.co.jp/maps/place/%E9%81%93%E3%81%AE%E9%A7%85+%E5%9B%9B%E4%B8%87%E5%8D%81%E5%A4%A7%E6%AD%A3/@33.1969167,132.9838962,13z/data=!4m5!3m4!1s0x354f0e4f85ac352d:0xbf32dad9bc8fdbb9!8m2!3d33.1822182!4d132.9716401?hl=ja&authuser=0",
+   "https://www.town.shimanto.lg.jp/sisetuinfo/kankoshisetu.php"
+  ],
+  "zip": "786-0301"
+ },
+ "19677": {
+  "address": "高知県高岡郡梼原町太郎川3785",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "宿泊施設",
+   "温泉施設",
+   "キャンプ場等",
+   "公園",
+   "展望台",
+   "美術館・博物館",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:30～17:30",
+  "mapcode": "392 803 171",
+  "park_large": 10,
+  "park_normal": 80,
+  "parking_text": "大型：10台 普通車：80（身障者用5）台",
+  "registered": "1993-04",
+  "tel": "0889-65-1100",
+  "web": [
+   "https://www.skr.mlit.go.jp/road/rstation/eki/ko05_yusuhara.html"
+  ],
+  "zip": "785-0621"
+ },
+ "19678": {
+  "address": "高知県南国市左右山102-1",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "公園",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:00～18:00（定休日は施設により異なる）",
+  "mapcode": "73 377 821",
+  "park_large": null,
+  "park_normal": 40,
+  "parking_text": "大型：台 普通車：40（身障者用3）台",
+  "registered": "1993-04",
+  "tel": "088-880-8112",
+  "web": [
+   "https://www.skr.mlit.go.jp/road/rstation/eki/ko06_nankoku.html",
+   "http://furari.com/"
+  ],
+  "zip": "783-0052"
+ },
+ "19679": {
+  "address": "高知県香美市香北町美良布1211",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "宿泊施設",
+   "公園",
+   "美術館・博物館",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "7:00～18:00",
+  "mapcode": "335 814 336",
+  "park_large": 0,
+  "park_normal": 68,
+  "parking_text": "大型：0台 普通車：68（身障者用2）台",
+  "tel": "0887-52-9708",
+  "web": [
+   "https://www.skr.mlit.go.jp/road/rstation/eki/ko07_birafu.html"
+  ],
+  "zip": "781-4212"
+ },
+ "19680": {
+  "address": "高知県高岡郡津野町船戸654-1",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "公園",
+   "展望台",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～17:30",
+  "mapcode": "445 012 697",
+  "park_large": 3,
+  "park_normal": 55,
+  "parking_text": "大型：3台 普通車：55（身障者用2）台",
+  "registered": "1995-04",
+  "tel": "0889-62-3225",
+  "web": [
+   "https://www.skr.mlit.go.jp/road/rstation/eki/ko08_fusegasaka.html"
+  ],
+  "zip": "785-0411"
+ },
+ "19681": {
+  "address": "高知県室戸市吉良川町丙890-11",
+  "facilities": [
+   "レストラン",
+   "美術館・博物館",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～17:00（レストラン10:00～20:00）",
+  "mapcode": "421 193 316",
+  "park_large": 6,
+  "park_normal": 35,
+  "parking_text": "大型：6台 普通車：35（身障者用3）台",
+  "registered": "1996-04",
+  "tel": "0887-25-3500",
+  "web": [
+   "https://www.skr.mlit.go.jp/road/rstation/eki/ko09_muroto.html",
+   "http://www.kiramesse-muroto.jp/"
+  ],
+  "zip": "781-7100"
+ },
+ "19682": {
+  "address": "高知県吾川郡いの町鹿敷1226",
+  "facilities": [
+   "ATM",
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "宿泊施設",
+   "温泉施設",
+   "EV充電施設",
+   "無線LAN",
+   "体験施設",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～21:00",
+  "mapcode": "181 854 367",
+  "park_large": 5,
+  "park_normal": 36,
+  "parking_text": "大型：5台 普通車：36（身障者用1）台",
+  "registered": "1996-04",
+  "tel": "088-892-1001",
+  "web": [
+   "https://www.skr.mlit.go.jp/road/rstation/eki/ko10_tosawashi.html",
+   "http://www.qraud-kochi.jp/"
+  ],
+  "zip": "781-2136"
+ },
+ "19683": {
+  "address": "高知県土佐郡土佐町田井字桜ヶ内448-2",
+  "facilities": [
+   "レストラン",
+   "シャワー",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "73 845 648",
+  "park_large": 3,
+  "park_normal": 38,
+  "parking_text": "大型：3台 普通車：38（身障者用2）台",
+  "registered": "1997-10",
+  "tel": "0887-82-1680",
+  "web": [
+   "https://www.skr.mlit.go.jp/road/rstation/eki/ko11_sameura.html",
+   "http://www.tosa-sameura.com/"
+  ],
+  "zip": "781-3521"
+ },
+ "19684": {
+  "address": "高知県安芸市下山字黒ハエ1400",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "公園",
+   "EV充電施設",
+   "無線LAN",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～17:00（ランチタイム11:00～14:00）",
+  "mapcode": "335 203 018",
+  "park_large": 2,
+  "park_normal": 18,
+  "parking_text": "大型：2台 普通車：18（身障者用1）台",
+  "registered": "1997-10",
+  "tel": "0887-32-0506",
+  "web": [
+   "https://www.skr.mlit.go.jp/road/rstation/eki/ko12_ooyama.html"
+  ],
+  "zip": "784-0046"
+ },
+ "19685": {
+  "address": "高知県須崎市下分甲263-3",
+  "facilities": [
+   "ATM",
+   "ベビーベッド",
+   "レストラン",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "1F 9:00～17:30、2Fレストラン 11:00～17:00",
+  "mapcode": "181 183 098",
+  "park_large": 9,
+  "park_normal": 101,
+  "parking_text": "大型：9台 普通車：101（身障者用5）台",
+  "registered": "1998-04",
+  "tel": "0889-40-0004",
+  "web": [
+   "https://www.skr.mlit.go.jp/road/rstation/eki/ko13_susaki.html",
+   "http://michinoeki-susaki.com/"
+  ],
+  "zip": "785-0022"
+ },
+ "19686": {
+  "address": "高知県高岡郡四万十町平串284-1",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "EV充電施設",
+   "無線LAN",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:00～18:00",
+  "mapcode": "362 228 276",
+  "park_large": 7,
+  "park_normal": 81,
+  "parking_text": "大型：7台 普通車：81（身障者用5）台",
+  "registered": "1998-04",
+  "tel": "0880-22-8848",
+  "web": [
+   "http://www.aguri-kubokawa.co.jp/"
+  ],
+  "zip": "786-0026"
+ },
+ "19687": {
+  "address": "高知県吾川郡いの町桑瀬225-24",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "宿泊施設",
+   "温泉施設",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～17:00",
+  "mapcode": "172 097 126",
+  "park_large": 3,
+  "park_normal": 58,
+  "parking_text": "大型：3台 普通車：58（身障者用1）台",
+  "registered": "1999-08",
+  "tel": "088-869-2300",
+  "web": [
+   "https://www.skr.mlit.go.jp/road/rstation/eki/ko15_konoka.html"
+  ],
+  "zip": "781-2615"
+ },
+ "19688": {
+  "address": "高知県土佐清水市三崎字西シリソメ671-1",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "公園",
+   "EV充電施設",
+   "無線LAN",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:30～17:30",
+  "mapcode": "276 136 728",
+  "park_large": 4,
+  "park_normal": 41,
+  "parking_text": "大型：4台 普通車：41（身障者用2）台",
+  "tel": "0880-83-1103",
+  "web": [
+   "https://mejikanosato.com/",
+   "https://www.skr.mlit.go.jp/road/rstation/eki/ko16_tosashimizu.html"
+  ],
+  "zip": "787-0450"
+ },
+ "19689": {
+  "address": "高知県香南市夜須町千切537-90",
+  "facilities": [
+   "ATM",
+   "レストラン",
+   "軽食・喫茶",
+   "キャンプ場等",
+   "公園",
+   "無線LAN",
+   "シャワー",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:00～21:00",
+  "mapcode": "335 390 622",
+  "park_large": 2,
+  "park_normal": 92,
+  "parking_text": "大型：2台 普通車：92（身障者用5）台",
+  "registered": "2001-08",
+  "tel": "0887-57-7122",
+  "web": [
+   "https://www.skr.mlit.go.jp/road/rstation/eki/ko17_yasu.html",
+   "http://yasea.jp/"
+  ],
+  "zip": "781-5602"
+ },
+ "19690": {
+  "address": "高知県吾川郡いの町上八川甲1160-2",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "EV充電施設",
+   "無線LAN",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "558 189 771",
+  "park_large": 5,
+  "park_normal": 25,
+  "parking_text": "大型：5台 普通車：25（身障者用2）台",
+  "registered": "2002-08",
+  "tel": "088-850-5300",
+  "web": [
+   "https://www.skr.mlit.go.jp/road/rstation/eki/ko18_musasabi.html",
+   "http://www.633bi.com/"
+  ],
+  "zip": "781-2401"
+ },
+ "19691": {
+  "address": "高知県安芸郡田野町上島田1431-1",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "公園",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "7:30～17:30",
+  "mapcode": "421 631 189",
+  "park_large": 3,
+  "park_normal": 13,
+  "parking_text": "大型：3台 普通車：13（身障者用2）台",
+  "registered": "2004-08",
+  "tel": "0887-32-1077",
+  "web": [
+   "https://www.skr.mlit.go.jp/road/rstation/eki/ko19_tano.html",
+   "http://www.tanoekiya.com/index.php"
+  ],
+  "zip": "781-6410"
+ },
+ "19692": {
+  "address": "高知県幡多郡黒潮町浮鞭953-1",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "公園",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "7:00～18:00",
+  "mapcode": "466 408 706",
+  "park_large": 2,
+  "park_normal": 25,
+  "parking_text": "大型：2台 普通車：25（身障者用1）台",
+  "registered": "2005-08",
+  "tel": "0880-43-3113",
+  "web": [
+   "http://hinataya.biz/",
+   "https://www.instagram.com/bios619/"
+  ],
+  "zip": "789-1911"
+ },
+ "19693": {
+  "address": "高知県高岡郡四万十町十和川口62-9",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:30~17:00",
+  "mapcode": "392 190 407",
+  "park_large": 3,
+  "park_normal": 71,
+  "parking_text": "大型：3台 普通車：71（身障者用3）台",
+  "registered": "2007-03",
+  "tel": "0880-28-5421",
+  "web": [
+   "https://toowashimanto.jp"
+  ],
+  "zip": "786-0535"
+ },
+ "19694": {
+  "address": "高知県幡多郡黒潮町佐賀1350",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "フードコート 9:00～15:00 (土日祝日は18:00まで) 直販所 8:00～18:00 テイクアウト 9:00～18:00",
+  "mapcode": "466 627 015",
+  "park_large": 3,
+  "park_normal": 62,
+  "parking_text": "大型：3台 普通車：62（身障者用2）台",
+  "registered": "2013-10",
+  "tel": "0880-55-3325",
+  "web": [
+   "https://www.instagram.com/nabura_tosasaga/?hl=ja　",
+   "http://nabura-tosasaga.com/"
+  ],
+  "zip": "789-1721"
+ },
+ "19695": {
+  "address": "福岡県朝倉市杷木久喜宮1663-1",
+  "facilities": [
+   "レストラン",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "166 679 074",
+  "park_large": 9,
+  "park_normal": 122,
+  "parking_text": "大型：9台 普通車：122（身障者用6）台",
+  "registered": "1996-04",
+  "tel": "0946-62-0334",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/harazuru/harazuru.html",
+   "http://www.fs-basaro.jp/"
+  ],
+  "zip": "838-1514"
+ },
+ "19696": {
+  "address": "福岡県豊前市大字四郎丸1041-1",
+  "facilities": [
+   "レストラン",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:00～19:00（11～3月は8:00～18:00）",
+  "mapcode": "383 717 281",
+  "park_large": 10,
+  "park_normal": 72,
+  "parking_text": "大型：10台 普通車：72（身障者用4）台",
+  "registered": "1998-04",
+  "tel": "0979-84-0544",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/buzen/buzen.html",
+   "http://www.okoshikake.jp/"
+  ],
+  "zip": "828-0011"
+ },
+ "19697": {
+  "address": "福岡県朝倉郡東峰村大字小石原941-1",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "748 159 371",
+  "park_large": 3,
+  "park_normal": 36,
+  "parking_text": "大型：3台 普通車：36（身障者用2）台",
+  "registered": "1996-04",
+  "tel": "0946-74-2300",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/koishiwara/koishiwara.html",
+   "http://www1.vill.toho.fukuoka.jp/info/prev.asp?fol_id=3840"
+  ],
+  "zip": "838-1601"
+ },
+ "19698": {
+  "address": "福岡県築上郡上毛町大字大ノ瀬304-1",
+  "facilities": [
+   "軽食・喫茶",
+   "公園",
+   "無線LAN",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:00～18:00",
+  "mapcode": "145 603 234",
+  "park_large": 16,
+  "park_normal": 73,
+  "parking_text": "大型：16台 普通車：73（身障者用4）台",
+  "registered": "1999-08",
+  "tel": "0979-84-7077",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/shinyoshitomi/shinyoshitomi.html",
+   "http://www.isekimae.com/"
+  ],
+  "zip": "871-0902"
+ },
+ "19699": {
+  "address": "福岡県うきは市浮羽町山北729-2",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "公園",
+   "展望台",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～17:00",
+  "mapcode": "166 593 644",
+  "park_large": 8,
+  "park_normal": 160,
+  "parking_text": "大型：8台 普通車：160（身障者用3）台",
+  "registered": "1999-08",
+  "tel": "0943-74-3939",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/ukiha/ukiha.html",
+   "http://www.michinoeki-ukiha.com/"
+  ],
+  "zip": "839-1408"
+ },
+ "19700": {
+  "address": "福岡県大牟田市四箇新町2-1",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "EV充電施設",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "10:00～18:00",
+  "mapcode": "69 559 334",
+  "park_large": 6,
+  "park_normal": 52,
+  "parking_text": "大型：6台 普通車：52（身障者用3）台",
+  "registered": "2000-08",
+  "tel": "0944-50-1187",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/omuta/omuta.html",
+   "http://hanapluskan.com "
+  ],
+  "zip": "837-0907"
+ },
+ "19701": {
+  "address": "福岡県八女市立花町下辺春315-１",
+  "facilities": [
+   "ATM",
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "37 088 105",
+  "park_large": 8,
+  "park_normal": 114,
+  "parking_text": "大型：8台 普通車：114（身障者用2）台",
+  "tel": "0943-37-1711",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/tachibana/tachibana.html",
+   "http://www.mitinoeki-tachibana.com/"
+  ],
+  "zip": "834-0073"
+ },
+ "19702": {
+  "address": "福岡県嘉麻市上臼井328-1",
+  "facilities": [
+   "ATM",
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:30",
+  "mapcode": "55 535 265",
+  "park_large": 3,
+  "park_normal": 164,
+  "parking_text": "大型：3台 普通車：164（身障者用2）台",
+  "registered": "2005-08",
+  "tel": "0948-62-4400",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/usui/usui.html",
+   "http://michinoeki-usui.jp/"
+  ],
+  "zip": "820-0502"
+ },
+ "19703": {
+  "address": "福岡県田川郡添田町大字野田1113-1",
+  "facilities": [
+   "レストラン",
+   "公園",
+   "EV充電施設",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "96 163 462",
+  "park_large": 6,
+  "park_normal": 280,
+  "parking_text": "大型：6台 普通車：280（うち軽自動車6、身障者用8）台",
+  "registered": "2005-08",
+  "tel": "0947-47-7039",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/hikosan/hikosan.html",
+   "http://www.kanyuusya.com/"
+  ],
+  "zip": "824-0604"
+ },
+ "19704": {
+  "address": "福岡県宗像市江口1172",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "展望台",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～17:00",
+  "mapcode": "68 630 380",
+  "park_large": 26,
+  "park_normal": 359,
+  "parking_text": "大型：26台 普通車：359（身障者用6）台",
+  "registered": "2008-04",
+  "tel": "0940-62-2715",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/munakata/munakata.html",
+   "http://www.michinoekimunakata.co.jp/"
+  ],
+  "zip": "811-3502"
+ },
+ "19705": {
+  "address": "福岡県久留米市善導寺町木塚221-33",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "09:00～18:00",
+  "mapcode": "37 536 797",
+  "park_large": 10,
+  "park_normal": 111,
+  "parking_text": "大型：１０台台 普通車：１１１台、身障者用５台台",
+  "tel": "0942-47-4111",
+  "web": [
+   "http://www.michinoeki-kurume.com/",
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/kurume/kurume.html"
+  ],
+  "zip": "839-0822"
+ },
+ "19706": {
+  "address": "福岡県田川郡香春町大字鏡山1870-1",
+  "facilities": [
+   "ATM",
+   "軽食・喫茶",
+   "公園",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "96 613 703",
+  "park_large": 13,
+  "park_normal": 73,
+  "parking_text": "大型：13台 普通車：73（身障者用2）台",
+  "registered": "2009-07",
+  "tel": "0947-32-8727",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/kawara/kawara.html",
+   "http://michinoeki-kawara.jp/"
+  ],
+  "zip": "822-1402"
+ },
+ "19707": {
+  "address": "福岡県三潴郡大木町大字横溝1331-1",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "公園",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "37 157 714",
+  "park_large": 6,
+  "park_normal": 46,
+  "parking_text": "大型：6台 普通車：46（身障者用2）台",
+  "registered": "2010-03",
+  "tel": "案内所：0944-75-2150 直売所：0944-75-2153／レストラン：0944-75-2151",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/ooki/ooki.html",
+   "https://www.michinoekioki.com/"
+  ],
+  "zip": "830-0405"
+ },
+ "19708": {
+  "address": "福岡県田川郡大任町大字今任原1339",
+  "facilities": [
+   "ATM",
+   "レストラン",
+   "温泉施設",
+   "公園",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:30",
+  "mapcode": "96 431 623",
+  "park_large": 5,
+  "park_normal": 481,
+  "parking_text": "大型：5台 普通車：481（身障者用9）台",
+  "registered": "2010-08",
+  "tel": "0947-63-4430",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/ootousakurakaidou/ootousakurakaidou.html",
+   "http://www.town.oto.fukuoka.jp/info/prev.asp?fol_id=1745"
+  ],
+  "zip": "824-0511"
+ },
+ "19709": {
+  "address": "福岡県みやま市瀬高町大江2328",
+  "facilities": [
+   "軽食・喫茶",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00 （不定休）",
+  "mapcode": "69 823 250",
+  "park_large": 12,
+  "park_normal": 170,
+  "parking_text": "大型：12台 普通車：170（身障者用2）台",
+  "registered": "2011-03",
+  "tel": "0944-67-6477",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/miyama/miyama.html",
+   "http://www.michinoekimiyama.com/"
+  ],
+  "zip": "835-0019"
+ },
+ "19710": {
+  "address": "福岡県田川郡糸田町162-4",
+  "facilities": [
+   "軽食・喫茶",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "96 482 571",
+  "park_large": 14,
+  "park_normal": 94,
+  "parking_text": "大型：14台 普通車：94（身障者用2）台",
+  "registered": "2011-03",
+  "tel": "0947-26-2115",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/itoda/itoda.html",
+   "http://www.michinoekiitoda.jp/"
+  ],
+  "zip": "822-1300"
+ },
+ "19711": {
+  "address": "佐賀県鹿島市大字音成甲4427-6",
+  "facilities": [
+   "軽食・喫茶",
+   "展望台",
+   "EV充電施設",
+   "無線LAN",
+   "シャワー",
+   "体験施設",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "325 842 532",
+  "park_large": 11,
+  "park_normal": 239,
+  "parking_text": "大型：11台 普通車：239（身障者用4）台",
+  "registered": "1994-04",
+  "tel": "0954-63-1768",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/kashima/kashima.html",
+   "http://michinoekikashima.jp/main/1.html"
+  ],
+  "zip": "849-1323"
+ },
+ "19712": {
+  "address": "佐賀県唐津市厳木町牧瀬692-1",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:00～18:00",
+  "mapcode": "104 803 867",
+  "park_large": 3,
+  "park_normal": 59,
+  "parking_text": "大型：3台 普通車：59（身障者用2）台",
+  "registered": "1994-08",
+  "tel": "0955-63-3737",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/kyuragi/kyuragi.html",
+   "http://www.shokokai.or.jp/41/4120210109/index.htm"
+  ],
+  "zip": "849-3113"
+ },
+ "19713": {
+  "address": "佐賀県伊万里市南波多町井手野2754-9",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:00～18:00",
+  "mapcode": "104 816 202",
+  "park_large": 5,
+  "park_normal": 62,
+  "parking_text": "大型：5台 普通車：62（身障者用2）台",
+  "registered": "1995-04",
+  "tel": "0955-24-2252",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/imari/imari.html",
+   "http://www.ihn.jp/~jaimari1/"
+  ],
+  "zip": "848-0007"
+ },
+ "19714": {
+  "address": "佐賀県唐津市鎮西町名護屋1859",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "公園",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "182 690 032",
+  "park_large": 9,
+  "park_normal": 94,
+  "parking_text": "大型：9台 普通車：94（身障者用7）台",
+  "registered": "1997-04",
+  "tel": "0955-51-1051",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/momoyama/momoyama.html",
+   "https://momo-ten.com/"
+  ],
+  "zip": "847-0401"
+ },
+ "19715": {
+  "address": "佐賀県武雄市山内町大字三間坂甲14697-2",
+  "facilities": [
+   "軽食・喫茶",
+   "展望台",
+   "EV充電施設",
+   "体験施設",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:30～18:00",
+  "mapcode": "104 370 541",
+  "park_large": 8,
+  "park_normal": 65,
+  "parking_text": "大型：8台 普通車：65（身障者用2）台",
+  "registered": "1998-04",
+  "tel": "0954-45-6009",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/yamauchi/yamauchi.html",
+   "http://www.michinoeki-yamauchi.com/top.html"
+  ],
+  "zip": "849-2303"
+ },
+ "19716": {
+  "address": "佐賀県佐賀市大和町大字梅野805",
+  "facilities": [
+   "キャンプ場等",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "87 616 246",
+  "park_large": 8,
+  "park_normal": 100,
+  "parking_text": "大型：8台 普通車：100（身障者用2）台",
+  "registered": "2002-08",
+  "tel": "0952-64-2296",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/yamato/yamato.html",
+   "http://www.soyokazekan.com/"
+  ],
+  "zip": "840-0203"
+ },
+ "19717": {
+  "address": "佐賀県神埼郡吉野ヶ里町松隈1710-11",
+  "facilities": [
+   "レストラン",
+   "展望台",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "37 752 238",
+  "park_large": 6,
+  "park_normal": 51,
+  "parking_text": "大型：6台 普通車：51（身障者用2）台",
+  "registered": "2007-03",
+  "tel": "0952-55-6175",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/yoshino/yoshino.html"
+  ],
+  "zip": "842-0101"
+ },
+ "19718": {
+  "address": "佐賀県藤津郡太良町大字伊福甲3488-2",
+  "facilities": [
+   "軽食・喫茶",
+   "公園",
+   "展望台",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "325 755 258",
+  "park_large": 14,
+  "park_normal": 184,
+  "parking_text": "大型：14台 普通車：184（身障者用9）台",
+  "registered": "2007-03",
+  "tel": "0954-67-9117",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/tara/tara.html",
+   "https://www.tarafukukan.com/frmDefault.aspx"
+  ],
+  "zip": "849-1601"
+ },
+ "19719": {
+  "address": "長崎県平戸市生月町南免4375-1",
+  "facilities": [
+   "公園",
+   "展望台",
+   "EV充電施設",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:30～17:30（8月は8:30～18:00）",
+  "mapcode": "585 682 188",
+  "park_large": 4,
+  "park_normal": 48,
+  "parking_text": "大型：4台 普通車：48（身障者用2）台",
+  "registered": "1993-04",
+  "tel": "0950-53-2927",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/ikitsuki/ikitsuki.html",
+   "http://www.ikitsuki.net/kankou/baiten/index.html"
+  ],
+  "zip": "859-5706"
+ },
+ "19720": {
+  "address": "長崎県南島原市深江町丁6077",
+  "facilities": [
+   "公園",
+   "展望台",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～17:00",
+  "mapcode": "173 569 310",
+  "park_large": 22,
+  "park_normal": 177,
+  "parking_text": "大型：22台 普通車：177（内身障者用３台）台",
+  "registered": "1998-04",
+  "tel": "0957-61-0771（情報提供施設）",
+  "web": [],
+  "zip": "859-1504"
+ },
+ "19721": {
+  "address": "長崎県平戸市田平町深月免521番地３",
+  "facilities": [
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～19:00 ＜休 12/31～1/2＞",
+  "mapcode": "89 522 649",
+  "park_large": 6,
+  "park_normal": 42,
+  "parking_text": "大型：6台 普通車：42（身障者用2）台",
+  "registered": "2000-08",
+  "tel": "0950-57-0567",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/tabira/tabira.html"
+  ],
+  "zip": "859-4813"
+ },
+ "19722": {
+  "address": "長崎県東彼杵郡東彼杵町彼杵宿郷747-2",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "公園",
+   "美術館・博物館",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "08:00～17:30（施設により異なる）＜休1/1～1/3、12/31＞ 物産 08:00～17:30 （野菜、弁当、お茶、くじら、土産品） 食堂 11:00～14:00 （田舎うどん、くじらだご汁、くじら釜めし） 屋台 09:00～16:00 （茶ちゃ焼、ソフトクリーム、水出しそのぎ茶）",
+  "mapcode": "461 395 799",
+  "park_large": 11,
+  "park_normal": 125,
+  "parking_text": "大型：11台 普通車：125台（含身障者用2台） 二輪車：４台",
+  "registered": "2001-08",
+  "tel": "0957-49-3311",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/sonogi/sonogi.html",
+   "http://www.sonogi.jp/kankou.html#michinoeki"
+  ],
+  "zip": "859-3807"
+ },
+ "19723": {
+  "address": "長崎県西海市西海町木場郷488-1",
+  "facilities": [
+   "ベビーベッド",
+   "軽食・喫茶",
+   "無線LAN",
+   "体験施設",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00（4月～9月）、9:00～17:00（10月～3月） ＜休 12/31～1/1＞",
+  "mapcode": "307 128 682",
+  "park_large": 4,
+  "park_normal": 24,
+  "parking_text": "大型：4台 普通車：24（身障者用4）台",
+  "registered": "2003-08",
+  "tel": "0959-37-4933",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/saikai/saikai.html",
+   "http://www.saikaicity.jp/mikan/"
+  ],
+  "zip": "851-3504"
+ },
+ "19724": {
+  "address": "長崎県長崎市東出津町149-2",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00（施設により異なる）",
+  "mapcode": "262 279 831",
+  "park_large": 4,
+  "park_normal": 106,
+  "parking_text": "大型：4台 普通車：106（身障者用3）台",
+  "registered": "2003-08",
+  "tel": "0959-25-1430",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/sotome/sotome.html",
+   "http://www.yuhigaoka-sotome.com/"
+  ],
+  "zip": "851-2327"
+ },
+ "19725": {
+  "address": "長崎県松浦市志佐町庄野免226-30",
+  "facilities": [
+   "ベビーベッド",
+   "軽食・喫茶",
+   "EV充電施設",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:30～19:00（施設により異なる）",
+  "mapcode": "89 654 403",
+  "park_large": 6,
+  "park_normal": 130,
+  "parking_text": "大型：6台 普通車：130（身障者用4）台",
+  "registered": "2003-08",
+  "tel": "0956-72-2278",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/matuura/matuura.html",
+   "http://umihuru.com/"
+  ],
+  "zip": "859-4507"
+ },
+ "19726": {
+  "address": "長崎県五島市三井楽町濱の畔3150-1",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "展望台",
+   "EV充電施設",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "334 548 153",
+  "park_large": 2,
+  "park_normal": 59,
+  "parking_text": "大型：2台 普通車：59（身障者用2）台",
+  "registered": "2006-08",
+  "tel": "0959-84-3555",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/kentoushi/kentoushi.html",
+   "https://kentoushi-furusatokan.com/"
+  ],
+  "zip": "853-0601"
+ },
+ "19727": {
+  "address": "長崎県松浦市鷹島町神崎免1636",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "展望台",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:30～18:30（10月～2月は8:30～18:00）",
+  "mapcode": "458 649 574",
+  "park_large": 4,
+  "park_normal": 38,
+  "parking_text": "大型：4台 普通車：38（身障者用3）台",
+  "registered": "2009-03",
+  "tel": "0955-48-3535",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/takarajima/takarajima.html",
+   "http://www.takarajima-rs.com/"
+  ],
+  "zip": "859-4303"
+ },
+ "19728": {
+  "address": "熊本県阿蘇郡小国町大字宮原1754-17",
+  "facilities": [
+   "美術館・博物館",
+   "EV充電施設",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:30～17:00",
+  "mapcode": "202 143 331",
+  "park_large": 4,
+  "park_normal": 41,
+  "parking_text": "大型：4台 普通車：41（身障者用4）台",
+  "tel": "0967-46-4111",
+  "web": [
+   "https://sites.google.com/view/yustation-oguni",
+   "https://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/oguni/oguni.html"
+  ],
+  "zip": "869-2501"
+ },
+ "19729": {
+  "address": "熊本県阿蘇市波野大字小地野1602",
+  "facilities": [
+   "ATM",
+   "レストラン",
+   "軽食・喫茶",
+   "公園",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:30～18:30",
+  "mapcode": "256 743 718",
+  "park_large": 6,
+  "park_normal": 294,
+  "parking_text": "大型：6台 普通車：294（身障者用3）台",
+  "registered": "1993-04",
+  "tel": "0967-24-2331",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/namino/namino.html",
+   "http://www.aso-kagura.com/"
+  ],
+  "zip": "869-2801"
+ },
+ "19730": {
+  "address": "熊本県菊池市旭志川辺1886",
+  "facilities": [
+   "レストラン",
+   "公園",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "175 054 327",
+  "park_large": 10,
+  "park_normal": 180,
+  "parking_text": "大型：10台 普通車：180（身障者用2）台",
+  "registered": "1993-04",
+  "tel": "0968-37-3719",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/kyokushi/kyokushi.html",
+   "https://www.kyokushi.com/"
+  ],
+  "zip": "869-1205"
+ },
+ "19731": {
+  "address": "熊本県菊池郡大津町大字引水759",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "公園",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "480 752 276",
+  "park_large": 4,
+  "park_normal": 118,
+  "parking_text": "大型：4台 普通車：118（身障者用4）台",
+  "registered": "1993-11",
+  "tel": "096-294-1600",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/ozu/ozu.html",
+   "http://blog.livedoor.jp/michiekiozu/"
+  ],
+  "zip": "869-1234"
+ },
+ "19732": {
+  "address": "熊本県八代市坂本町荒瀬1239-1",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "公園",
+   "展望台",
+   "EV充電施設",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "10:00～18:00",
+  "mapcode": "128 017 695",
+  "park_large": 5,
+  "park_normal": 29,
+  "parking_text": "大型：5台 普通車：29（身障者用2）台",
+  "registered": "1994-04",
+  "tel": "0965-45-2141",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/sakamoto/sakamoto.html",
+   "https://www.sakamoto-kureon.com"
+  ],
+  "zip": "869-6115"
+ },
+ "19733": {
+  "address": "熊本県宇城市不知火町永尾1910-1",
+  "facilities": [
+   "レストラン",
+   "展望台",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "物産館 9:00～17:00 レストラン 11:00〜15:30",
+  "mapcode": "128 765 592",
+  "park_large": 5,
+  "park_normal": 151,
+  "parking_text": "大型：5台 普通車：151（身障者用4）台",
+  "registered": "1994-04",
+  "tel": "0964-42-3303",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/shiranui/shiranui.html",
+   "http://agripark-toyono.net/publics/index/22/"
+  ],
+  "zip": "869-3471"
+ },
+ "19734": {
+  "address": "熊本県天草市有明町大字上津浦1955",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "温泉施設",
+   "公園",
+   "展望台",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "254 621 238",
+  "park_large": 5,
+  "park_normal": 62,
+  "parking_text": "大型：5台 普通車：62（身障者用3）台",
+  "registered": "1995-04",
+  "tel": "0969-53-1565",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/ariake/ariake.html",
+   "http://www.rippleland.com/"
+  ],
+  "zip": "861-7311"
+ },
+ "19735": {
+  "address": "熊本県山鹿市鹿北町岩野4186-130",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "EV充電施設",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～17:00",
+  "mapcode": "175 695 225",
+  "park_large": 19,
+  "park_normal": 210,
+  "parking_text": "大型：19台 普通車：210（身障者用4）台",
+  "registered": "1996-04",
+  "tel": "0968-32-4111",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/kahoku/kahoku.html",
+   "http://www.ogurigou.co.jp/"
+  ],
+  "zip": "861-0603"
+ },
+ "19736": {
+  "address": "熊本県菊池市七城町岡田306",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "EV充電施設",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "175 227 170",
+  "park_large": 9,
+  "park_normal": 201,
+  "parking_text": "大型：9台 普通車：201（身障者用2）台",
+  "registered": "1999-08",
+  "tel": "0968-25-5757",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/shichijyo/shichijyo.html",
+   "http://www.melondome.co.jp/"
+  ],
+  "zip": "861-1368"
+ },
+ "19737": {
+  "address": "熊本県菊池市泗水町豊水3167",
+  "facilities": [
+   "軽食・喫茶",
+   "公園",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "175 017 535",
+  "park_large": 10,
+  "park_normal": 115,
+  "parking_text": "大型：10台 普通車：115（身障者用3）台",
+  "registered": "1999-08",
+  "tel": "0968-38-6100",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/shisui/shisui.html",
+   "http://t-sumi.xsrv.jp/youjou/"
+  ],
+  "zip": "861-1212"
+ },
+ "19738": {
+  "address": "熊本県玉名郡和水町江田455",
+  "facilities": [
+   "レストラン",
+   "温泉施設",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～20:00",
+  "mapcode": "69 207 346",
+  "park_large": 6,
+  "park_normal": 34,
+  "parking_text": "大型：6台 普通車：34（身障者用1）台",
+  "registered": "1999-08",
+  "tel": "0968-86-3100",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/kikusui/kikusui.html",
+   "http://kikusuiromankan.jp/"
+  ],
+  "zip": "865-0136"
+ },
+ "19739": {
+  "address": "熊本県上益城郡山都町大平152",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "公園",
+   "美術館・博物館",
+   "EV充電施設",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～17:00",
+  "mapcode": "480 086 427",
+  "park_large": 4,
+  "park_normal": 61,
+  "parking_text": "大型：4台 普通車：61（身障者用3）台",
+  "registered": "2000-08",
+  "tel": "0967-82-2727",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/seiwa/seiwa.html",
+   "https://seiwabunraku.com/"
+  ],
+  "zip": "861-3811"
+ },
+ "19740": {
+  "address": "熊本県上益城郡山都町下市184-1",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "EV充電施設",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～17:00",
+  "mapcode": "291 689 217*18",
+  "park_large": 18,
+  "park_normal": 136,
+  "parking_text": "大型：18台 普通車：136（身障者用2）台",
+  "registered": "2000-08",
+  "tel": "0967-72-4844",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/tujyunkyo/tujyunkyo.html"
+  ],
+  "zip": "861-3513"
+ },
+ "19741": {
+  "address": "熊本県八代郡氷川町大野875-3",
+  "facilities": [
+   "ATM",
+   "レストラン",
+   "軽食・喫茶",
+   "公園",
+   "展望台",
+   "EV充電施設",
+   "体験施設",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "128 563 739",
+  "park_large": 17,
+  "park_normal": 70,
+  "parking_text": "大型：17台 普通車：70（身障者用4）台",
+  "registered": "2002-08",
+  "tel": "0965-53-5388",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/ryuhoku/ryuhoku.html",
+   "http://www.michinoeki-ryuhoku.com/"
+  ],
+  "zip": "869-4804"
+ },
+ "19742": {
+  "address": "熊本県球磨郡錦町大字一武字浦田1544-1",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "公園",
+   "展望台",
+   "EV充電施設",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "195 746 290",
+  "park_large": 8,
+  "park_normal": 98,
+  "parking_text": "大型：8台 普通車：98（身障者用4、RV用2、EV用2）台",
+  "registered": "2002-08",
+  "tel": "0966-34-5550",
+  "web": [
+   "https://kurandmarket.com",
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/nishiki/nishiki.html"
+  ],
+  "zip": "868-0302"
+ },
+ "19743": {
+  "address": "熊本県葦北郡芦北町大字田浦657",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "EV充電施設",
+   "無線LAN",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～19:00",
+  "mapcode": "372 106 323",
+  "park_large": 20,
+  "park_normal": 90,
+  "parking_text": "大型：20台 普通車：90（身障者用5）台",
+  "registered": "2003-08",
+  "tel": "0966-87-2230",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/tanoura/tanoura.html",
+   "http://www.otachimisaki.com/station/top.html"
+  ],
+  "zip": "869-5302"
+ },
+ "19744": {
+  "address": "熊本県球磨郡五木村甲2672-54",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "温泉施設",
+   "公園",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:30～17:30",
+  "mapcode": "536 534 465",
+  "park_large": 7,
+  "park_normal": 70,
+  "parking_text": "大型：7台 普通車：70（身障者用6）台",
+  "registered": "2003-08",
+  "tel": "0966-37-2301",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/itsuki/itsuki.html",
+   "http://www.itsuki-bussan.net/"
+  ],
+  "zip": "868-0201"
+ },
+ "19745": {
+  "address": "熊本県宇土市下網田町3084-1",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "EV充電施設",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "11月～2月 9：00～17：00 3月～10月 9：00～18：00 ※12月31日 9：00～15：00",
+  "mapcode": "128 872 059",
+  "park_large": 6,
+  "park_normal": 121,
+  "parking_text": "大型：6台 普通車：121（身障者用4）台",
+  "registered": "2005-08",
+  "tel": "0964-27-1788",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/uto/uto.html",
+   "https://utomichieki.com/"
+  ],
+  "zip": "869-3173"
+ },
+ "19746": {
+  "address": "熊本県阿蘇市黒川1440-1",
+  "facilities": [
+   "ベビーベッド",
+   "軽食・喫茶",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "256 639 899",
+  "park_large": 15,
+  "park_normal": 149,
+  "parking_text": "大型：15台 普通車：149（お身体の不自由な方専用2台含む）台",
+  "registered": "2008-05",
+  "tel": "0967-35-5088",
+  "web": [
+   "https://www.aso-denku.jp/",
+   "https://store.shopping.yahoo.co.jp/mitinoekiaso/"
+  ],
+  "zip": "869-2225"
+ },
+ "19747": {
+  "address": "熊本県水俣市月浦54-162",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "公園",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～17:00",
+  "mapcode": "226 706 422",
+  "park_large": 14,
+  "park_normal": 78,
+  "parking_text": "大型：14台 普通車：78（身障者用26）台",
+  "tel": "0966-62-2003",
+  "web": [
+   "https://minamata.co.jp/index.html",
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/minamata/minamata.html"
+  ],
+  "zip": "867-0035"
+ },
+ "19748": {
+  "address": "熊本県宇城市松橋町久具757-3",
+  "facilities": [
+   "軽食・喫茶",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～17:00",
+  "mapcode": "128 833 689",
+  "park_large": 21,
+  "park_normal": 129,
+  "parking_text": "大型：21台 普通車：129（身障者用4）台",
+  "registered": "2010-03",
+  "tel": "0964-34-0377",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/uki/uki.html",
+   "http://ukisaikan.jp/"
+  ],
+  "zip": "869-0532"
+ },
+ "19749": {
+  "address": "熊本県上益城郡山都町今297",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "宿泊施設",
+   "公園",
+   "展望台",
+   "EV充電施設",
+   "体験施設",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～17:00(定休日:水曜日)",
+  "mapcode": "330 785 754",
+  "park_large": 11,
+  "park_normal": 224,
+  "parking_text": "大型：11台 普通車：224（身障者用9）台",
+  "registered": "2012-03",
+  "tel": "0967-83-0880",
+  "web": [
+   "https://soyokaze-park.jp/"
+  ],
+  "zip": "861-3913"
+ },
+ "19750": {
+  "address": "熊本県葦北郡芦北町大字天月1000",
+  "facilities": [
+   "レストラン",
+   "温泉施設",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～20:00",
+  "mapcode": "431 745 334",
+  "park_large": 5,
+  "park_normal": 62,
+  "parking_text": "大型：5台 普通車：62（身障者用4）台",
+  "registered": "2012-03",
+  "tel": "0966-61-7300",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/oonoonsen/oonoonsen.html"
+  ],
+  "zip": "869-6301"
+ },
+ "19751": {
+  "address": "熊本県下益城郡美里町佐俣705",
+  "facilities": [
+   "レストラン",
+   "宿泊施設",
+   "温泉施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "〇直売所9:00～18:00 〇温泉10:00～21:00（最終受付20:30） 〇レストラン 11:30～15:00",
+  "mapcode": "291 428 419",
+  "park_large": 7,
+  "park_normal": 84,
+  "parking_text": "大型：7台 普通車：84（身障者用2）台",
+  "registered": "2013-10",
+  "tel": "0964-46-4111",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/misatosamatanoyu/misatosamatanoyu.html",
+   "http://samatanoyu-misato.jp/"
+  ],
+  "zip": "861-4412"
+ },
+ "19752": {
+  "address": "大分県豊後大野市緒方町原尻936-1",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "237 159 406",
+  "park_large": 5,
+  "park_normal": 110,
+  "parking_text": "大型：5台 普通車：110（身障者用2）台",
+  "registered": "1994-08",
+  "tel": "0974-42-4140",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/harajiri/harajiri.html",
+   "http://www.ogatakanko.com/eki/index.html"
+  ],
+  "zip": "879-6631"
+ },
+ "19753": {
+  "address": "大分県佐伯市宇目大字南田原2513-5",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "キャンプ場等",
+   "展望台",
+   "EV充電施設",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "498 808 016",
+  "park_large": 6,
+  "park_normal": 200,
+  "parking_text": "大型：6台 普通車：200（身障者用6）台",
+  "registered": "1995-08",
+  "tel": "0972-54-3090",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/ume/ume.html",
+   "http://saiki-kankou.com/ume/2014/03/1381"
+  ],
+  "zip": "879-3302"
+ },
+ "19754": {
+  "address": "大分県竹田市大字米納663-1",
+  "facilities": [
+   "レストラン",
+   "体験施設",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:30～17:30",
+  "mapcode": "440 236 755",
+  "park_large": 2,
+  "park_normal": 70,
+  "parking_text": "大型：2台 普通車：70（身障者用2）台",
+  "registered": "1996-04",
+  "tel": "0974-66-3550",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/takeda/takeda.html",
+   "http://www.taketa-wakaba.jp/shop/shop1.html"
+  ],
+  "zip": "878-0145"
+ },
+ "19755": {
+  "address": "大分県大分市大字大平989-6",
+  "facilities": [
+   "軽食・喫茶",
+   "公園",
+   "展望台",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "328 894 231",
+  "park_large": 3,
+  "park_normal": 26,
+  "parking_text": "大型：3台 普通車：26（身障者用2）台",
+  "registered": "1997-04",
+  "tel": "097-576-0770",
+  "web": [
+   "https://rs-seki.com/"
+  ],
+  "zip": "879-2114"
+ },
+ "19756": {
+  "address": "大分県中津市山国町大字中摩3485-4",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "611 262 319",
+  "park_large": 10,
+  "park_normal": 48,
+  "parking_text": "大型：10台 普通車：48（身障者用2）台",
+  "registered": "1997-04",
+  "tel": "0979-62-3680",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/yamakuni/yamakuni.html",
+   "http://www.city-nakatsu.jp/kankodocs/2013102300051/"
+  ],
+  "zip": "871-0716"
+ },
+ "19757": {
+  "address": "大分県中津市本耶馬渓町曽木2193-1",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "美術館・博物館",
+   "体験施設",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～17:00",
+  "mapcode": "145 246 336",
+  "park_large": 3,
+  "park_normal": 61,
+  "parking_text": "大型：3台 普通車：61（身障者用2）台",
+  "registered": "1997-04",
+  "tel": "0979-52-3030",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/yaba/yaba.html",
+   "http://www.city-nakatsu.jp/kankodocs/2013102300099/"
+  ],
+  "zip": "871-0202"
+ },
+ "19758": {
+  "address": "大分県豊後大野市朝地町板井迫1018-1",
+  "facilities": [
+   "レストラン",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "道の駅9:00～17:30 テイクアウト10:00～16:00 レストラン喫茶・軽食3月～5月10:30～17:00 6月～9月10:00～17:00（12月30日、1月2日 9:00～16:00）",
+  "mapcode": "237 279 811",
+  "park_large": 8,
+  "park_normal": 56,
+  "parking_text": "大型：8台 普通車：56（身障者用2）台",
+  "registered": "1999-08",
+  "tel": "0974-64-1210",
+  "web": [
+   "https://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/asaji/asaji.html",
+   "https://michinoeki-asaji.com/"
+  ],
+  "zip": "879-6223"
+ },
+ "19759": {
+  "address": "大分県宇佐市院内町副1381-2",
+  "facilities": [
+   "レストラン",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:00～17:00",
+  "mapcode": "145 023 411",
+  "park_large": 4,
+  "park_normal": 34,
+  "parking_text": "大型：4台 普通車：34（身障者用2）台",
+  "registered": "1999-08",
+  "tel": "0978-42-5539",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/innai/innai.html"
+  ],
+  "zip": "872-0318"
+ },
+ "19760": {
+  "address": "大分県日田市上津江町川原3848-1",
+  "facilities": [
+   "レストラン",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～17:00",
+  "mapcode": "202 100 111",
+  "park_large": 5,
+  "park_normal": 75,
+  "parking_text": "大型：5台 普通車：75（身障者用3）台",
+  "registered": "1999-08",
+  "tel": "0973-54-3514",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/kamitsue/kamitsue.html"
+  ],
+  "zip": "877-0311"
+ },
+ "19761": {
+  "address": "大分県佐伯市弥生大字上小倉898-1",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "温泉施設",
+   "公園",
+   "美術館・博物館",
+   "無線LAN",
+   "体験施設",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "物産館 9:00～17:30 やよいの湯 10:00～22:00(受付終了21:20) 番匠おさかな館 10:00～17:00(受付終了16:45)",
+  "mapcode": "186 160 297",
+  "park_large": 7,
+  "park_normal": 195,
+  "parking_text": "大型：7台 普通車：195（身障者用1）台",
+  "tel": "0972-46-5951",
+  "web": [
+   "http://michinoeki-yayoi.com/",
+   "https://www.facebook.com/michi.yayoi/"
+  ],
+  "zip": "876-0112"
+ },
+ "19762": {
+  "address": "大分県日田市中津江村合瀬3750",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "宿泊施設",
+   "キャンプ場等",
+   "公園",
+   "美術館・博物館",
+   "EV充電施設",
+   "無線LAN",
+   "シャワー",
+   "体験施設",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "夏季 9:00～17:00 ／ 冬季 10:00～16:30 ※休館日あり 詳しくは公式ホームページ「 http://taiokinzan.jp/」参照",
+  "mapcode": "202 151 066",
+  "park_large": 22,
+  "park_normal": 101,
+  "parking_text": "大型：22台 普通車：101（身障者用4）台",
+  "registered": "2000-08",
+  "tel": "0973-56-5316",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/taio/taio.html",
+   "http://taiokinzan.jp/"
+  ],
+  "zip": "877-0302"
+ },
+ "19763": {
+  "address": "大分県豊後大野市清川町砂田1574",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "公園",
+   "体験施設",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "237 197 163",
+  "park_large": 8,
+  "park_normal": 73,
+  "parking_text": "大型：8台 普通車：73（身障者用3）台",
+  "registered": "2000-08",
+  "tel": "0974-35-2117",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/kiyokawa/kiyokawa.html",
+   "http://www.mitinoeki-kiyokawa.com/"
+  ],
+  "zip": "879-6903"
+ },
+ "19764": {
+  "address": "大分県由布市湯布院町川北899-76",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "展望台",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "269 324 796",
+  "park_large": 13,
+  "park_normal": 90,
+  "parking_text": "大型：13台 普通車：90（身障者用3）台",
+  "registered": "2003-08",
+  "tel": "0977-84-5551",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/yuhuin/yuhuin.html",
+   "http://michinoekiyufuin.com/"
+  ],
+  "zip": "879-5114"
+ },
+ "19765": {
+  "address": "大分県豊後大野市三重町宮野2791-１",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "公園",
+   "展望台",
+   "無線LAN",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00 (3月～10月） 9:00～17:00（11月～2月）",
+  "mapcode": "237 419 056",
+  "park_large": 14,
+  "park_normal": 85,
+  "parking_text": "大型：14台 普通車：85（身障者用2）台",
+  "registered": "2004-08",
+  "tel": "0974-24-0010",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/mie/mie.html",
+   "http://michinoekimie.com/"
+  ],
+  "zip": "879-7101"
+ },
+ "19766": {
+  "address": "大分県国東市国東町小原2662-1",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "公園",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:30～17:00",
+  "mapcode": "265 479 001",
+  "park_large": 2,
+  "park_normal": 156,
+  "parking_text": "大型：2台 普通車：156（身障者用2）台",
+  "registered": "2004-08",
+  "tel": "0978-72-5168",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/kunisaki/kunisaki.html",
+   "https://www.city.kunisaki.oita.jp/soshiki/kanko/mitinoeki.html"
+  ],
+  "zip": "873-0511"
+ },
+ "19767": {
+  "address": "大分県日田市大山町西大山4106",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "公園",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "202 581 327",
+  "park_large": 4,
+  "park_normal": 94,
+  "parking_text": "大型：4台 普通車：94（身障者用2）台",
+  "registered": "2004-08",
+  "tel": "0973-52-3630",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/oyama/oyama.html",
+   "http://www.mizubenosato-oyama.com/"
+  ],
+  "zip": "877-0201"
+ },
+ "19768": {
+  "address": "大分県佐伯市蒲江大字蒲江浦5104-1",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "公園",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "直売所(9:00～18:00) レストラン(11：00〜14：30) テイクアウトコーナーのソフトクリーム(11：00〜16：00)",
+  "mapcode": "607 156 726",
+  "park_large": 5,
+  "park_normal": 96,
+  "parking_text": "大型：5台 普通車：96（身障者用2）台",
+  "registered": "2005-08",
+  "tel": "0972-42-0050",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/kamae/kamae.html",
+   "https://buri.fish"
+  ],
+  "zip": "876-2401"
+ },
+ "19769": {
+  "address": "大分県竹田市直入町大字長湯8043-1",
+  "facilities": [
+   "温泉施設",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "237 541 157",
+  "park_large": 5,
+  "park_normal": 62,
+  "parking_text": "大型：5台 普通車：62（身障者用3）台",
+  "registered": "2006-08",
+  "tel": "0974-75-2214",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/nagayu/nagayu.html"
+  ],
+  "zip": "878-0402"
+ },
+ "19770": {
+  "address": "大分県豊後大野市大野町田中43-10",
+  "facilities": [
+   "レストラン",
+   "公園",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "237 405 859",
+  "park_large": 2,
+  "park_normal": 80,
+  "parking_text": "大型：2台 普通車：80（身障者用7）台",
+  "registered": "2006-08",
+  "tel": "0974-34-3231",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/oono/oono.html",
+   "http://sato-no-tabi.jp/sights/rs_ono/"
+  ],
+  "zip": "879-6441"
+ },
+ "19771": {
+  "address": "大分県国東市国見町伊美4252-1",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00（施設により異なる）",
+  "mapcode": "719 042 239",
+  "park_large": 2,
+  "park_normal": 34,
+  "parking_text": "大型：2台 普通車：34台",
+  "registered": "2006-08",
+  "tel": "0978-89-7117",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/kunimi/kunimi.html"
+  ],
+  "zip": "872-1401"
+ },
+ "19772": {
+  "address": "大分県玖珠郡玖珠町大字帆足2121",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "EV充電施設",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "269 424 273",
+  "park_large": 6,
+  "park_normal": 115,
+  "parking_text": "大型：6台 普通車：115（身障者用3）台",
+  "registered": "2009-03",
+  "tel": "0973-72-5535",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/kusu/kusu.html",
+   "http://www.kusu-michinoeki.jp/info-jion.html"
+  ],
+  "zip": "879-4403"
+ },
+ "19773": {
+  "address": "大分県竹田市大字菅生989-1",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "ガソリンスタンド",
+   "EV充電施設",
+   "無線LAN",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:30～17:30",
+  "mapcode": "440 140 347",
+  "park_large": 9,
+  "park_normal": 85,
+  "parking_text": "大型：9台 普通車：85（身障者用2）台",
+  "registered": "2010-03",
+  "tel": "0974-65-2211",
+  "web": [
+   "https://www.facebook.com/michinoekiSUGOU/",
+   "http://www.taketa-wakaba.jp/"
+  ],
+  "zip": "879-6184"
+ },
+ "19774": {
+  "address": "大分県中津市加来814",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "公園",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～19:00（施設により異なる）",
+  "mapcode": "145 460 718",
+  "park_large": 17,
+  "park_normal": 233,
+  "parking_text": "大型：17台 普通車：233（身障者用6）台",
+  "registered": "2014-04",
+  "tel": "0979-64-8830",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/nakatu/nakatu.html",
+   "http://michinoeki-nakatsu.com/"
+  ],
+  "zip": "871-0152"
+ },
+ "19775": {
+  "address": "宮崎県宮崎市高岡町花見304-5",
+  "facilities": [
+   "EV充電施設",
+   "無線LAN",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "66 401 064",
+  "park_large": 5,
+  "park_normal": 79,
+  "parking_text": "大型：5台 普通車：79（身障者用4）台",
+  "registered": "1993-04",
+  "tel": "0985-82-4936",
+  "web": [
+   "https://vitaminkan.miyazaki.jp/"
+  ],
+  "zip": "880-2211"
+ },
+ "19776": {
+  "address": "宮崎県延岡市北川町長井5751-1",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "EV充電施設",
+   "無線LAN",
+   "シャワー",
+   "体験施設",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:30～18:00",
+  "mapcode": "760 879 533",
+  "park_large": 22,
+  "park_normal": 56,
+  "parking_text": "大型：22台 普通車：56（身障者用2）台",
+  "registered": "1994-04",
+  "tel": "0982-24-6006",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/kitagawa/kitagawa.html",
+   "http://www.kitagawa-hayuma.jp/"
+  ],
+  "zip": "889-0102"
+ },
+ "19777": {
+  "address": "宮崎県西臼杵郡日之影町七折8705-12",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "公園",
+   "展望台",
+   "EV充電施設",
+   "無線LAN",
+   "体験施設",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "物産販売所8:30～18:00 レストラン10:00～16:00",
+  "mapcode": "498 241 777",
+  "park_large": 5,
+  "park_normal": 53,
+  "parking_text": "大型：5台 普通車：53（身障者用2）台",
+  "registered": "1994-04",
+  "tel": "0982-87-2491",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/seiunbashi/seiunbashi.html",
+   "https://hinokagecho.com/seiunbashi.html"
+  ],
+  "zip": "882-0401"
+ },
+ "19778": {
+  "address": "宮崎県都城市山之口町山之口2304-6",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "117 744 827",
+  "park_large": 6,
+  "park_normal": 47,
+  "parking_text": "大型：6台 普通車：47（身障者用4）台",
+  "registered": "1994-04",
+  "tel": "0986-57-5222",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/yamanokuchi/yamanokuchi.html",
+   "http://www.btvm.ne.jp/~yama-269/"
+  ],
+  "zip": "889-1803"
+ },
+ "19779": {
+  "address": "宮崎県延岡市北浦町古江3337-1",
+  "facilities": [
+   "レストラン",
+   "キャンプ場等",
+   "公園",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "452 051 701",
+  "park_large": 5,
+  "park_normal": 18,
+  "parking_text": "大型：5台 普通車：18（身障者用2）台",
+  "registered": "1996-04",
+  "tel": "0982-45-3811",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/kitaura/kitaura.html",
+   "http://michinoeki-kitaura.com/cms/"
+  ],
+  "zip": "889-0301"
+ },
+ "19780": {
+  "address": "宮崎県宮崎市田野町甲7885-164",
+  "facilities": [
+   "EV充電施設",
+   "身障者トイレ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "2025年3月23日物販施設閉店しました",
+  "mapcode": "591 172 093",
+  "park_large": 2,
+  "park_normal": 41,
+  "parking_text": "大型：2台 普通車：41（身障者用４）台",
+  "registered": "1998-04",
+  "tel": "宮崎市田野総合支所農林建設課 0985-86-1114",
+  "web": [
+   "https://www.pref.miyazaki.lg.jp/dorohozen/kurashi/shakaikiban/mitiek-tano.html",
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/tano/tano.html"
+  ],
+  "zip": "889-1701"
+ },
+ "19781": {
+  "address": "宮崎県日南市酒谷甲1840-4",
+  "facilities": [
+   "レストラン",
+   "公園",
+   "展望台",
+   "体験施設",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:30～17:00",
+  "mapcode": "274 482 485",
+  "park_large": 3,
+  "park_normal": 63,
+  "parking_text": "大型：3台 普通車：63（身障者用2）台",
+  "registered": "1999-08",
+  "tel": "0987-26-1051",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/sakatani/sakatani.html",
+   "http://michinoeki-sakatani.com/"
+  ],
+  "zip": "889-2512"
+ },
+ "19782": {
+  "address": "宮崎県日向市東郷町山陰辛244-1",
+  "facilities": [
+   "レストラン",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:30～18:00",
+  "mapcode": "136 181 507",
+  "park_large": 8,
+  "park_normal": 130,
+  "parking_text": "大型：8台 普通車：130（身障者用2）台",
+  "registered": "1999-08",
+  "tel": "0982-68-3072",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/togo/togo.html"
+  ],
+  "zip": "883-0106"
+ },
+ "19783": {
+  "address": "宮崎県都城市都北町5225-1",
+  "facilities": [
+   "ATM",
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "無線LAN",
+   "体験施設",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～19:00",
+  "mapcode": "117 641 741",
+  "park_large": 18,
+  "park_normal": 197,
+  "parking_text": "大型：18台 普通車：197（おもいやり7）台",
+  "registered": "2001-08",
+  "tel": "0986-38-5125",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/miyakonojyo/miyakonojyo.html",
+   "https://coconiqll.co.jp"
+  ],
+  "zip": "885-0004"
+ },
+ "19784": {
+  "address": "宮崎県小林市野尻町三ケ野山4347-1",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "温泉施設",
+   "EV充電施設",
+   "無線LAN",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "【産直・物販店】8:00～18:00 【こばやし 味彩】11:00〜15:00（LO14:30） 【こばやしのじりの湯】12:00〜20:30（最終受付20:00）",
+  "mapcode": "227 475 274",
+  "park_large": 5,
+  "park_normal": 79,
+  "parking_text": "大型：5台 普通車：79（身障者用6）台",
+  "registered": "2001-08",
+  "tel": "0984-44-2210",
+  "web": [
+   "https://yuparu-nojiri.com/"
+  ],
+  "zip": "886-0213"
+ },
+ "19785": {
+  "address": "宮崎県日南市南郷町贄波3220-24",
+  "facilities": [
+   "レストラン",
+   "展望台",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:30～17:00",
+  "mapcode": "724 585 863",
+  "park_large": 2,
+  "park_normal": 44,
+  "parking_text": "大型：2台 普通車：44（身障者用2）台",
+  "registered": "2001-08",
+  "tel": "0987-64-3055",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/nango/nango.html",
+   "http://www.michinoeki-nango.jp/nango"
+  ],
+  "zip": "889-3211"
+ },
+ "19786": {
+  "address": "宮崎県日向市大字幸脇241-7",
+  "facilities": [
+   "ベビーベッド",
+   "軽食・喫茶",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "136 015 695",
+  "park_large": 3,
+  "park_normal": 66,
+  "parking_text": "大型：3台 普通車：66（身障者用4）台",
+  "registered": "2002-08",
+  "tel": "0982-56-3809",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/hyuga/hyuga.html",
+   "https://www.hyugacity.jp/display.php?cont=140317091117"
+  ],
+  "zip": "889-1112"
+ },
+ "19787": {
+  "address": "宮崎県西臼杵郡高千穂町三田井1296-5",
+  "facilities": [
+   "レストラン",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:30～17:00",
+  "mapcode": "330 741 549",
+  "park_large": 7,
+  "park_normal": 72,
+  "parking_text": "大型：7台 普通車：72（身障者用2）台",
+  "registered": "2002-08",
+  "tel": "0982-72-9123",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/takachiho/takachiho.html",
+   "http://www.town-takachiho.jp/industry/agriculture/post_34.html"
+  ],
+  "zip": "882-1101"
+ },
+ "19788": {
+  "address": "宮崎県宮崎市大字内海字三池381-1",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "展望台",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:30～18:00",
+  "mapcode": "843 042 770",
+  "park_large": 4,
+  "park_normal": 105,
+  "parking_text": "大型：4台 普通車：105（身障者用4）台",
+  "registered": "2004-08",
+  "tel": "0985-65-2773",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/phoenix/phoenix.html",
+   "http://michinoekiphoenix.jp/"
+  ],
+  "zip": "889-2301"
+ },
+ "19789": {
+  "address": "宮崎県児湯郡都農町大字川北5129",
+  "facilities": [
+   "ベビーベッド",
+   "軽食・喫茶",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "10:00～17:00",
+  "mapcode": "219 622 756",
+  "park_large": 10,
+  "park_normal": 135,
+  "parking_text": "大型：10台 普通車：135（身障者用2）台",
+  "registered": "2012-09",
+  "tel": "0983-25-5055",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/tuno/tuno.html",
+   "http://michinoeki-tsuno.com/"
+  ],
+  "zip": "889-1201"
+ },
+ "19790": {
+  "address": "宮崎県えびの市永山1006-1",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "公園",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "195 171 538",
+  "park_large": 6,
+  "park_normal": 84,
+  "parking_text": "大型：6台 普通車：84（身障者用2）台",
+  "registered": "2012-09",
+  "tel": "0984-35-3338",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/ebino/ebino.html",
+   "http://michinoeki-ebino.com/"
+  ],
+  "zip": "889-4234"
+ },
  "19821": {
   "address": "北海道余市郡赤井川村字都190-16",
   "facilities": [
@@ -22257,6 +25190,82 @@
    "https://www.shiosai-hofu.com/"
   ],
   "zip": "747-0824"
+ },
+ "19837": {
+  "address": "熊本県上天草市大矢野町中11582-24",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "公園",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:00～18:00",
+  "mapcode": "372 845 770",
+  "park_large": 11,
+  "park_normal": 129,
+  "parking_text": "大型：11台 普通車：129（身障者用2）台",
+  "registered": "2015-04",
+  "tel": "0964-58-5600",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/kamiamakusa/kamiamakusa.html",
+   "http://www.sunpearl.jp/"
+  ],
+  "zip": "869-3603"
+ },
+ "19838": {
+  "address": "熊本県天草市牛深町2286-116",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "美術館・博物館",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:30～21:00（施設により異なる）",
+  "mapcode": "299 663 795",
+  "park_large": 10,
+  "park_normal": 51,
+  "parking_text": "大型：10台 普通車：51（身障者用2）台",
+  "registered": "2015-04",
+  "tel": "0969-73-3818",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/ushibuka/ushibuka.html",
+   "https://kaisaikan.com"
+  ],
+  "zip": "863-1901"
+ },
+ "19839": {
+  "address": "熊本県阿蘇郡南阿蘇村大字久石2807",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "公園",
+   "展望台",
+   "観光案内",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "mapcode": "256 215 727",
+  "park_large": 5,
+  "park_normal": 255,
+  "parking_text": "大型：5台 普通車：255（身障者用3）台",
+  "registered": "2015-04",
+  "tel": "0967-67-3010",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/asobounosato/asobounosato.html",
+   "http://aso-kugino.jp/asobou.html"
+  ],
+  "zip": "869-1412"
  },
  "19840": {
   "address": "北海道上磯郡木古内町字本町338-14",
@@ -22677,6 +25686,103 @@
   ],
   "zip": "689-5211"
  },
+ "19856": {
+  "address": "高知県四万十市西土佐江川﨑2410-3",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "展望台",
+   "EV充電施設",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "7:30～18:00（施設により異なる）＜休 3月～11月 無休、12月～2月 火曜定休（火曜祝日の場合は営業）＞",
+  "mapcode": "392 004 388",
+  "park_large": 1,
+  "park_normal": 40,
+  "parking_text": "大型：1台 普通車：40（身障者用1）台",
+  "registered": "2015-11",
+  "tel": "0880-52-1398",
+  "web": [
+   "http://www.yotte.jp/"
+  ],
+  "zip": "787-1607"
+ },
+ "19857": {
+  "address": "長崎県佐世保市愛宕町11",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "10:00～18：00",
+  "mapcode": "89 110 687",
+  "park_large": 8,
+  "park_normal": 82,
+  "parking_text": "大型：8台 普通車：82台",
+  "registered": "2015-11",
+  "tel": "0956-42-6077",
+  "web": [
+   "http://sasebox99.com"
+  ],
+  "zip": "858-0917"
+ },
+ "19858": {
+  "address": "長崎県大村市中里町452-22",
+  "facilities": [
+   "軽食・喫茶",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00 （施設により異なる）",
+  "mapcode": "44 766 754",
+  "park_large": 3,
+  "park_normal": 24,
+  "parking_text": "大型：3台 普通車：24（身障者用2）台",
+  "registered": "2015-11",
+  "tel": "0957-53-6699",
+  "web": [],
+  "zip": "856-0842"
+ },
+ "19859": {
+  "address": "熊本県山鹿市鹿本町梶屋1257",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "宿泊施設",
+   "温泉施設",
+   "公園",
+   "EV充電施設",
+   "無線LAN",
+   "体験施設",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～21:00（施設により異なる）",
+  "mapcode": "175 256 122",
+  "park_large": 20,
+  "park_normal": 230,
+  "parking_text": "大型：20台 普通車：230（身障者用3）台",
+  "registered": "2015-11",
+  "tel": "0968-46-1126",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/mizubeplazakamoto/kamoto.html",
+   "http://www.mizube-plaza.co.jp/"
+  ],
+  "zip": "861-0312"
+ },
  "19860": {
   "address": "秋田県雄勝郡羽後町西馬音内字中野200",
   "facilities": [
@@ -22961,6 +26067,72 @@
    "http://www.cgr.mlit.go.jp/chiki/doyroj/Michi-no-Eki/index.html"
   ],
   "zip": "726-0004"
+ },
+ "19871": {
+  "address": "熊本県熊本市北区植木町岩野160-1",
+  "facilities": [
+   "軽食・喫茶",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:30",
+  "mapcode": "29 848 522",
+  "park_large": 7,
+  "park_normal": 97,
+  "parking_text": "大型：7台 普通車：97（身障者用2）台",
+  "registered": "2016-04",
+  "tel": "096-272-2333",
+  "web": [
+   "http://suikanosato-ueki.com/"
+  ],
+  "zip": "861-0136"
+ },
+ "19872": {
+  "address": "熊本県葦北郡芦北町大字佐敷443",
+  "facilities": [
+   "レストラン",
+   "EV充電施設",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～19:00",
+  "mapcode": "431 766 876",
+  "park_large": 9,
+  "park_normal": 104,
+  "parking_text": "大型：9台 普通車：104（身障者用2）台",
+  "registered": "2016-04",
+  "tel": "0966-61-3020",
+  "web": [],
+  "zip": "869-5441"
+ },
+ "19873": {
+  "address": "大分県玖珠郡玖珠町大字山浦618-24",
+  "facilities": [
+   "ベビーベッド",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～17:00",
+  "mapcode": "202 653 434",
+  "park_large": 7,
+  "park_normal": 30,
+  "parking_text": "大型：7台 普通車：30（身障者用2）台",
+  "registered": "2016-04",
+  "tel": "0973-77-2260",
+  "web": [
+   "http://www.kusu-michinoeki.jp/"
+  ],
+  "zip": "879-4332"
  },
  "19874": {
   "address": "和歌山県伊都郡かつらぎ町大字滝53-1",
@@ -23274,6 +26446,29 @@
   ],
   "zip": "689-2502"
  },
+ "19887": {
+  "address": "佐賀県杵島郡白石町大字福富下分306番地4",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00 ～18:00（定休日：毎月第3水曜日、12/31～1/3）",
+  "park_large": 11,
+  "park_normal": 223,
+  "parking_text": "大型：11台 普通車：223（うち身障者用枠9台）台",
+  "registered": "2016-10",
+  "tel": "0952-87-2116",
+  "web": [
+   "https://www.michinoeki-shiroishi.jp/"
+  ],
+  "zip": "849-0401"
+ },
  "19888": {
   "address": "北海道網走郡大空町東藻琴100",
   "facilities": [
@@ -23458,6 +26653,32 @@
    "https://www.kkr.mlit.go.jp/road/michi_no_eki/contents/wakayama/negororekishinooka.html"
   ],
   "zip": "649-6202"
+ },
+ "19896": {
+  "address": "高知県高岡郡中土佐町久礼8645-2",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "公園",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～17:00(各店舗ごとに異なる)",
+  "mapcode": "362 568 287",
+  "park_large": 3,
+  "park_normal": 72,
+  "parking_text": "大型：3台 普通車：72（身障者用4）台",
+  "registered": "2017-04",
+  "tel": "0889-59-9090",
+  "web": [
+   "https://www.nakatosa.com/",
+   "https://www.facebook.com/道の駅なかとさ-観光インフォメーション-631032887106265/"
+  ],
+  "zip": "789-1301"
  },
  "19897": {
   "address": "北海道石狩市厚田区厚田98-2",
@@ -24026,6 +27247,52 @@
   ],
   "zip": ""
  },
+ "19922": {
+  "address": "愛媛県伊予市中山町中山子271番地",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "EV充電施設",
+   "無線LAN",
+   "体験施設",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:00~17:00（店舗により異なる）",
+  "park_large": 8,
+  "park_normal": 43,
+  "parking_text": "大型：8台 普通車：43台",
+  "tel": "089-968-0636",
+  "web": [
+   "https://www.michinoekinakayama.com/"
+  ],
+  "zip": ""
+ },
+ "19923": {
+  "address": "熊本県天草市河浦町﨑津1117番地10",
+  "facilities": [
+   "ベビーベッド",
+   "展望台",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～17:30",
+  "park_large": 6,
+  "park_normal": 19,
+  "parking_text": "大型：6台 (臨時駐車場)90 台 普通車：19台 (身体障害者用) 2 台",
+  "tel": "0969-78-6000",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/sakitsu/sakitsu.html",
+   "http://sakituguidance.amakusa-web.jp/MyHp/Pub/"
+  ],
+  "zip": "863-1204"
+ },
  "19925": {
   "address": "大阪府河内長野市高向1218-1",
   "facilities": [
@@ -24179,6 +27446,70 @@
   ],
   "zip": "689-0422"
  },
+ "19932": {
+  "address": "熊本県天草市五和町二江4689番地20",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "EV充電施設",
+   "無線LAN",
+   "体験施設",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～18:00",
+  "mapcode": "254 750 057*47",
+  "park_large": 4,
+  "park_normal": 23,
+  "parking_text": "大型：4台 普通車：23（うち身障者用3台）台",
+  "tel": "0969-33-1600",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/amakusairuka/amakusairuka.html",
+   "https://www.amakusa-dolphin.jp/"
+  ],
+  "zip": "863-2421"
+ },
+ "19933": {
+  "address": "熊本県人吉市赤池原町字牛渡瀬1425-1",
+  "facilities": [
+   "軽食・喫茶",
+   "キャンプ場等",
+   "公園",
+   "展望台",
+   "美術館・博物館",
+   "無線LAN",
+   "体験施設",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00〜17:00",
+  "mapcode": "195 679 689*33",
+  "park_large": 7,
+  "park_normal": 101,
+  "parking_text": "大型：7台 普通車：101台",
+  "tel": "0966-22-6700",
+  "web": [
+   "https://h-craftpark.com/"
+  ],
+  "zip": "868-0825"
+ },
+ "19934": {
+  "address": "大分県大分市大字下原1717番地の1",
+  "facilities": [],
+  "fetched": "2026-12-02",
+  "hours": "オープン当日：午前10時40分～午後6時 2019.12.1（日）以降：午前9時～午後5時",
+  "mapcode": "237 734 732*00",
+  "park_large": null,
+  "park_normal": 44,
+  "parking_text": "大型：台 普通車：44台",
+  "tel": "097-574-7207",
+  "web": [],
+  "zip": "870-1213"
+ },
  "19935": {
   "address": "宮城県大崎市古川千手寺町二丁目5番50号",
   "facilities": [],
@@ -24313,6 +27644,24 @@
    "https://www.izutsukigase.com/"
   ],
   "zip": "410-3215"
+ },
+ "19941": {
+  "address": "福岡県朝倉郡筑前町三並866番地",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "無線LAN",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "park_large": null,
+  "park_normal": null,
+  "parking_text": "大型：台 普通車：台",
+  "web": [
+   "http://chikuzen-minaminosato.jp/"
+  ],
+  "zip": "838-0205"
  },
  "19942": {
   "address": "北海道河東郡上士幌町字上士幌東3線227番地1",
@@ -24575,6 +27924,31 @@
   ],
   "zip": ""
  },
+ "19953": {
+  "address": "熊本県天草市宮地岳町5516-1",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "軽食・喫茶",
+   "EV充電施設",
+   "無線LAN",
+   "体験施設",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "おみやげ販売９：００～１８：００（冬季１７：００） レストラン１１：００～１５：００（ラストオーダー１４：３０）",
+  "park_large": 5,
+  "park_normal": 39,
+  "parking_text": "大型：5台 普通車：39台(身障用)3台",
+  "tel": "0969-28-0384",
+  "web": [
+   "http://www.qsr.mlit.go.jp/n-michi/michi_no_eki/kobetu/miyajidake/miyajidake.html",
+   "http://www.kakashinosato.jp"
+  ],
+  "zip": "863-1161"
+ },
  "19955": {
   "address": "北海道河東郡音更町十勝川温泉北14丁目1番地",
   "facilities": [
@@ -24687,6 +28061,28 @@
    "https://www.sk-michinoeki.jp/michinoeki/2581"
   ],
   "zip": "779-0102"
+ },
+ "19960": {
+  "address": "熊本県八代市東陽町南1051番地1",
+  "facilities": [
+   "レストラン",
+   "温泉施設",
+   "公園",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "10:00～20:00〔施設により異なる〕",
+  "park_large": 5,
+  "park_normal": 100,
+  "parking_text": "大型：5台 普通車：100台 身障者用：１台",
+  "tel": "0965-65-2112",
+  "web": [
+   "http://www.toyo-seseragi.com/"
+  ],
+  "zip": "869-4301"
  },
  "19962": {
   "address": "北海道士別市大通東5丁目440番地23",
@@ -25171,6 +28567,17 @@
   ],
   "zip": ""
  },
+ "21779": {
+  "address": "佐賀県嬉野市嬉野町大字下宿甲4370番地2",
+  "facilities": [],
+  "fetched": "2026-12-02",
+  "mapcode": "104 074 387",
+  "park_large": null,
+  "park_normal": null,
+  "parking_text": "大型：台 普通車：台",
+  "web": [],
+  "zip": "843-0301"
+ },
  "21974": {
   "address": "岩手県久慈市夏井町鳥谷第7地割3-2",
   "facilities": [
@@ -25358,6 +28765,32 @@
   ],
   "zip": "649-0141"
  },
+ "22060": {
+  "address": "高知県高岡郡佐川町加茂2711番地1",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "公園",
+   "美術館・博物館",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "8:00～18:00（12・1月は～17:00／テナント・施設により異なる）",
+  "mapcode": "181 578 878*02",
+  "park_large": 8,
+  "park_normal": 88,
+  "parking_text": "大型：8台 普通車：88台",
+  "tel": "0120-117-188",
+  "web": [
+   "https://makinosan.jp/",
+   "https://www.instagram.com/michinoeki_sakawa/"
+  ],
+  "zip": "789-1204"
+ },
  "22266": {
   "address": "山形県山形市表蔵王79番地1",
   "facilities": [
@@ -25452,6 +28885,17 @@
   ],
   "zip": "631-0052"
  },
+ "22270": {
+  "address": "大分県大分市大字神崎字梶原1228番-9",
+  "facilities": [],
+  "fetched": "2026-12-02",
+  "mapcode": "46 321 707*74",
+  "park_large": null,
+  "park_normal": null,
+  "parking_text": "大型：台 普通車：台",
+  "web": [],
+  "zip": "870-0100"
+ },
  "22370": {
   "address": "秋田県鹿角郡小坂町十和田湖字生出1番地2",
   "facilities": [],
@@ -25473,6 +28917,28 @@
   "parking_text": "大型：台 普通車：台",
   "web": [],
   "zip": "384-0701"
+ },
+ "22372": {
+  "address": "熊本県八代市泉町下岳3296-1",
+  "facilities": [
+   "ベビーベッド",
+   "レストラン",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00～17:00",
+  "mapcode": "291 245 324*41",
+  "park_large": null,
+  "park_normal": 66,
+  "parking_text": "大型：台 普通車：66台台",
+  "tel": "0965-67-3500",
+  "web": [
+   "https://fureai-izumi.com/"
+  ],
+  "zip": "869-4403"
  },
  "22425": {
   "address": "和歌山県伊都郡かつらぎ町大字笠田東1270-22",
@@ -25610,6 +29076,43 @@
   "facilities": [],
   "fetched": "2026-12-02",
   "mapcode": "155 150 721*22",
+  "park_large": null,
+  "park_normal": null,
+  "parking_text": "大型：台 普通車：台",
+  "web": [],
+  "zip": ""
+ },
+ "22528": {
+  "address": "安芸郡東洋町白浜88−1",
+  "facilities": [
+   "レストラン",
+   "軽食・喫茶",
+   "キャンプ場等",
+   "EV充電施設",
+   "無線LAN",
+   "シャワー",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "9:00-17:00",
+  "mapcode": "427 125 712*46",
+  "park_large": 3,
+  "park_normal": 157,
+  "parking_text": "大型：3台 普通車：157（身障者4)台",
+  "tel": "0887239955",
+  "web": [
+   "https://michinoeki-toyocho.jp/",
+   "https://www.instagram.com/umieki.toyo/"
+  ],
+  "zip": "781-7413"
+ },
+ "22529": {
+  "address": "佐賀県三養基郡上峰町大字坊所1550番地3",
+  "facilities": [],
+  "fetched": "2026-12-02",
+  "mapcode": "37 575 642*80",
   "park_large": null,
   "park_normal": null,
   "parking_text": "大型：台 普通車：台",
@@ -25770,6 +29273,30 @@
   "web": [],
   "zip": "421-0412"
  },
+ "22689": {
+  "address": "長崎県諫早市飯盛町上原1376番地",
+  "facilities": [
+   "ベビーベッド",
+   "公園",
+   "EV充電施設",
+   "無線LAN",
+   "観光案内",
+   "身障者トイレ",
+   "ショップ"
+  ],
+  "fetched": "2026-12-02",
+  "hours": "道の駅事務室 8:30～17:00 直売所 8:00～17:00",
+  "mapcode": "44 410 742*36",
+  "park_large": 8,
+  "park_normal": 93,
+  "parking_text": "大型：8台 普通車：93（内身障者用3）台",
+  "tel": "道の駅事務室 0957-48-0088 直売所 0957-48-2242",
+  "web": [
+   "https://isahaya-michinoeki251.jp/",
+   "https://www.city.isahaya.nagasaki.jp/soshiki/43/1675.html"
+  ],
+  "zip": "854-1104"
+ },
  "22788": {
   "address": "奈良県吉野郡下北山村上池原1026番地",
   "facilities": [],
@@ -25780,6 +29307,17 @@
   "parking_text": "大型：台 普通車：台",
   "web": [],
   "zip": "639-3805"
+ },
+ "22789": {
+  "address": "熊本県荒尾市大島1437番地南新地地区12街区1画地",
+  "facilities": [],
+  "fetched": "2026-12-02",
+  "mapcode": "69 246 297*52",
+  "park_large": null,
+  "park_normal": null,
+  "parking_text": "大型：台 普通車：台",
+  "web": [],
+  "zip": "864-0057"
  },
  "22976": {
   "address": "静岡藤枝市本郷5445番地",
@@ -25836,5 +29374,16 @@
   "parking_text": "大型：台 普通車：台",
   "web": [],
   "zip": "669-2153"
+ },
+ "23223": {
+  "address": "熊本県天草市倉岳町棚底1619番2号",
+  "facilities": [],
+  "fetched": "2026-12-02",
+  "mapcode": "254 295 200*02",
+  "park_large": null,
+  "park_normal": null,
+  "parking_text": "大型：台 普通車：台",
+  "web": [],
+  "zip": "861-6402"
  }
 }
