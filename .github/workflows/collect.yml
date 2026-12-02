@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   michi:
-    if: github.event_name == 'push' || inputs.what == 'all' || inputs.what == 'michi'
+    if: inputs.what == 'all' || inputs.what == 'michi'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     concurrency: { group: collect-michi, cancel-in-progress: false }
@@ -33,7 +33,7 @@ jobs:
         run: bash scripts/save.sh "道の駅データを更新" data/michi_list.json data/michi_detail.json
 
   osm:
-    if: github.event_name == 'push' || inputs.what == 'all' || inputs.what == 'osm'
+    if: inputs.what == 'all' || inputs.what == 'osm'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     concurrency: { group: collect-osm, cancel-in-progress: false }
@@ -56,7 +56,8 @@ jobs:
       - name: RVパーク
         continue-on-error: true
         run: |
-          if [ -f scripts/collect_rv.py ]; then python3 scripts/collect_rv.py; else python3 scripts/probe_rv.py; fi
+          python3 scripts/collect_rv.py
+          python3 scripts/collect_rvp.py
       - name: 保存
         if: always()
-        run: bash scripts/save.sh "RVパークデータを更新" data/rv.json work/probe
+        run: bash scripts/save.sh "RVパークデータを更新" data/rv.json data/rvp.json work/probe2
