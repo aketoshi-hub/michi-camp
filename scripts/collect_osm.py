@@ -121,7 +121,7 @@ def main():
         with gzip.open(p, "wt", encoding="utf-8") as f:
             json.dump(rows, f, ensure_ascii=False)
         print(pref, len(rows), f"{time.time()-t0:.0f}s", flush=True)
-        if i % 8 == 0 and os.environ.get("GITHUB_ACTIONS"):
+        if i % 8 == 0 and os.environ.get("GITHUB_ACTIONS") and not os.environ.get("NOSAVE"):
             subprocess.run(["bash", "scripts/save.sh", "OSMデータ（途中）", str(OUT)])
         time.sleep(10)
 
