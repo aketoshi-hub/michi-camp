@@ -1,0 +1,31 @@
+name: OSMを並列で集める
+
+on:
+  workflow_dispatch:
+    inputs:
+      groups:
+        description: "JSON配列。各要素はスペース区切りの県名"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  osm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        prefs: ${{ fromJSON(inputs.groups) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: OpenStreetMap から集める
+        continue-on-error: true
+        env:
+          NOSAVE: "1"
+        run: python3 scripts/collect_osm.py ${{ matrix.prefs }}
+      - name: 保存
+        if: always()
+        run: bash scripts/save.sh "OSMデータ（${{ matrix.prefs }}）" data/raw/osm
