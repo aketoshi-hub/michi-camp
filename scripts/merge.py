@@ -127,18 +127,28 @@ def cat_of(t) -> set:
     return c
 
 
-def load_osm():
+def load_osm(stations):
+    """OSMの行を読む。県は一番近い道の駅の県で決める（境界付近は多少ずれる）。"""
     rows = []
     seen = set()
+    sg = Grid(stations)
     for p in sorted((D / "raw" / "osm").glob("*.json.gz")):
-        pref = PREFS[int(p.name[:2]) - 1]
         with gzip.open(p, "rt", encoding="utf-8") as f:
             for r in json.load(f):
                 if r["osm"] in seen:
                     continue
                 seen.add(r["osm"])
-                r["_pref"] = pref
                 r["_cat"] = cat_of(r)
+                if not r["_cat"]:
+                    continue
+                pref = r.get("addr:province") if r.get("addr:province") in PREFS else None
+                if not pref:
+                    for rk in (15, 40, 120):
+                        nn = sg.near(r["lat"], r["lng"], rk)
+                        if nn:
+                            pref = nn[0][1]["pref"]
+                            break
+                r["_pref"] = pref or ""
                 rows.append(r)
     return rows
 
@@ -261,9 +271,17 @@ def main():
     mlist = load(D / "michi_list.json", {})
     mdet = load(D / "michi_detail.json", {})
     rv = load(D / "rv.json", {})
-    osm = load_osm()
-    print("michi", len(mlist), "detail", len(mdet), "rv", len(rv), "osm", len(osm))
+    osm = None
+    print("michi", len(mlist), "detail", len(mdet), "rv", len(rv))
 
+    code_pref0 = defaultdict(Counter)
+    for m in mlist.values():
+        if m.get("pref"):
+            code_pref0[m["mne_pref"]][m["pref"]] += 1
+    st_pts = [{"lat": m["lat"], "lng": m["lng"], "pref": m.get("pref") or code_pref0[m["mne_pref"]].most_common(1)[0][0]}
+              for m in mlist.values() if m.get("lat")]
+    osm = load_osm(st_pts)
+    print("osm", len(osm))
     G = defaultdict(list)
     for r in osm:
         for c in r["_cat"]:
