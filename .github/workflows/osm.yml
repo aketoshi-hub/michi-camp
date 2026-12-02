@@ -5,6 +5,10 @@ on:
     branches: [claude/project-thread-63azsi]
     paths: [scripts/osm_pbf.py, .github/workflows/osm.yml]
   workflow_dispatch:
+    inputs:
+      regions:
+        description: 'JSON配列（例 ["chubu"]）'
+        default: '["chubu"]'
 
 permissions:
   contents: write
@@ -16,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        region: [kanto, chubu, hokkaido, tohoku, kansai, chugoku, shikoku, kyushu]
+        region: ${{ fromJSON(inputs.regions || '["kanto","chubu","hokkaido","tohoku","kansai","chugoku","shikoku","kyushu"]') }}
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -q && sudo apt-get install -y -q osmium-tool

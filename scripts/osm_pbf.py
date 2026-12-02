@@ -68,7 +68,10 @@ def main():
     if not pbf.exists():
         url = f"https://download.geofabrik.de/asia/japan/{region}-latest.osm.pbf"
         print("download", url, flush=True)
-        urllib.request.urlretrieve(url, pbf)
+        for _ in range(6):
+            r = subprocess.run(["curl", "-fL", "--retry", "8", "--retry-all-errors", "-C", "-", "-o", str(pbf), url])
+            if r.returncode == 0:
+                break
     subprocess.run(["osmium", "tags-filter", "-O", "-o", f"/tmp/{region}-f.osm.pbf", str(pbf), *FILTERS], check=True)
     subprocess.run(["osmium", "export", "-O", "-f", "geojsonseq", "--add-unique-id=type_id", "-o", f"/tmp/{region}.geojsonseq",
                     f"/tmp/{region}-f.osm.pbf"], check=True)
