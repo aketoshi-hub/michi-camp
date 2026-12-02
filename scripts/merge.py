@@ -334,8 +334,12 @@ def main():
             continue
         if any(d < 0.35 for d, _ in exist.near(r["lat"], r["lng"], 0.35)):
             continue
-        if "sapa" in c:
-            kind, kja = "sapa", ("SA" if "サービスエリア" in name or name.endswith("SA") else "PA" if "パーキングエリア" in name or name.endswith("PA") else "SA・PA")
+        if "sapa" in c and (r.get("highway") == "services" or re.search(r"SA|PA|ＳＡ|ＰＡ|サービスエリア|パーキングエリア|ハイウェイオアシス|スマートIC", name)):
+            if re.search(r"(上り|下り|内回り|外回り)線?(?:側)?[)）]?$", name) and False:
+                pass
+            kind = "sapa"
+            kja = ("SA" if re.search(r"SA|ＳＡ|サービスエリア", name) else "PA" if re.search(r"PA|ＰＡ|パーキングエリア", name)
+                   else "ハイウェイオアシス" if "オアシス" in name else "ドライブイン・休憩所")
         elif "camp" in c and (r.get("tourism") == "caravan_site" or r.get("caravans") == "yes" or r.get("motorhome") == "yes"
                               or re.search(r"RVパーク|ＲＶパーク|オートキャンプ|車中泊", name)):
             kind, kja = "camp", "RVパーク" if re.search(r"RVパーク|ＲＶパーク", name) else "オートキャンプ場"

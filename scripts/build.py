@@ -151,7 +151,8 @@ section.blk h2{font-size:19px;margin:0 0 8px;padding-bottom:4px;border-bottom:2p
 section.blk h2 small{font-size:12px;font-weight:400;color:var(--ink2);margin-left:6px}
 table.info{width:100%;border-collapse:collapse;font-size:14px}
 table.info th{text-align:left;white-space:nowrap;color:var(--ink2);font-weight:400;padding:6px 10px 6px 0;vertical-align:top;width:7em}
-table.info td{padding:6px 0;border-bottom:1px solid var(--line)}
+table.info td{padding:6px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;word-break:break-word}
+main{overflow-wrap:anywhere}body{overflow-x:hidden}
 ul.pois{list-style:none;margin:0;padding:0}
 ul.pois li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
 ul.pois .n{font-weight:700}
@@ -243,6 +244,8 @@ def stance(s):
                 '料金・受付時間・ルールは変わることがあるので、予約や問い合わせのときに確かめてください。</div>')
     if k == "camp":
         return ('<div class="note ok">オートキャンプ場・RVサイトとして地図データに登録されている場所です。車中泊できるかどうか、料金や予約は、施設の公式情報で確かめてください（このサイトでは未確認）。</div>')
+    if k == "sapa" and s["kind_ja"] == "ドライブイン・休憩所":
+        return ('<div class="note">一般道沿いのドライブイン・休憩施設として地図データに登録されている場所です。車中泊できるかどうかは確かめていません。営業時間外は駐車場が閉まることもあります。</div>')
     if k == "sapa":
         return ('<div class="note">高速道路のSA・PAは休憩のための場所です。仮眠はできますが、宿泊目的の長時間駐車やキャンプ行為はできません。大型車は大型車用のマスに停めます。</div>')
     return ('<div class="note">駐車できる場所として地図データに登録されている駐車場です。車中泊できるかどうかは確かめていません。'
