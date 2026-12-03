@@ -924,7 +924,7 @@ def main():
         rows.append(f'<section class="blk"><h2>シーズン{se}<small><a href="{tv_link(se)}" target="_blank" rel="noopener sponsored">Prime Videoで見る</a></small></h2><ul class="pois">{"".join(lis)}</ul></section>')
     tvbody = (f'<div class="crumb"><a href="/">トップ</a> › 番組で紹介された道の駅</div><h1 style="font-size:24px;margin:12px 0 4px">📺 番組で紹介された道の駅</h1>'
               f'<p>Prime Video で見られる番組「{TV_SHOW}」（2020年〜）で紹介された道の駅の一覧です。見てから行くと、旅がぐっと楽しくなります。</p>{"".join(rows)}'
-              f'<p class="src">シーズン3は準備中です。番組の内容はPrime Videoの番組ページの各話の題名から確かめたもので、番組の画像・映像は使っていません。</p>')
+              f'<p class="src">番組の内容はPrime Videoの番組ページの各話の題名から確かめたもので、番組の画像・映像は使っていません。</p>')
     (OUT / "tv").mkdir()
     (OUT / "tv" / "index.html").write_text(page("番組「道の駅へ行こう！」で紹介された道の駅", tvbody, f"Prime Videoの番組「{TV_SHOW}」で紹介された道の駅の一覧。", "/tv/"), encoding="utf-8")
 
