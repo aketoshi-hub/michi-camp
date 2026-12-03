@@ -173,6 +173,15 @@ iframe.gmap{width:100%;height:320px;border:0;border-radius:12px}
 .pk-d{font-size:11px;color:var(--ink2);margin-top:2px}
 .pk-cr{display:block;font-size:9px;color:var(--ink2);line-height:1.3}
 footer .op{font-weight:700;color:var(--ink);margin-bottom:6px}
+.mm{height:340px;border-radius:14px;border:1px solid var(--line);z-index:0}
+.mm-leg{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+.mm-b{font-family:inherit;font-size:12px;border-radius:999px;padding:4px 10px;border:2px solid var(--c);background:#fff;color:var(--c);font-weight:700;cursor:pointer}
+.mm-b.on{background:var(--c);color:#fff}
+.mm-pin,.mm-me{background:none;border:0}
+.mm-pin span{display:flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;color:#fff;font-size:13px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.mm-pin b,.mm-me b{position:absolute;left:28px;top:4px;white-space:nowrap;font-size:11px;font-weight:700;color:#1d2440;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.mm-me span{display:flex;width:34px;height:34px;border-radius:9px;align-items:center;justify-content:center;background:#1d2440;color:#ffc933;font-weight:900;font-size:18px;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.mm-me b{left:38px;top:7px;font-size:13px}
 .disc{font-size:11px;line-height:1.6;color:var(--ink2);margin:-4px 0 8px}
 footer{border-top:4px solid transparent;border-image:var(--pop) 1;background:var(--bg2);padding:24px 16px;color:var(--ink2);font-size:12px;text-align:center}
 #map{height:calc(100vh - 140px);min-height:420px;border-radius:12px;border:1px solid var(--line)}
@@ -296,6 +305,59 @@ def picks(items, kind, pref=""):
         cards.append(f'<div class="pk"><a href="{e(href)}" target="_blank" rel="noopener">{img}<div class="pk-n">{e(p["name"])}</div></a>'
                      f'<div class="pk-d">{km_txt(p["km"])}{"・公式サイトあり" if w.startswith("http") else ""}</div>{cr}</div>')
     return f'<div class="lab">おすすめ</div><div class="picks">{"".join(cards)}</div><div class="lab">一覧</div>'
+
+
+MM_CAT = [("onsen", "温泉", "♨", "#ff5c8a", ["onsen", "bath"]), ("food", "食べる", "🍴", "#ff922b", ["food"]),
+          ("shop", "買う", "🛒", "#2f80ed", ["market", "super", "conv"]), ("sight", "寄り道", "★", "#0ca678", ["sight"]),
+          ("dog", "犬・公園", "🐕", "#8e6cd8", ["dogrun", "park", "dogok", "beach"]), ("stay", "泊まれる", "🚐", "#f08c00", ["stay"])]
+
+
+def minimap(s, by_id):
+    """周辺の目印マップ（Leaflet＋地理院タイル）。データはページに埋め込む。"""
+    nb = s.get("nearby", {})
+    pts = []
+    for key, label, emo, col, srcs in MM_CAT:
+        for src in srcs:
+            for p in nb.get(src, []):
+                if src == "stay":
+                    t = by_id.get(p.get("sid"))
+                    if not t:
+                        continue
+                    pts.append([key, p["name"], t["lat"], t["lng"], p["km"], f'/s/{p["sid"]}/'])
+                elif p.get("lat") is not None:
+                    pts.append([key, p["name"], p["lat"], p["lng"], p["km"], gq(p["name"], p["lat"], p["lng"])])
+    if not pts:
+        return ""
+    cnt = {}
+    for x in sorted(pts, key=lambda x: x[4]):
+        cnt[x[0]] = cnt.get(x[0], 0) + 1
+        x.append(1 if cnt[x[0]] <= 2 else 0)
+    data = json.dumps({"c": [s["lat"], s["lng"], s["name"]], "p": pts,
+                       "k": {k: [l, em, c] for k, l, em, c, _ in MM_CAT}}, ensure_ascii=False).replace("</", "<\\/")
+    leg = "".join(f'<button class="mm-b on" data-k="{k}" style="--c:{c}">{em} {l}</button>'
+                  for k, l, em, c, _ in MM_CAT if any(x[0] == k for x in pts))
+    return (f'<section class="blk"><h2>まわりの目印マップ<small>だいたいの位置関係</small></h2>'
+            f'<div class="mm-leg">{leg}</div><div id="mm" class="mm"></div>'
+            f'<p class="src">印をタップすると名前と距離が出ます。位置は地図データ（OpenStreetMap）によるもので、目安です。</p>'
+            f'<script id="mmd" type="application/json">{data}</script></section>')
+
+
+MM_JS = """(function(){var el=document.getElementById('mm');if(!el)return;var D=JSON.parse(document.getElementById('mmd').textContent);
+function init(){var m=L.map(el,{scrollWheelZoom:false,tap:true});
+L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院</a>'}).addTo(m);
+var me=L.marker(D.c,{icon:L.divIcon({className:'mm-me',html:'<span>P</span><b>'+D.c[2]+'</b>',iconSize:[34,34],iconAnchor:[17,17]}),zIndexOffset:1000}).addTo(m);
+var G={},near=[D.c];
+D.p.forEach(function(p){var k=D.k[p[0]];G[p[0]]=G[p[0]]||L.layerGroup().addTo(m);
+var nm=p[1].length>9?p[1].slice(0,9)+'…':p[1];
+var mk=L.marker([p[2],p[3]],{icon:L.divIcon({className:'mm-pin',html:'<span style="background:'+k[2]+'">'+k[1]+'</span>'+(p[6]?'<b>'+nm+'</b>':''),iconSize:[26,26],iconAnchor:[13,13]})});
+var km=p[4]<1?Math.round(p[4]*1000)+'m':p[4].toFixed(1)+'km';
+mk.bindPopup('<b>'+p[1]+'</b><br>'+k[0]+'・'+km+'<br><a href="'+p[5]+'" target="_blank" rel="noopener">'+(p[5].charAt(0)=='/'?'詳しく見る':'Googleマップで見る')+'</a>');
+mk.addTo(G[p[0]]);if(p[4]<=3)near.push([p[2],p[3]])});
+if(near.length<5){D.p.slice().sort(function(a,b){return a[4]-b[4]}).slice(0,6).forEach(function(p){near.push([p[2],p[3]])})}
+m.fitBounds(L.latLngBounds(near).pad(0.15),{maxZoom:16});
+document.querySelectorAll('.mm-b').forEach(function(b){b.onclick=function(){var g=G[b.dataset.k];if(!g)return;
+if(b.classList.toggle('on'))g.addTo(m);else m.removeLayer(g)}})}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();init()}},{rootMargin:'300px'});io.observe(el)}else init()})();"""
 
 
 def poi_list(items, show_hours=True, extra=None):
@@ -428,6 +490,9 @@ def spot_page(s, photos, by_id):
             f'<p class="src">出典：<a href="{e(s["src"])}" target="_blank" rel="noopener">{src}</a>。変わることがあるので、行く前に確かめてください。</p></section>')
 
     secs = []
+    mm = minimap(s, by_id)
+    if mm:
+        secs.append(mm)
     # 温泉
     on = ""
     if s["kind"] == "rv" and s.get("rv", {}).get("baths"):
@@ -497,7 +562,9 @@ def spot_page(s, photos, by_id):
             f'{stance(s)}<p class="disc">車中泊・宿泊ができるかどうかは、利用する前に必ずご自身で施設へ連絡して確かめてください。掲載情報は取得した時点のもので、古い場合があります。道の駅・SA・PAは休憩のための施設で、宿泊を目的とした利用はできません。</p><div class="tiles">{"".join(tiles)}</div>{btns}{info}{"".join(secs)}'
             '<p class="src">「立ち寄りやすさの目安」は、駐車台数、併設の泊まれる施設、近くの温泉・コンビニ・飲食店などから計算した点数で、車中泊の許可を表すものではありません。</p>')
     desc = f'{s["name"]}（{where}）。' + "、".join(x[1] for x in icons(s)) + "。近くの温泉、犬の散歩場所、食事処、寄り道スポットまで。"
-    return page(s["name"], body, desc, f'/s/{s["sid"]}/')
+    if mm:
+        body += f'<script src="/leaflet/leaflet.js"></script><script>{MM_JS}</script>'
+    return page(s["name"], body, desc, f'/s/{s["sid"]}/', '<link rel="stylesheet" href="/leaflet/leaflet.css">' if mm else "")
 
 
 JS_INDEX = r"""
