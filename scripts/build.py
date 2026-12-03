@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public"
 DATA = ROOT / "data"
 SITE_URL = "https://michi-camp.pages.dev"
-SITE_NAME = "くるま旅みちしるべ"
+SITE_NAME = "くるま旅 道の駅しるべ"
 TAGLINE = "キャンピングカーで行く 道の駅とRVパーク"
 PUBLIC = "--private" not in sys.argv  # 12/3 あけさんの指示で検索に公開
 
