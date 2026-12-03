@@ -331,7 +331,7 @@ def spot_page(s, photos, by_id):
 
     tile("立ち寄りやすさの目安", f'{"★" * int(round(s.get("score", 0)))}{"☆" * (5 - int(round(s.get("score", 0))))}', f'{s.get("score", 0)}')
     if s["kind"] == "michi":
-        tile("泊まり", "できない" if not s.get("rv_attached") else "併設のRVパーク等で", "休憩・仮眠の施設" if not s.get("rv_attached") else "道の駅の駐車場は宿泊不可")
+        tile("利用", "休憩・仮眠の施設", "" if not s.get("rv_attached") else "併設のRVパーク等あり")
         if s.get("park_large") is not None:
             tile("大型車の駐車", f'{s["park_large"]}台' if s["park_large"] else "なし", "公式の台数")
         if s.get("park_normal") is not None:
