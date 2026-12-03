@@ -20,6 +20,10 @@ DATA = ROOT / "data"
 SITE_URL = "https://michi-camp.pages.dev"
 SITE_NAME = "くるま旅 道の駅しるべ"
 TAGLINE = "キャンピングカーで行く 道の駅とRVパーク"
+KIBA_URL = "https://kiba-meguri.pages.dev"
+INDEXNOW_KEY = "7948e4759b1f498295e38b6277120728"
+ALL = []  # 近くの道の駅を探すための全スポット（main で入れる）
+KIBA = []  # 姉妹サイト 気場めぐりの場所（data/kiba.json）
 PUBLIC = "--private" not in sys.argv  # 12/3 あけさんの指示で検索に公開
 
 PREFS = ["北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県", "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県",
@@ -205,14 +209,14 @@ def page(title, body, desc="", path="/", extra_head=""):
     return f"""<!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(full)}</title><meta name="description" content="{e(desc or TAGLINE)}">{robots}
-<link rel="canonical" href="{SITE_URL}{path}">
+<link rel="canonical" href="{SITE_URL}{path}"><link rel="alternate" type="application/rss+xml" title="{SITE_NAME}" href="{SITE_URL}/feed.xml">
 <meta property="og:title" content="{e(full)}"><meta property="og:description" content="{e(desc or TAGLINE)}"><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚐</text></svg>">
 <link rel="stylesheet" href="/style.css">{extra_head}</head><body>
 <header class="site"><div class="in"><a class="logo" href="/">{SITE_NAME}<small>{TAGLINE}</small></a>
 <nav class="main"><a href="/">さがす</a><a href="/map/">地図</a><a href="/area/">地域別</a><a href="/about/">このサイトについて</a></nav></div></header>
 <main>{body}</main>
-<footer><div class="op">運営：未来エージェンシー株式会社</div>{SITE_NAME}　道の駅の基本情報：道の駅公式ホームページ（全国「道の駅」連絡会）／車中泊施設：くるま旅クラブ・RV-Park.jp（日本RV協会）の掲載情報／周辺施設：© OpenStreetMap contributors（ODbL）／写真：Wikimedia Commons（写真ごとに撮影者とライセンスを表示）<br>営業時間や料金は変わります。出かける前に各施設の公式情報で確かめてください。<br>車中泊・宿泊ができるかどうかは、利用する前に必ずご自身で施設へ連絡して確かめてください。掲載情報は取得した時点のもので、古い場合があります。道の駅・SA・PAは休憩のための施設で、宿泊を目的とした利用はできません。</footer>
+<footer><div class="op">運営：未来エージェンシー株式会社　<a href="{KIBA_URL}/">姉妹サイト 気場めぐり（全国のパワースポット）</a></div>{SITE_NAME}　道の駅の基本情報：道の駅公式ホームページ（全国「道の駅」連絡会）／車中泊施設：くるま旅クラブ・RV-Park.jp（日本RV協会）の掲載情報／周辺施設：© OpenStreetMap contributors（ODbL）／写真：Wikimedia Commons（写真ごとに撮影者とライセンスを表示）<br>営業時間や料金は変わります。出かける前に各施設の公式情報で確かめてください。<br>車中泊・宿泊ができるかどうかは、利用する前に必ずご自身で施設へ連絡して確かめてください。掲載情報は取得した時点のもので、古い場合があります。道の駅・SA・PAは休憩のための施設で、宿泊を目的とした利用はできません。</footer>
 <script>document.addEventListener('click',function(ev){{var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(/^[/]s[/]/.test(h)||(/^https?:/.test(h)&&a.host!==location.host)){{a.target='_blank';a.rel='noopener'}}}},true)</script>
 </body></html>"""
 
@@ -589,6 +593,20 @@ def spot_page(s, photos, by_id):
         lis = "".join(f'<li><a class="n" href="/s/{x["sid"]}/">{e(x["name"])}</a><span class="d">{e(x["kind"])}</span><span class="d">{km_txt(x["km"])}</span></li>'
                       for x in nb["stay"])
         secs.append(f'<section class="blk"><h2>近くの泊まれる場所<small>25km以内</small></h2><ul class="pois">{lis}</ul></section>')
+    # 近くの道の駅（ほかの道の駅のページへ）
+    near_m = sorted(((km_between(lat, lng, x["lat"], x["lng"]), x) for x in ALL if x["kind"] == "michi" and x["sid"] != s["sid"] and x.get("lat")), key=lambda z: z[0])
+    near_m = [(d, x) for d, x in near_m if d <= 40][:5]
+    if near_m:
+        lis = "".join(f'<li><a class="n" href="/s/{x["sid"]}/">{e(x["name"])}</a><span class="d">{e(x.get("city", ""))}</span><span class="d">{km_txt(d)}</span></li>' for d, x in near_m)
+        pn0 = pref_no(s.get("pref"))
+        more = f'<p class="src"><a href="/area/{pn0:02d}/">{e(s.get("pref", ""))}の道の駅をすべて見る</a></p>' if pn0 else ""
+        secs.append(f'<section class="blk"><h2>近くの道の駅<small>40km以内</small></h2><ul class="pois">{lis}</ul>{more}</section>')
+    # 近くのパワースポット（姉妹サイト 気場めぐり）
+    near_k = sorted(((km_between(lat, lng, x["lat"], x["lng"]), x) for x in KIBA), key=lambda z: z[0])
+    near_k = [(d, x) for d, x in near_k if d <= 30][:3]
+    if near_k:
+        lis = "".join(f'<li><a class="n" href="{KIBA_URL}/spots/{x["id"]}/">{e(x["name"])}</a><span class="d">{e(x.get("kind", ""))}</span><span class="d">{km_txt(d)}</span></li>' for d, x in near_k)
+        secs.append(f'<section class="blk"><h2>近くのパワースポット<small>姉妹サイト 気場めぐり</small></h2><ul class="pois">{lis}</ul></section>')
     # PR枠（広告リンクが入っているときだけ）
     if aff_section(s):
         secs.append(aff_section(s))
@@ -605,7 +623,74 @@ def spot_page(s, photos, by_id):
     desc = f'{s["name"]}（{where}）。' + "、".join(x[1] for x in icons(s)) + "。近くの温泉、犬の散歩場所、食事処、寄り道スポットまで。"
     if mm:
         body += f'<script src="/leaflet/leaflet.js"></script><script>{MM_JS}</script>'
-    return page(s["name"], body, desc, f'/s/{s["sid"]}/', '<link rel="stylesheet" href="/leaflet/leaflet.css">' if mm else "")
+    parts = (["温泉"] if nb.get("onsen") else []) + (["ごはん"] if nb.get("food") else []) + (["犬の散歩"] if any(nb.get(k) for k in ("dogrun", "park", "dogok", "beach")) else [])
+    title = f'{s["name"]}（{s.get("city") or s.get("pref", "")}）' + (f'近くの{"・".join(parts)}' if parts else "")
+    return page(title, body, desc, f'/s/{s["sid"]}/', ('<link rel="stylesheet" href="/leaflet/leaflet.css">' if mm else "") + spot_ld(s, ph, where))
+
+
+def km_between(a_lat, a_lng, b_lat, b_lng):
+    import math
+    r = math.radians
+    dlat, dlng = r(b_lat - a_lat), r(b_lng - a_lng)
+    h = math.sin(dlat / 2) ** 2 + math.cos(r(a_lat)) * math.cos(r(b_lat)) * math.sin(dlng / 2) ** 2
+    return 6371 * 2 * math.asin(math.sqrt(h))
+
+
+def spot_ld(s, ph, where):
+    """検索結果に場所として出るための構造化データ（JSON-LD）と、共有されたときの画像"""
+    url = f'{SITE_URL}/s/{s["sid"]}/'
+    place = {"@context": "https://schema.org", "@type": "TouristAttraction" if s["kind"] == "michi" else "Place", "name": s["name"], "url": url,
+             "address": {"@type": "PostalAddress", "addressCountry": "JP", "addressRegion": s.get("pref", ""), "addressLocality": s.get("city", ""),
+                         "streetAddress": s.get("address", ""), "postalCode": s.get("zip", "")},
+             "geo": {"@type": "GeoCoordinates", "latitude": s["lat"], "longitude": s["lng"]}}
+    if s.get("tel"):
+        place["telephone"] = s["tel"]
+    if s.get("web"):
+        place["sameAs"] = s["web"]
+    og = ""
+    if ph:
+        place["image"] = [p["thumb"] for p in ph[:3]]
+        og = f'<meta property="og:image" content="{e(ph[0]["thumb"])}"><meta name="twitter:card" content="summary_large_image">'
+    items = [{"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": f"{SITE_URL}/"}]
+    pn = pref_no(s.get("pref"))
+    if pn:
+        items.append({"@type": "ListItem", "position": 2, "name": s["pref"], "item": f"{SITE_URL}/area/{pn:02d}/"})
+    items.append({"@type": "ListItem", "position": len(items) + 1, "name": s["name"], "item": url})
+    crumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
+    return og + "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("</", "<\\/")}</script>' for x in (place, crumb))
+
+
+def feed(spots, photos, pins):
+    """feed.xml は読者・ニュースアプリ用、pins.xml は写真つきの道の駅だけを並べた Pinterest の自動ピン用"""
+    from email.utils import formatdate
+    import datetime as dt
+    xs = [s for s in spots if s["kind"] == "michi" and (photos_for(s, photos) or not pins)]
+    xs.sort(key=lambda s: -s.get("score", 0))
+    items = []
+    for s in xs[:100]:
+        u = f'{SITE_URL}/s/{s["sid"]}/'
+        where = " ".join(x for x in (s.get("pref", ""), s.get("city", "")) if x)
+        nb = s.get("nearby", {})
+        bits = []
+        if nb.get("onsen"):
+            bits.append(f'温泉 {nb["onsen"][0]["name"]}まで{km_txt(nb["onsen"][0]["km"])}')
+        if nb.get("dogrun"):
+            bits.append("ドッグランあり" if nb["dogrun"][0]["km"] <= 10 else "")
+        desc = f'{s["name"]}（{where}）。' + "、".join(b for b in bits if b) + ("。" if any(bits) else "") + "近くの温泉、犬の散歩場所、食事処まで。"
+        img = ""
+        ph = photos_for(s, photos)
+        if ph:
+            desc += f'　写真：{ph[0].get("author") or "不明"}／{ph[0].get("license") or ""}（Wikimedia Commons）'
+            img = f'<enclosure url="{e(ph[0]["thumb"])}" type="image/jpeg" length="0"/><media:content url="{e(ph[0]["thumb"])}" medium="image"/>'
+        try:
+            pd = formatdate(dt.datetime.strptime(s.get("fetched") or "2026-12-01", "%Y-%m-%d").replace(tzinfo=dt.timezone.utc).timestamp())
+        except ValueError:
+            pd = formatdate()
+        items.append(f'<item><title>{e(s["name"])}｜{e(s.get("pref", ""))}の道の駅</title><link>{u}</link><guid isPermaLink="true">{u}</guid>'
+                     f'<pubDate>{pd}</pubDate><description>{e(desc)}</description>{img}</item>')
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel>'
+            f'<title>{SITE_NAME}</title><link>{SITE_URL}/</link><description>{e(TAGLINE)}</description><language>ja</language>'
+            + "".join(items) + "</channel></rss>\n")
 
 
 JS_INDEX = r"""
@@ -694,6 +779,14 @@ def main():
     (OUT / "style.css").write_text(CSS, encoding="utf-8")
     shutil.copytree(ROOT / "site" / "static", OUT, dirs_exist_ok=True)
     by_id = {s["sid"]: s for s in spots}
+    ALL[:] = spots
+    try:
+        KIBA[:] = json.load(open(DATA / "kiba.json", encoding="utf-8"))
+    except FileNotFoundError:
+        pass
+    (OUT / "feed.xml").write_text(feed(spots, photos, False), encoding="utf-8")
+    (OUT / "pins.xml").write_text(feed(spots, photos, True), encoding="utf-8")
+    (OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     idx = [index_row(s, photos) for s in spots]
     (OUT / "index.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
