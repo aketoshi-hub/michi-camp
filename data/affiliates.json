@@ -1,23 +1,90 @@
 {
   "_note": "スポットページの「くるま旅の準備」枠（PR）。url が空の項目は表示しない。ASPの承認が出たら、広告リンクを url に、画像を使う場合は img に入れる。groups の only は表示するスポットの種類（rv=RVパーク等, camp=キャンプ場, michi=道の駅, sapa=SA・PA, park=駐車場）。空なら全部。道の駅・SA・PAで車中泊をうたう文は書かない。",
   "groups": [
-    {"key": "rvbook", "title": "RVパークを予約する", "only": ["rv"], "items": [
-      {"name": "（候補）RVパークの予約サイト", "desc": "", "url": "", "img": ""}
-    ]},
-    {"key": "rental", "title": "キャンピングカーを借りる", "only": [], "items": [
-      {"name": "（候補）キャンピングカーのレンタル", "desc": "", "url": "", "img": ""},
-      {"name": "（候補）キャンピングカーのシェアサービス", "desc": "", "url": "", "img": ""}
-    ]},
-    {"key": "power", "title": "ポータブル電源", "only": [], "items": [
-      {"name": "（候補）ポータブル電源メーカーA", "desc": "", "url": "", "img": ""},
-      {"name": "（候補）ポータブル電源メーカーB", "desc": "", "url": "", "img": ""}
-    ]},
-    {"key": "gear", "title": "くるま旅の道具", "only": [], "items": [
-      {"name": "（候補）マット・寝具", "desc": "", "url": "", "img": ""},
-      {"name": "（候補）サンシェード・目隠し", "desc": "", "url": "", "img": ""}
-    ]},
-    {"key": "stay", "title": "近くの宿を探す", "only": [], "items": [
-      {"name": "（候補）宿の予約サイト", "desc": "", "url": "", "img": ""}
-    ]}
+    {
+      "key": "rvbook",
+      "title": "RVパークを予約する",
+      "only": [
+        "rv"
+      ],
+      "items": [
+        {
+          "name": "（候補）RVパークの予約サイト",
+          "desc": "",
+          "url": "",
+          "img": ""
+        }
+      ]
+    },
+    {
+      "key": "rental",
+      "title": "車・キャンピングカーを借りる",
+      "only": [],
+      "items": [
+        {
+          "name": "EARTHCAR（カーシェア）",
+          "desc": "入会金・月会費0円",
+          "url": "https://px.a8.net/svt/ejp?a8mat=4BIHVJ+FFHG6Q+43U8+HV7V6",
+          "px": "https://www14.a8.net/0.gif?a8mat=4BIHVJ+FFHG6Q+43U8+HV7V6",
+          "img": "",
+          "asp": "A8.net"
+        }
+      ]
+    },
+    {
+      "key": "power",
+      "title": "ポータブル電源",
+      "only": [],
+      "items": [
+        {
+          "name": "Renogy 日本公式オンラインストア",
+          "desc": "ソーラーパネルと蓄電",
+          "url": "https://px.a8.net/svt/ejp?a8mat=4BIHVJ+FW5L4I+5Z96+5YRHE",
+          "px": "https://www14.a8.net/0.gif?a8mat=4BIHVJ+FW5L4I+5Z96+5YRHE",
+          "img": "",
+          "asp": "A8.net"
+        },
+        {
+          "name": "LiTime リン酸鉄リチウムバッテリー",
+          "desc": "サブバッテリーに",
+          "url": "https://px.a8.net/svt/ejp?a8mat=4BIHVJ+FEW0KY+53VG+5YJRM",
+          "px": "https://www14.a8.net/0.gif?a8mat=4BIHVJ+FEW0KY+53VG+5YJRM",
+          "img": "",
+          "asp": "A8.net"
+        }
+      ]
+    },
+    {
+      "key": "gear",
+      "title": "くるま旅の道具",
+      "only": [],
+      "items": [
+        {
+          "name": "（候補）マット・寝具",
+          "desc": "",
+          "url": "",
+          "img": ""
+        },
+        {
+          "name": "（候補）サンシェード・目隠し",
+          "desc": "",
+          "url": "",
+          "img": ""
+        }
+      ]
+    },
+    {
+      "key": "stay",
+      "title": "近くの宿を探す",
+      "only": [],
+      "items": [
+        {
+          "name": "（候補）宿の予約サイト",
+          "desc": "",
+          "url": "",
+          "img": ""
+        }
+      ]
+    }
   ]
 }

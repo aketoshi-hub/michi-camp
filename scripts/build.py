@@ -154,8 +154,9 @@ section.blk h2{font-size:19px;margin:0 0 8px;padding:2px 0 4px 12px;border-left:
 .affbox .pr{font-size:11px;font-weight:700;background:var(--ink2);color:#fff;border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:2px}
 ul.aff{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 ul.aff a{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-decoration:none;color:var(--ink)}
-ul.aff img{width:56px;height:56px;object-fit:contain;border-radius:6px}
-ul.aff .n{font-weight:700}ul.aff .d{font-size:13px;color:var(--ink2);margin-left:auto}
+ul.aff img.px{position:absolute;width:1px;height:1px;border:0}
+ul.aff a img{width:56px;height:56px;object-fit:contain;border-radius:6px}
+ul.aff a{flex-wrap:wrap}ul.aff .n{font-weight:700;flex:1 1 auto}ul.aff .d{font-size:13px;color:var(--ink2);flex-basis:100%}
 section.blk h2 small{font-size:12px;font-weight:400;color:var(--ink2);margin-left:6px}
 table.info{width:100%;border-collapse:collapse;font-size:14px}
 table.info th{text-align:left;white-space:nowrap;color:var(--ink2);font-weight:400;padding:6px 10px 6px 0;vertical-align:top;width:7em}
@@ -406,7 +407,7 @@ def aff_section(s):
             f'<li><a href="{e(x["url"])}" target="_blank" rel="sponsored noopener">'
             + (f'<img src="{e(x["img"])}" alt="" loading="lazy">' if x.get("img") else "")
             + f'<span class="n">{e(x["name"])}</span>' + (f'<span class="d">{e(x["desc"])}</span>' if x.get("desc") else "")
-            + '</a></li>' for x in items)
+            + '</a>' + (f'<img class="px" src="{e(x["px"])}" width="1" height="1" alt="">' if x.get("px") else "") + '</li>' for x in items)
         body += f'<h3>{e(g["title"])}</h3><ul class="aff">{lis}</ul>'
     return (f'<section class="blk affbox"><h2>くるま旅の準備<span class="pr">PR</span></h2>{body}'
             '<p class="src">この枠には広告（アフィリエイトリンク）が入っています。リンク先での申し込みや購入により、運営者が紹介料を受け取ることがあります。</p></section>')
