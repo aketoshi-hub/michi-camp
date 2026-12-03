@@ -194,6 +194,10 @@ footer .op{font-weight:700;color:var(--ink);margin-bottom:6px}
 .mm-pin b,.mm-me b{position:absolute;left:28px;top:4px;white-space:nowrap;font-size:11px;font-weight:700;color:#1d2440;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 .mm-me span{display:flex;width:34px;height:34px;border-radius:9px;align-items:center;justify-content:center;background:#1d2440;color:#ffc933;font-weight:900;font-size:18px;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .mm-me b{left:38px;top:7px;font-size:13px}
+.tvbadge{display:inline-block;margin:2px 0 4px;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(90deg,#2f80ed,#8e6cd8);border-radius:999px;padding:3px 10px;text-decoration:none}
+.tvban{display:flex;flex-direction:column;margin:12px 0 4px;padding:12px 16px;border-radius:16px;color:#fff;text-decoration:none;background:linear-gradient(90deg,#2f80ed,#8e6cd8);box-shadow:0 4px 12px rgba(47,128,237,.25)}
+.tvban b{font-size:16px}.tvban span{font-size:12px;opacity:.9}
+.tvb{background:#f3f0ff;border-radius:14px;padding:12px 14px}
 .disc{font-size:11px;line-height:1.6;color:var(--ink2);margin:-4px 0 8px}
 footer{border-top:4px solid transparent;border-image:var(--pop) 1;background:var(--bg2);padding:24px 16px;color:var(--ink2);font-size:12px;text-align:center}
 #map{height:calc(100vh - 140px);min-height:420px;border-radius:12px;border:1px solid var(--line)}
@@ -372,6 +376,29 @@ if(b.classList.toggle('on'))g.addTo(m);else m.removeLayer(g)}})}
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();init()}},{rootMargin:'300px'});io.observe(el)}else init()})();"""
 
 
+# Prime Video「道の駅へ行こう！」で紹介された道の駅（data/tv.json）。画像・映像は使わず、リンクだけ
+TV_SHOW = "道の駅へ行こう！"
+TV_ASIN = {1: "B085RB4R3F", 2: "B09KKTFDC1", 3: "B0CVR4HBQN"}
+AMAZON_TAG = ""  # Amazonアソシエイト承認後にトラッキングIDを入れる
+TV = {}
+TVL = []
+
+
+def tv_link(season):
+    u = f"https://www.amazon.co.jp/gp/video/detail/{TV_ASIN[season]}"
+    return u + (f"?tag={AMAZON_TAG}" if AMAZON_TAG else "")
+
+
+def tv_block(sid):
+    eps = TV.get(sid)
+    if not eps:
+        return ""
+    lis = "".join(f'<li>シーズン{x["season"]} 第{x["ep"]}話「{e(x["title"])}」'
+                  f'<a class="m" href="{tv_link(x["season"])}" target="_blank" rel="noopener sponsored">Prime Videoで見る</a></li>' for x in eps)
+    return (f'<section class="blk tvb"><h2>📺 番組で紹介されました</h2><p>Prime Video の番組「{TV_SHOW}」でこの道の駅が紹介されています。</p>'
+            f'<ul class="pois">{lis}</ul><p class="src"><a href="/tv/">番組で紹介された道の駅の一覧</a></p></section>')
+
+
 def poi_list(items, show_hours=True, extra=None):
     if not items:
         return ""
@@ -532,6 +559,9 @@ def spot_page(s, photos, by_id):
             f'<p class="src">出典：<a href="{e(s["src"])}" target="_blank" rel="noopener">{src}</a>。変わることがあるので、行く前に確かめてください。</p></section>')
 
     secs = []
+    tvb = tv_block(s["sid"])
+    if tvb:
+        secs.append(tvb)
     mm = minimap(s, by_id)
     if mm:
         secs.append(mm)
@@ -617,7 +647,7 @@ def spot_page(s, photos, by_id):
     pn = pref_no(s.get("pref"))
     crumb = f'<div class="crumb"><a href="/">トップ</a> › <a href="/area/{pn:02d}/">{e(s.get("pref", ""))}</a> › {e(s["name"])}</div>' if pn else ""
     body = (f'{crumb}<div class="sp-head"><span class="kb" style="--c:{c};background:{c}">{e(s["kind_ja"])}</span>'
-            f'<h1>{e(s["name"])}</h1><div class="where">{e(where)}</div></div>{gal}'
+            f'<h1>{e(s["name"])}</h1>{"<a class=tvbadge href=/tv/>📺 番組「" + TV_SHOW + "」で紹介</a>" if s["sid"] in TV else ""}<div class="where">{e(where)}</div></div>{gal}'
             f'{stance(s)}<p class="disc">車中泊・宿泊ができるかどうかは、利用する前に必ずご自身で施設へ連絡して確かめてください。掲載情報は取得した時点のもので、古い場合があります。道の駅・SA・PAは休憩のための施設で、宿泊を目的とした利用はできません。</p><div class="tiles">{"".join(tiles)}</div>{btns}{info}{"".join(secs)}'
             '<p class="src">「立ち寄りやすさの目安」は、駐車台数、併設の泊まれる施設、近くの温泉・コンビニ・飲食店などから計算した点数で、車中泊の許可を表すものではありません。</p>')
     desc = f'{s["name"]}（{where}）。' + "、".join(x[1] for x in icons(s)) + "。近くの温泉、犬の散歩場所、食事処、寄り道スポットまで。"
@@ -765,6 +795,10 @@ def main():
         photos = json.load(open(DATA / "photos.json", encoding="utf-8"))
     except FileNotFoundError:
         photos = {}
+    TVL[:] = json.load(open(DATA / "tv.json", encoding="utf-8"))
+    for x in TVL:
+        if x["sid"]:
+            TV.setdefault(x["sid"], []).append(x)
     try:
         AFF.update(json.load(open(DATA / "affiliates.json", encoding="utf-8")))
     except FileNotFoundError:
@@ -809,6 +843,7 @@ def main():
     body = f"""<div class="hero"><h1>次はどこへ走る？<br>近くに温泉、犬と歩ける道、うまい店。</h1>
 <p>全国の道の駅と、RVパーク・湯YOUパークなど泊まれる施設、SA・PA、大きめの駐車場を1か所に。関東・甲信越・静岡・名古屋周辺は特に細かく載せています。</p>
 <div class="stats"><div><b>{cnt['michi']:,}</b>道の駅</div><div><b>{cnt['rv']:,}</b>泊まれる施設</div><div><b>{cnt['sapa']:,}</b>SA・PA</div><div><b>{cnt['parking']:,}</b>大きめの駐車場</div><div><b>{focus_n:,}</b>関東・甲信越・東海</div></div></div>
+<a class="tvban" href="/tv/"><b>📺 番組で紹介された道の駅</b><span>Prime Video「道の駅へ行こう！」に出てきた{len([x for x in TVL if x["sid"]])}駅</span></a>
 <div class="search"><input id="q" type="search" placeholder="道の駅の名前、市町村、温泉地で探す（例：富士、箱根、諏訪）" autocomplete="off"></div>
 <div class="panel"><div class="lab">地域</div><div class="chips">{area_chips}</div><div class="chips" id="prefs"></div>
 <div class="lab">種類</div><div class="chips">{kind_chips}</div><div class="lab">条件</div><div class="chips">{f_chips}</div></div>
@@ -879,11 +914,25 @@ def main():
 <li>地図：国土地理院の地理院タイル、Googleマップ。</li></ul>
 <p>運営：未来エージェンシー株式会社</p>
 <p>営業時間・料金・ルールは変わります。出かける前に、各施設の公式情報で確かめてください。間違いを見つけたら教えてください。</p></section>"""
+    # 番組で紹介された道の駅
+    rows = []
+    for se in sorted({x["season"] for x in TVL}):
+        lis = []
+        for x in [x for x in TVL if x["season"] == se]:
+            nm_ = f'<a class="n" href="/s/{x["sid"]}/">{e(x["station"])}</a>' if x["sid"] else f'<span class="n">{e(x["station"])}</span><span class="d">現在は道の駅の一覧にありません</span>'
+            lis.append(f'<li><span class="d">第{x["ep"]}話</span> {nm_}<span class="d">{e(x["pref"])}</span><span class="h">「{e(x["title"])}」</span></li>')
+        rows.append(f'<section class="blk"><h2>シーズン{se}<small><a href="{tv_link(se)}" target="_blank" rel="noopener sponsored">Prime Videoで見る</a></small></h2><ul class="pois">{"".join(lis)}</ul></section>')
+    tvbody = (f'<div class="crumb"><a href="/">トップ</a> › 番組で紹介された道の駅</div><h1 style="font-size:24px;margin:12px 0 4px">📺 番組で紹介された道の駅</h1>'
+              f'<p>Prime Video で見られる番組「{TV_SHOW}」（2020年〜）で紹介された道の駅の一覧です。見てから行くと、旅がぐっと楽しくなります。</p>{"".join(rows)}'
+              f'<p class="src">シーズン3は準備中です。番組の内容はPrime Videoの番組ページの各話の題名から確かめたもので、番組の画像・映像は使っていません。</p>')
+    (OUT / "tv").mkdir()
+    (OUT / "tv" / "index.html").write_text(page("番組「道の駅へ行こう！」で紹介された道の駅", tvbody, f"Prime Videoの番組「{TV_SHOW}」で紹介された道の駅の一覧。", "/tv/"), encoding="utf-8")
+
     (OUT / "about").mkdir()
     (OUT / "about" / "index.html").write_text(page("このサイトについて", about, "", "/about/"), encoding="utf-8")
 
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n" if PUBLIC else "User-agent: *\nDisallow: /\n", encoding="utf-8")
-    urls = ["/", "/map/", "/area/", "/about/"] + [f"/area/{i:02d}/" for i in range(1, 48)] + [f'/s/{s["sid"]}/' for s in spots]
+    urls = ["/", "/map/", "/area/", "/about/", "/tv/"] + [f"/area/{i:02d}/" for i in range(1, 48)] + [f'/s/{s["sid"]}/' for s in spots]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                      + "".join(f"<url><loc>{SITE_URL}{u}</loc></url>" for u in urls) + "</urlset>", encoding="utf-8")
     print("built", len(spots), "spots")
