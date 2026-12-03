@@ -8,6 +8,9 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - name: サイトマップを作る（公開サイトはCloudflareがボットとして弾くので手元で作る）
+        run: python3 scripts/build.py
       - name: Cloudflare Pages の公開を待つ
         run: sleep 300
       - name: サイトマップのURLを送る
@@ -16,10 +19,10 @@ jobs:
           import json, re, urllib.request
           host = "michi-camp.pages.dev"
           key = "7948e4759b1f498295e38b6277120728"
-          sm = urllib.request.urlopen(f"https://{host}/sitemap.xml", timeout=60).read().decode()
+          sm = open("public/sitemap.xml", encoding="utf-8").read()
           urls = re.findall(r"<loc>([^<]+)</loc>", sm)[:10000]
           body = json.dumps({"host": host, "key": key, "keyLocation": f"https://{host}/{key}.txt", "urlList": urls}).encode()
-          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8"})
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8", "User-Agent": "Mozilla/5.0 (compatible; IndexNow-ping)"})
           try:
               r = urllib.request.urlopen(req, timeout=60)
               print("status", r.status, len(urls), "urls")
