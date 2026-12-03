@@ -1,0 +1,23 @@
+{
+  "_note": "スポットページの「くるま旅の準備」枠（PR）。url が空の項目は表示しない。ASPの承認が出たら、広告リンクを url に、画像を使う場合は img に入れる。groups の only は表示するスポットの種類（rv=RVパーク等, camp=キャンプ場, michi=道の駅, sapa=SA・PA, park=駐車場）。空なら全部。道の駅・SA・PAで車中泊をうたう文は書かない。",
+  "groups": [
+    {"key": "rvbook", "title": "RVパークを予約する", "only": ["rv"], "items": [
+      {"name": "（候補）RVパークの予約サイト", "desc": "", "url": "", "img": ""}
+    ]},
+    {"key": "rental", "title": "キャンピングカーを借りる", "only": [], "items": [
+      {"name": "（候補）キャンピングカーのレンタル", "desc": "", "url": "", "img": ""},
+      {"name": "（候補）キャンピングカーのシェアサービス", "desc": "", "url": "", "img": ""}
+    ]},
+    {"key": "power", "title": "ポータブル電源", "only": [], "items": [
+      {"name": "（候補）ポータブル電源メーカーA", "desc": "", "url": "", "img": ""},
+      {"name": "（候補）ポータブル電源メーカーB", "desc": "", "url": "", "img": ""}
+    ]},
+    {"key": "gear", "title": "くるま旅の道具", "only": [], "items": [
+      {"name": "（候補）マット・寝具", "desc": "", "url": "", "img": ""},
+      {"name": "（候補）サンシェード・目隠し", "desc": "", "url": "", "img": ""}
+    ]},
+    {"key": "stay", "title": "近くの宿を探す", "only": [], "items": [
+      {"name": "（候補）宿の予約サイト", "desc": "", "url": "", "img": ""}
+    ]}
+  ]
+}

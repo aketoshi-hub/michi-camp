@@ -149,6 +149,13 @@ h2.sec{font-size:21px;margin:30px 0 8px}h2.sec:after{content:"";display:block;wi
 .note.ok{background:color-mix(in srgb,var(--ok) 10%,var(--card));border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
 section.blk{margin:26px 0}
 section.blk h2{font-size:19px;margin:0 0 8px;padding:2px 0 4px 12px;border-left:6px solid var(--yellow);border-bottom:2px dashed var(--line)}
+.affbox{background:#fffbea;border:1px solid #f5e3a3;border-radius:14px;padding:14px 16px}
+.affbox h3{font-size:15px;margin:12px 0 6px}
+.affbox .pr{font-size:11px;font-weight:700;background:var(--ink2);color:#fff;border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:2px}
+ul.aff{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ul.aff a{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-decoration:none;color:var(--ink)}
+ul.aff img{width:56px;height:56px;object-fit:contain;border-radius:6px}
+ul.aff .n{font-weight:700}ul.aff .d{font-size:13px;color:var(--ink2);margin-left:auto}
 section.blk h2 small{font-size:12px;font-weight:400;color:var(--ink2);margin-left:6px}
 table.info{width:100%;border-collapse:collapse;font-size:14px}
 table.info th{text-align:left;white-space:nowrap;color:var(--ink2);font-weight:400;padding:6px 10px 6px 0;vertical-align:top;width:7em}
@@ -375,6 +382,36 @@ def poi_list(items, show_hours=True, extra=None):
     return '<ul class="pois">' + "".join(lis) + "</ul>"
 
 
+AFF = {"groups": []}
+
+
+def aff_groups(kind):
+    out = []
+    for g in AFF.get("groups", []):
+        if g.get("only") and kind not in g["only"]:
+            continue
+        items = [x for x in g.get("items", []) if x.get("url")]
+        if items:
+            out.append((g, items))
+    return out
+
+
+def aff_section(s):
+    gs = aff_groups(s["kind"])
+    if not gs:
+        return ""
+    body = ""
+    for g, items in gs:
+        lis = "".join(
+            f'<li><a href="{e(x["url"])}" target="_blank" rel="sponsored noopener">'
+            + (f'<img src="{e(x["img"])}" alt="" loading="lazy">' if x.get("img") else "")
+            + f'<span class="n">{e(x["name"])}</span>' + (f'<span class="d">{e(x["desc"])}</span>' if x.get("desc") else "")
+            + '</a></li>' for x in items)
+        body += f'<h3>{e(g["title"])}</h3><ul class="aff">{lis}</ul>'
+    return (f'<section class="blk affbox"><h2>くるま旅の準備<span class="pr">PR</span></h2>{body}'
+            '<p class="src">この枠には広告（アフィリエイトリンク）が入っています。リンク先での申し込みや購入により、運営者が紹介料を受け取ることがあります。</p></section>')
+
+
 def spot_page(s, photos, by_id):
     CUR[0] = s.get("pref", "")
     nb = s.get("nearby", {})
@@ -551,6 +588,9 @@ def spot_page(s, photos, by_id):
         lis = "".join(f'<li><a class="n" href="/s/{x["sid"]}/">{e(x["name"])}</a><span class="d">{e(x["kind"])}</span><span class="d">{km_txt(x["km"])}</span></li>'
                       for x in nb["stay"])
         secs.append(f'<section class="blk"><h2>近くの泊まれる場所<small>25km以内</small></h2><ul class="pois">{lis}</ul></section>')
+    # PR枠（広告リンクが入っているときだけ）
+    if aff_section(s):
+        secs.append(aff_section(s))
     # 地図
     secs.append(f'<section class="blk"><h2>地図</h2><iframe class="gmap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" '
                 f'src="https://maps.google.com/maps?q={lat},{lng}&z=14&output=embed" title="{e(s["name"])}の地図"></iframe></section>')
@@ -639,6 +679,10 @@ def main():
         photos = json.load(open(DATA / "photos.json", encoding="utf-8"))
     except FileNotFoundError:
         photos = {}
+    try:
+        AFF.update(json.load(open(DATA / "affiliates.json", encoding="utf-8")))
+    except FileNotFoundError:
+        pass
     try:
         POIPH.update(json.load(open(DATA / "poi_photos.json", encoding="utf-8")))
     except FileNotFoundError:
@@ -732,6 +776,7 @@ def main():
     about = f"""<h1 style="font-size:24px;margin:16px 0 4px">このサイトについて</h1>
 <section class="blk"><h2>車中泊の考え方</h2><p>道の駅とSA・PAは休憩のための施設です。仮眠はできますが、宿泊を目的にした利用はできません。このサイトで「泊まれる」と書くのは、RVパーク、湯YOUパーク、車中泊を受け入れているキャンプ場など、施設自身が車中泊を受け入れると明示している場所だけです。地図データだけで載せているオートキャンプ場や駐車場は「未確認」と書いています。</p>
 <p>「立ち寄りやすさの目安」の星は、駐車台数、併設の泊まれる施設、近くの温泉・コンビニ・飲食店などから自動で計算した点数です。車中泊の許可や施設の評価ではありません。</p></section>
+<section class="blk"><h2>広告について</h2><p>このサイトには、キャンピングカーのレンタル、ポータブル電源、旅の道具、RVパークや宿の予約などの広告（アフィリエイトリンク）が入ることがあります。広告の枠には「PR」と表示しています。リンク先での申し込みや購入により、運営者が紹介料を受け取ることがあります。スポットの掲載や紹介の内容は、広告とは関係なく決めています。</p></section>
 <section class="blk"><h2>情報の出どころ</h2><ul>
 <li>道の駅の名前・位置・住所・電話・駐車台数・営業時間・設備：<a href="https://www.michi-no-eki.jp/" target="_blank">道の駅公式ホームページ</a>（全国「道の駅」連絡会）の掲載内容から事実情報だけを取り出しています。</li>
 <li>RVパーク・湯YOUパークなど：<a href="https://www.kurumatabi.com/" target="_blank">くるま旅クラブ</a>と<a href="https://rv-park.jp/" target="_blank">RV-Park.jp</a>（どちらも日本RV協会）の掲載内容から、料金・受付時間・ペット可否などの事実情報を取り出しています。予約はそれぞれの施設へ。</li>
