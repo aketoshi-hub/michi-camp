@@ -60,16 +60,28 @@
       "only": [],
       "items": [
         {
-          "name": "（候補）マット・寝具",
-          "desc": "",
-          "url": "",
-          "img": ""
+          "name": "Hilander（ハイランダー）",
+          "desc": "テーブル・チェア・寝具などアウトドア用品",
+          "url": "https://af.moshimo.com/af/c/click?a_id=5940402&p_id=4864&pc_id=12948&pl_id=64184",
+          "px": "https://i.moshimo.com/af/i/impression?a_id=5940402&p_id=4864&pc_id=12948&pl_id=64184",
+          "img": "",
+          "asp": "もしも"
         },
         {
-          "name": "（候補）サンシェード・目隠し",
-          "desc": "",
-          "url": "",
-          "img": ""
+          "name": "沢田テントSHOP",
+          "desc": "暑さ対策・防災用品",
+          "url": "https://af.moshimo.com/af/c/click?a_id=5940401&p_id=5982&pc_id=16713&pl_id=76526",
+          "px": "https://i.moshimo.com/af/i/impression?a_id=5940401&p_id=5982&pc_id=16713&pl_id=76526",
+          "img": "",
+          "asp": "もしも"
+        },
+        {
+          "name": "AIRIVA 公式通販",
+          "desc": "保冷ケース・クーラーボックス",
+          "url": "https://af.moshimo.com/af/c/click?a_id=5940400&p_id=7857&pc_id=22784&pl_id=97860",
+          "px": "https://i.moshimo.com/af/i/impression?a_id=5940400&p_id=7857&pc_id=22784&pl_id=97860",
+          "img": "",
+          "asp": "もしも"
         }
       ]
     },
@@ -79,10 +91,12 @@
       "only": [],
       "items": [
         {
-          "name": "（候補）宿の予約サイト",
-          "desc": "",
-          "url": "",
-          "img": ""
+          "name": "楽天トラベル",
+          "desc": "ホテル・旅館の予約",
+          "url": "https://af.moshimo.com/af/c/click?a_id=5940403&p_id=55&pc_id=55&pl_id=635",
+          "px": "https://i.moshimo.com/af/i/impression?a_id=5940403&p_id=55&pc_id=55&pl_id=635",
+          "img": "",
+          "asp": "もしも"
         }
       ]
     }
