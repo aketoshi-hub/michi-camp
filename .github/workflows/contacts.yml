@@ -1,0 +1,21 @@
+name: 道の駅の連絡先を集める
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-63azsi]
+    paths: [scripts/collect_contacts.py]
+permissions:
+  contents: read
+jobs:
+  contacts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/collect_contacts.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contacts
+          path: contacts.json
+          retention-days: 30
