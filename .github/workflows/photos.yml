@@ -1,9 +1,6 @@
 name: 写真を探す（Wikimedia Commons）
 
 on:
-  push:
-    branches: [claude/project-thread-63azsi]
-    paths: [data/spots.json, scripts/photos.py]
   workflow_dispatch:
 
 permissions:

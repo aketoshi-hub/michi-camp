@@ -108,7 +108,7 @@ def main():
     done = load(D / "photos_done.json", {})
     wdrows = osm_wikidata()
     t0 = time.time()
-    targets = [s for s in spots if s["kind"] in ("michi", "rv", "sapa") and s["sid"] not in done]
+    targets = [s for s in spots if s["kind"] == "michi" and s["sid"] not in done]
     # 関東・甲信越・東海を先に
     targets.sort(key=lambda s: not s.get("focus"))
     print("targets", len(targets), flush=True)
@@ -126,7 +126,7 @@ def main():
                 names = [re.sub(r"^(RVパーク|ＲＶパーク)\s*", "", s["name"])[:8]]
             else:
                 names = [re.sub(r"(サービスエリア|パーキングエリア|SA|PA)$", "", s["name"]).strip()]
-            got = geo_photos(s["lat"], s["lng"], 400, [x for x in names if len(x) >= 2])
+            got = []  # 近くで撮られた写真を名前の一部で当てる方法は外れが出るので使わない（12/7）。Wikidataに登録された施設本人の代表写真だけ
             if s["kind"] == "michi":
                 q = None
                 best = 9
