@@ -213,7 +213,7 @@ def page(title, body, desc="", path="/", extra_head=""):
     return f"""<!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(full)}</title><meta name="description" content="{e(desc or TAGLINE)}">{robots}
-<link rel="canonical" href="{SITE_URL}{path}"><link rel="alternate" type="application/rss+xml" title="{SITE_NAME}" href="{SITE_URL}/feed.xml">
+<link rel="canonical" href="{SITE_URL}{path}"><link rel="alternate" type="application/rss+xml" title="{SITE_NAME}" href="{SITE_URL}/feed.xml"><meta name="p:domain_verify" content="57d09d8fd7ce5f23b177ba4f20d070d5"/>
 <meta property="og:title" content="{e(full)}"><meta property="og:description" content="{e(desc or TAGLINE)}"><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚐</text></svg>">
 <link rel="stylesheet" href="/style.css">{extra_head}</head><body>
