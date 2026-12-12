@@ -198,6 +198,10 @@ footer .op{font-weight:700;color:var(--ink);margin-bottom:6px}
 .tvban{display:flex;flex-direction:column;margin:12px 0 4px;padding:12px 16px;border-radius:16px;color:#fff;text-decoration:none;background:linear-gradient(90deg,#2f80ed,#8e6cd8);box-shadow:0 4px 12px rgba(47,128,237,.25)}
 .tvban b{font-size:16px}.tvban span{font-size:12px;opacity:.9}
 .tvb{background:#f3f0ff;border-radius:14px;padding:12px 14px}
+.nearbox{margin:14px 0 4px;text-align:center}
+.nearbtn{width:100%;font-family:inherit;font-size:17px;font-weight:800;color:#fff;border:0;border-radius:16px;padding:15px;cursor:pointer;background:linear-gradient(90deg,#ff6b3d,#ff922b);box-shadow:0 4px 14px rgba(255,107,61,.35)}
+.nearoff{margin-top:6px;font-family:inherit;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.kmb{color:var(--orange)}
 .disc{font-size:11px;line-height:1.6;color:var(--ink2);margin:-4px 0 8px}
 footer{border-top:4px solid transparent;border-image:var(--pop) 1;background:var(--bg2);padding:24px 16px;color:var(--ink2);font-size:12px;text-align:center}
 #map{height:calc(100vh - 140px);min-height:420px;border-radius:12px;border:1px solid var(--line)}
@@ -725,7 +729,8 @@ def feed(spots, photos, pins):
 
 JS_INDEX = r"""
 const AREAS=__AREAS__,PREFS=__PREFS__,KIND=__KIND__;
-let DATA=[],shown=60;const st={q:'',area:'',pref:0,kind:'',f:new Set()};
+let DATA=[],shown=60;const st={q:'',area:'',pref:0,kind:'',f:new Set(),me:null};
+function dist(a,b,c,d){const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))}
 const $=s=>document.querySelector(s);
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function match(d){
@@ -739,9 +744,10 @@ function match(d){
  if(st.q){const q=st.q.toLowerCase();if(!(d.n+' '+PREFS[d.p-1]+' '+d.c+' '+d.kj).toLowerCase().includes(q))return false}
  return true}
 function card(d){const c=KIND[d.k][1];
- return `<a class="card" style="--c:${c}" href="/s/${d.i}/"><div class="ph" style="${d.ph?`background-image:url('${esc(d.ph)}')`:''}"></div><div><div class="nm"><span class="kb" style="background:${c}">${esc(d.kj)}</span>${esc(d.n)}</div><div class="sub">${esc(PREFS[d.p-1]||'')} ${esc(d.c)}　目安${'★'.repeat(Math.round(d.sc))}</div><div class="ic">${d.ic.map(x=>`<span class="${/温泉|ドッグ|ペット|大型/.test(x)?'g':/泊|RV/.test(x)?'o':''}">${esc(x)}</span>`).join('')}</div></div></a>`}
+ return `<a class="card" style="--c:${c}" href="/s/${d.i}/"><div class="ph" style="${d.ph?`background-image:url('${esc(d.ph)}')`:''}"></div><div><div class="nm"><span class="kb" style="background:${c}">${esc(d.kj)}</span>${esc(d.n)}</div><div class="sub">${d.km!=null?`<b class="kmb">📍${d.km<1?Math.round(d.km*1000)+'m':d.km.toFixed(1)+'km'}</b> `:''}${esc(PREFS[d.p-1]||'')} ${esc(d.c)}　目安${'★'.repeat(Math.round(d.sc))}</div><div class="ic">${d.ic.map(x=>`<span class="${/温泉|ドッグ|ペット|大型/.test(x)?'g':/泊|RV/.test(x)?'o':''}">${esc(x)}</span>`).join('')}</div></div></a>`}
 function render(){const r=DATA.filter(match);
- const F=new Set([...AREAS['関東'],...AREAS['甲信越'],...AREAS['静岡・名古屋周辺']]);r.sort((a,b)=>(st.q||st.pref||st.area)?(a.k==='michi'?0:1)-(b.k==='michi'?0:1)||b.sc-a.sc:(F.has(b.p)-F.has(a.p))||b.sc-a.sc);
+ if(st.me){r.forEach(d=>d.km=dist(st.me[0],st.me[1],d.la,d.lo));r.sort((a,b)=>a.km-b.km)}else
+ {r.forEach(d=>d.km=null);const F=new Set([...AREAS['関東'],...AREAS['甲信越'],...AREAS['静岡・名古屋周辺']]);r.sort((a,b)=>(st.q||st.pref||st.area)?(a.k==='michi'?0:1)-(b.k==='michi'?0:1)||b.sc-a.sc:(F.has(b.p)-F.has(a.p))||b.sc-a.sc)}
  $('#count').innerHTML=`<b>${r.length.toLocaleString()}</b> 件`;
  $('#list').innerHTML=r.slice(0,shown).map(card).join('');
  $('#more').style.display=r.length>shown?'block':'none';
@@ -755,9 +761,15 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  else if(b.dataset.p){const p=+b.dataset.p;st.pref=st.pref===p?0:p}
  else if(b.dataset.k!==undefined){st.kind=st.kind===b.dataset.k?'':b.dataset.k}
  else if(b.dataset.f){st.f.has(b.dataset.f)?st.f.delete(b.dataset.f):st.f.add(b.dataset.f)}
- else if(b.id==='more'){shown+=60}else return;
+ else if(b.id==='more'){shown+=60}else if(b.id==='near'){near();return}else if(b.id==='nearoff'){st.me=null;$('#nearmsg').textContent='';$('#nearoff').hidden=true}else return;
  if(b.id!=='more')shown=60;render()});
 $('#q').addEventListener('input',ev=>{st.q=ev.target.value.trim();shown=60;render()});
+function near(){const m=$('#nearmsg');if(!navigator.geolocation){m.textContent='この端末では現在地が使えません';return}
+ m.textContent='現在地を確かめています…';
+ navigator.geolocation.getCurrentPosition(p=>{st.me=[p.coords.latitude,p.coords.longitude];st.area='';st.pref=0;st.q='';$('#q').value='';shown=60;
+  m.textContent='現在地から近い順に並べました';$('#nearoff').hidden=false;render();$('#count').scrollIntoView({behavior:'smooth'})},
+  e=>{m.textContent=e.code===1?'位置情報の使用が許可されていません。ブラウザの設定で許可してください':'現在地が取れませんでした。もう一度お試しください'},
+  {enableHighAccuracy:false,timeout:15000,maximumAge:300000})}
 fetch('/index.json').then(r=>r.json()).then(d=>{DATA=d;render()});
 """
 
@@ -844,6 +856,7 @@ def main():
 <p>全国の道の駅と、RVパーク・湯YOUパークなど泊まれる施設、SA・PA、大きめの駐車場を1か所に。関東・甲信越・静岡・名古屋周辺は特に細かく載せています。</p>
 <div class="stats"><div><b>{cnt['michi']:,}</b>道の駅</div><div><b>{cnt['rv']:,}</b>泊まれる施設</div><div><b>{cnt['sapa']:,}</b>SA・PA</div><div><b>{cnt['parking']:,}</b>大きめの駐車場</div><div><b>{focus_n:,}</b>関東・甲信越・東海</div></div></div>
 <a class="tvban" href="/tv/"><b>📺 番組で紹介された道の駅</b><span>Prime Video「道の駅へ行こう！」に出てきた{len([x for x in TVL if x["sid"]])}駅</span></a>
+<div class="nearbox"><button class="nearbtn" id="near">📍 現在地から近い道の駅を探す</button><button class="nearoff" id="nearoff" hidden>近い順をやめる</button><div id="nearmsg" class="src"></div></div>
 <div class="search"><input id="q" type="search" placeholder="道の駅の名前、市町村、温泉地で探す（例：富士、箱根、諏訪）" autocomplete="off"></div>
 <div class="panel"><div class="lab">地域</div><div class="chips">{area_chips}</div><div class="chips" id="prefs"></div>
 <div class="lab">種類</div><div class="chips">{kind_chips}</div><div class="lab">条件</div><div class="chips">{f_chips}</div></div>
