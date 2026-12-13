@@ -451,6 +451,16 @@ def aff_section(s):
 
 
 def spot_page(s, photos, by_id):
+    ov = (NOTES.get(s["sid"]) or {}).get("rv")
+    if ov and s.get("rv") is not None:
+        s = dict(s)
+        rv = dict(s["rv"])
+        for k, v in ov.items():
+            if k == "price_add":
+                rv["price"] = (rv.get("price", "") + "\n" + v).strip()
+            else:
+                rv[k] = v
+        s["rv"] = rv
     CUR[0] = s.get("pref", "")
     nb = s.get("nearby", {})
     c = KIND[s["kind"]][1]
@@ -476,7 +486,7 @@ def spot_page(s, photos, by_id):
             tile("普通車の駐車", f'{s["park_normal"]}台')
     elif s["kind"] == "rv":
         rv = s.get("rv", {})
-        tile("泊まり", "泊まれる", e(rv.get("cond", ""))[:30])
+        tile("泊まり", "泊まれる", e(rv.get("stay_sub") or rv.get("cond", ""))[:30])
         if rv.get("lot"):
             L = rv["lot"]
             tile("区画の大きさ", f'長さ{L["len"]}m×幅{L["wid"]}m', f'高さ{L["hgt"]}m' if L.get("hgt") else "")
