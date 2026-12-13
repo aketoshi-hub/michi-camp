@@ -202,7 +202,7 @@ footer .op{font-weight:700;color:var(--ink);margin-bottom:6px}
 .nearbtn{width:100%;font-family:inherit;font-size:17px;font-weight:800;color:#fff;border:0;border-radius:16px;padding:15px;cursor:pointer;background:linear-gradient(90deg,#ff6b3d,#ff922b);box-shadow:0 4px 14px rgba(255,107,61,.35)}
 .nearoff{margin-top:6px;font-family:inherit;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
 .kmb{color:var(--orange)}
-.notes{background:#fff8e1;border-radius:14px;padding:12px 14px}.notes ul{margin:4px 0;padding-left:20px}.notes li{margin:4px 0}
+.notes{background:#fff8e1;border:2px solid #ffc933;border-radius:14px;padding:12px 14px;margin:14px 0}.notes ul{margin:4px 0;padding-left:20px}.notes li{margin:4px 0}
 .disc{font-size:11px;line-height:1.6;color:var(--ink2);margin:-4px 0 8px}
 footer{border-top:4px solid transparent;border-image:var(--pop) 1;background:var(--bg2);padding:24px 16px;color:var(--ink2);font-size:12px;text-align:center}
 #map{height:calc(100vh - 140px);min-height:420px;border-radius:12px;border:1px solid var(--line)}
@@ -568,8 +568,10 @@ def spot_page(s, photos, by_id):
     nt = NOTES.get(s["sid"])
     if nt:
         lis = "".join(f"<li>{e(x)}</li>" for x in nt["items"])
-        secs.append(f'<section class="blk notes"><h2>📝 現地で聞いた・見た情報<small>編集部 {e(nt.get("date", ""))}</small></h2><ul>{lis}</ul>'
+        notes_html = (f'<section class="blk notes"><h2>📝 現地で聞いた・見た情報<small>編集部 {e(nt.get("date", ""))}</small></h2><ul>{lis}</ul>'
                     '<p class="src">編集部が現地で確かめた情報です。料金やルールは変わることがあるので、利用の前に施設へ確かめてください。</p></section>')
+    else:
+        notes_html = ""
     tvb = tv_block(s["sid"])
     if tvb:
         secs.append(tvb)
@@ -659,7 +661,7 @@ def spot_page(s, photos, by_id):
     crumb = f'<div class="crumb"><a href="/">トップ</a> › <a href="/area/{pn:02d}/">{e(s.get("pref", ""))}</a> › {e(s["name"])}</div>' if pn else ""
     body = (f'{crumb}<div class="sp-head"><span class="kb" style="--c:{c};background:{c}">{e(s["kind_ja"])}</span>'
             f'<h1>{e(s["name"])}</h1>{"<a class=tvbadge href=/tv/>📺 番組「" + TV_SHOW + "」で紹介</a>" if s["sid"] in TV else ""}<div class="where">{e(where)}</div></div>{gal}'
-            f'{stance(s)}<p class="disc">車中泊・宿泊ができるかどうかは、利用する前に必ずご自身で施設へ連絡して確かめてください。掲載情報は取得した時点のもので、古い場合があります。道の駅・SA・PAは休憩のための施設で、宿泊を目的とした利用はできません。</p><div class="tiles">{"".join(tiles)}</div>{btns}{info}{"".join(secs)}'
+            f'{stance(s)}<p class="disc">車中泊・宿泊ができるかどうかは、利用する前に必ずご自身で施設へ連絡して確かめてください。掲載情報は取得した時点のもので、古い場合があります。道の駅・SA・PAは休憩のための施設で、宿泊を目的とした利用はできません。</p>{notes_html}<div class="tiles">{"".join(tiles)}</div>{btns}{info}{"".join(secs)}'
             '<p class="src">「立ち寄りやすさの目安」は、駐車台数、併設の泊まれる施設、近くの温泉・コンビニ・飲食店などから計算した点数で、車中泊の許可を表すものではありません。</p>')
     desc = f'{s["name"]}（{where}）。' + "、".join(x[1] for x in icons(s)) + "。近くの温泉、犬の散歩場所、食事処、寄り道スポットまで。"
     if mm:
