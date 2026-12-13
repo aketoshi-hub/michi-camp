@@ -202,6 +202,7 @@ footer .op{font-weight:700;color:var(--ink);margin-bottom:6px}
 .nearbtn{width:100%;font-family:inherit;font-size:17px;font-weight:800;color:#fff;border:0;border-radius:16px;padding:15px;cursor:pointer;background:linear-gradient(90deg,#ff6b3d,#ff922b);box-shadow:0 4px 14px rgba(255,107,61,.35)}
 .nearoff{margin-top:6px;font-family:inherit;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
 .kmb{color:var(--orange)}
+.notes{background:#fff8e1;border-radius:14px;padding:12px 14px}.notes ul{margin:4px 0;padding-left:20px}.notes li{margin:4px 0}
 .disc{font-size:11px;line-height:1.6;color:var(--ink2);margin:-4px 0 8px}
 footer{border-top:4px solid transparent;border-image:var(--pop) 1;background:var(--bg2);padding:24px 16px;color:var(--ink2);font-size:12px;text-align:center}
 #map{height:calc(100vh - 140px);min-height:420px;border-radius:12px;border:1px solid var(--line)}
@@ -295,6 +296,7 @@ def stance(s):
 
 
 POIPH = {}
+NOTES = {}
 CUR = [""]
 EMO = {"onsen": "♨", "food": "🍴", "sight": "★"}
 
@@ -563,6 +565,11 @@ def spot_page(s, photos, by_id):
             f'<p class="src">出典：<a href="{e(s["src"])}" target="_blank" rel="noopener">{src}</a>。変わることがあるので、行く前に確かめてください。</p></section>')
 
     secs = []
+    nt = NOTES.get(s["sid"])
+    if nt:
+        lis = "".join(f"<li>{e(x)}</li>" for x in nt["items"])
+        secs.append(f'<section class="blk notes"><h2>📝 現地で聞いた・見た情報<small>編集部 {e(nt.get("date", ""))}</small></h2><ul>{lis}</ul>'
+                    '<p class="src">編集部が現地で確かめた情報です。料金やルールは変わることがあるので、利用の前に施設へ確かめてください。</p></section>')
     tvb = tv_block(s["sid"])
     if tvb:
         secs.append(tvb)
@@ -807,6 +814,10 @@ def main():
         photos = json.load(open(DATA / "photos.json", encoding="utf-8"))
     except FileNotFoundError:
         photos = {}
+    try:
+        NOTES.update(json.load(open(DATA / "notes.json", encoding="utf-8")))
+    except FileNotFoundError:
+        pass
     TVL[:] = json.load(open(DATA / "tv.json", encoding="utf-8"))
     for x in TVL:
         if x["sid"]:
