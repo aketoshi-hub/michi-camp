@@ -417,7 +417,7 @@ def poi_list(items, show_hours=True, extra=None):
             h = f'<span class="h">営業時間（地図データ・未確認）：{e(oh_ja(p["opening_hours"]))}</span>'
         kind = f'<span class="d">{e(p["kind"])}</span>' if p.get("kind") else ""
         if p.get("memo"):
-            h = '<span class="h">👀 編集部が気になるお店</span>' + h
+            h = '<span class="h">⭐ 編集部のおすすめ</span>' + h
         x = extra(p) if extra else ""
         lis.append(f'<li><span class="n">{e(p["name"])}</span>{kind}<span class="d">{km_txt(p["km"])}</span>'
                    f'<a class="m" href="{gq(p["name"], p["lat"], p["lng"])}" target="_blank" rel="noopener">地図</a>{web_link(p)}{x}{h}</li>')
@@ -625,11 +625,12 @@ def spot_page(s, photos, by_id):
         nb = dict(nb)
         names = {x["name"] for x in nfood}
         nb["food"] = [dict(x, osm="note:" + x["name"]) for x in nfood] + [x for x in nb.get("food", []) if x["name"] not in names]
-    if nfood:
+    nkini = (NOTES.get(s["sid"]) or {}).get("kininaru")
+    if nkini:
         lis = "".join(f'<li><span class="n">{e(x["name"])}</span><span class="d">{e(x.get("kind", ""))}</span><span class="d">{km_txt(x["km"])}</span>'
                       f'<a class="m" href="{gq(x["name"], x["lat"], x["lng"])}" target="_blank" rel="noopener">地図</a>{web_link(x)}'
-                      f'<span class="h">{e(x.get("memo", ""))}</span></li>' for x in nfood)
-        secs.append(f'<section class="blk kini"><h2>👀 編集部が気になるお店</h2><ul class="pois">{lis}</ul>'
+                      f'<span class="h">{e(x.get("memo", ""))}</span></li>' for x in nkini)
+        secs.append(f'<section class="blk kini"><h2>👀 編集部が気になるお店<small>まだ行っていないけど気になった店</small></h2><ul class="pois">{lis}</ul>'
                     '<p class="src"><a href="/kininaru/">ほかの場所の「編集部が気になるお店」も見る</a></p></section>')
     if nb.get("food"):
         local = [p for p in nb["food"] if not p.get("chain")]
@@ -984,15 +985,15 @@ def main():
     byid = {x["sid"]: x for x in spots}
     blocks = []
     for sid, nt in NOTES.items():
-        if not nt.get("food") or sid not in byid:
+        if not nt.get("kininaru") or sid not in byid:
             continue
         sp = byid[sid]
         lis = "".join(f'<li><span class="n">{e(x["name"])}</span><span class="d">{e(x.get("kind", ""))}</span>'
                       f'<a class="m" href="{gq(x["name"], x["lat"], x["lng"])}" target="_blank" rel="noopener">地図</a>'
-                      f'<span class="h">{e(x.get("memo", ""))}</span></li>' for x in nt["food"])
+                      f'<span class="h">{e(x.get("memo", ""))}</span></li>' for x in nt["kininaru"])
         blocks.append(f'<section class="blk kini"><h2><a href="/s/{sid}/">{e(sp["name"])}</a><small>{e(sp.get("pref", ""))}</small></h2><ul class="pois">{lis}</ul></section>')
     kbody = (f'<div class="crumb"><a href="/">トップ</a> › 編集部が気になるお店</div><h1 style="font-size:24px;margin:12px 0 4px">👀 編集部が気になるお店</h1>'
-             f'<p>くるま旅の途中で編集部が見つけた、気になるお店を泊まれる場所・道の駅ごとにまとめています。</p>{"".join(blocks)}'
+             f'<p>くるま旅の途中で編集部が見つけた、まだ行っていないけど気になるお店を泊まれる場所・道の駅ごとにまとめています。</p>{"".join(blocks)}'
              '<p class="src">営業時間や料金は変わります。出かける前にお店へ確かめてください。</p>')
     (OUT / "kininaru").mkdir()
     (OUT / "kininaru" / "index.html").write_text(page("編集部が気になるお店", kbody, "くるま旅の編集部が見つけた、道の駅・RVパーク近くの気になるお店。", "/kininaru/"), encoding="utf-8")
