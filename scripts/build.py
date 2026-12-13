@@ -203,6 +203,8 @@ footer .op{font-weight:700;color:var(--ink);margin-bottom:6px}
 .nearoff{margin-top:6px;font-family:inherit;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
 .kmb{color:var(--orange)}
 .notes{background:#fff8e1;border:2px solid #ffc933;border-radius:14px;padding:12px 14px;margin:14px 0}.notes ul{margin:4px 0;padding-left:20px}.notes li{margin:4px 0}
+.kini{background:#fff0f5;border:2px solid #ff8fb1;border-radius:14px;padding:12px 14px}
+.tvban.kiniban{background:linear-gradient(90deg,#ff5c8a,#ff922b)}
 .disc{font-size:11px;line-height:1.6;color:var(--ink2);margin:-4px 0 8px}
 footer{border-top:4px solid transparent;border-image:var(--pop) 1;background:var(--bg2);padding:24px 16px;color:var(--ink2);font-size:12px;text-align:center}
 #map{height:calc(100vh - 140px);min-height:420px;border-radius:12px;border:1px solid var(--line)}
@@ -414,6 +416,8 @@ def poi_list(items, show_hours=True, extra=None):
         if show_hours and p.get("opening_hours"):
             h = f'<span class="h">営業時間（地図データ・未確認）：{e(oh_ja(p["opening_hours"]))}</span>'
         kind = f'<span class="d">{e(p["kind"])}</span>' if p.get("kind") else ""
+        if p.get("memo"):
+            h = '<span class="h">👀 編集部が気になるお店</span>' + h
         x = extra(p) if extra else ""
         lis.append(f'<li><span class="n">{e(p["name"])}</span>{kind}<span class="d">{km_txt(p["km"])}</span>'
                    f'<a class="m" href="{gq(p["name"], p["lat"], p["lng"])}" target="_blank" rel="noopener">地図</a>{web_link(p)}{x}{h}</li>')
@@ -615,7 +619,18 @@ def spot_page(s, photos, by_id):
         dog += "<p class=src>犬連れOKと地図データにある場所</p>" + poi_list(nb["dogok"])
     if dog:
         secs.append(f'<section class="blk"><h2>犬と楽しむ</h2>{dog}<p class="src">公園や浜のペットのルールは場所ごとに違います。リードとマナー袋は必ず。</p></section>')
-    # 食べる
+    # 食べる（編集部のおすすめを先頭に）
+    nfood = (NOTES.get(s["sid"]) or {}).get("food")
+    if nfood:
+        nb = dict(nb)
+        names = {x["name"] for x in nfood}
+        nb["food"] = [dict(x, osm="note:" + x["name"]) for x in nfood] + [x for x in nb.get("food", []) if x["name"] not in names]
+    if nfood:
+        lis = "".join(f'<li><span class="n">{e(x["name"])}</span><span class="d">{e(x.get("kind", ""))}</span><span class="d">{km_txt(x["km"])}</span>'
+                      f'<a class="m" href="{gq(x["name"], x["lat"], x["lng"])}" target="_blank" rel="noopener">地図</a>{web_link(x)}'
+                      f'<span class="h">{e(x.get("memo", ""))}</span></li>' for x in nfood)
+        secs.append(f'<section class="blk kini"><h2>👀 編集部が気になるお店</h2><ul class="pois">{lis}</ul>'
+                    '<p class="src"><a href="/kininaru/">ほかの場所の「編集部が気になるお店」も見る</a></p></section>')
     if nb.get("food"):
         local = [p for p in nb["food"] if not p.get("chain")]
         chain = [p for p in nb["food"] if p.get("chain")]
@@ -878,6 +893,7 @@ def main():
     body = f"""<div class="hero"><h1>次はどこへ走る？<br>近くに温泉、犬と歩ける道、うまい店。</h1>
 <p>全国の道の駅と、RVパーク・湯YOUパークなど泊まれる施設、SA・PA、大きめの駐車場を1か所に。関東・甲信越・静岡・名古屋周辺は特に細かく載せています。</p>
 <div class="stats"><div><b>{cnt['michi']:,}</b>道の駅</div><div><b>{cnt['rv']:,}</b>泊まれる施設</div><div><b>{cnt['sapa']:,}</b>SA・PA</div><div><b>{cnt['parking']:,}</b>大きめの駐車場</div><div><b>{focus_n:,}</b>関東・甲信越・東海</div></div></div>
+<a class="tvban kiniban" href="/kininaru/"><b>👀 編集部が気になるお店</b><span>くるま旅の途中で見つけたお店</span></a>
 <a class="tvban" href="/tv/"><b>📺 番組で紹介された道の駅</b><span>Prime Video「道の駅へ行こう！」に出てきた{len([x for x in TVL if x["sid"]])}駅</span></a>
 <div class="nearbox"><button class="nearbtn" id="near">📍 現在地から近い道の駅を探す</button><button class="nearoff" id="nearoff" hidden>近い順をやめる</button><div id="nearmsg" class="src"></div></div>
 <div class="search"><input id="q" type="search" placeholder="道の駅の名前、市町村、温泉地で探す（例：富士、箱根、諏訪）" autocomplete="off"></div>
@@ -964,11 +980,28 @@ def main():
     (OUT / "tv").mkdir()
     (OUT / "tv" / "index.html").write_text(page("番組「道の駅へ行こう！」で紹介された道の駅", tvbody, f"Prime Videoの番組「{TV_SHOW}」で紹介された道の駅の一覧。", "/tv/"), encoding="utf-8")
 
+    # 編集部が気になるお店（一覧）
+    byid = {x["sid"]: x for x in spots}
+    blocks = []
+    for sid, nt in NOTES.items():
+        if not nt.get("food") or sid not in byid:
+            continue
+        sp = byid[sid]
+        lis = "".join(f'<li><span class="n">{e(x["name"])}</span><span class="d">{e(x.get("kind", ""))}</span>'
+                      f'<a class="m" href="{gq(x["name"], x["lat"], x["lng"])}" target="_blank" rel="noopener">地図</a>'
+                      f'<span class="h">{e(x.get("memo", ""))}</span></li>' for x in nt["food"])
+        blocks.append(f'<section class="blk kini"><h2><a href="/s/{sid}/">{e(sp["name"])}</a><small>{e(sp.get("pref", ""))}</small></h2><ul class="pois">{lis}</ul></section>')
+    kbody = (f'<div class="crumb"><a href="/">トップ</a> › 編集部が気になるお店</div><h1 style="font-size:24px;margin:12px 0 4px">👀 編集部が気になるお店</h1>'
+             f'<p>くるま旅の途中で編集部が見つけた、気になるお店を泊まれる場所・道の駅ごとにまとめています。</p>{"".join(blocks)}'
+             '<p class="src">営業時間や料金は変わります。出かける前にお店へ確かめてください。</p>')
+    (OUT / "kininaru").mkdir()
+    (OUT / "kininaru" / "index.html").write_text(page("編集部が気になるお店", kbody, "くるま旅の編集部が見つけた、道の駅・RVパーク近くの気になるお店。", "/kininaru/"), encoding="utf-8")
+
     (OUT / "about").mkdir()
     (OUT / "about" / "index.html").write_text(page("このサイトについて", about, "", "/about/"), encoding="utf-8")
 
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n" if PUBLIC else "User-agent: *\nDisallow: /\n", encoding="utf-8")
-    urls = ["/", "/map/", "/area/", "/about/", "/tv/"] + [f"/area/{i:02d}/" for i in range(1, 48)] + [f'/s/{s["sid"]}/' for s in spots]
+    urls = ["/", "/map/", "/area/", "/about/", "/tv/", "/kininaru/"] + [f"/area/{i:02d}/" for i in range(1, 48)] + [f'/s/{s["sid"]}/' for s in spots]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                      + "".join(f"<url><loc>{SITE_URL}{u}</loc></url>" for u in urls) + "</urlset>", encoding="utf-8")
     print("built", len(spots), "spots")
